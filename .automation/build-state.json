@@ -128,11 +128,11 @@
  ],
  "pages": {
   "/": {
-   "hash": "16a8f551ccf981f2c1a0a17721a40ee7ec3f9a89",
-   "lastmod": "2026-11-22"
+   "hash": "6d0f8d5687c806f13c9ce4b7582221f65e71560c",
+   "lastmod": "2026-11-29"
   },
   "/championship/": {
-   "hash": "e1530057ed3268c4d55025cc61166e490659d6a8",
+   "hash": "ed8c75392740fe00f75666ae11d585323a2f2dc5",
    "lastmod": "2026-11-29"
   },
   "/what-if/without-antonelli/": {
@@ -140,16 +140,16 @@
    "lastmod": "2026-11-08"
   },
   "/drivers/": {
-   "hash": "d7aac30acb5393ee405785de3760444ef30cdb01",
-   "lastmod": "2026-11-22"
+   "hash": "9433f3b169d7c5a12440e1dc889a6408453d23f8",
+   "lastmod": "2026-11-29"
   },
   "/teams/": {
-   "hash": "8ce974bdeb72e562b425f2b3d8ada96fda9617f3",
-   "lastmod": "2026-11-22"
+   "hash": "06e46b6ccd3f55165a45dbfe5a596250cb5b80b3",
+   "lastmod": "2026-11-29"
   },
   "/calendar/": {
-   "hash": "8b9a769b76bac019fa482d753812e07bdf686b17",
-   "lastmod": "2026-11-22"
+   "hash": "008e64cd5c31030515d39372413447acc8bb6b32",
+   "lastmod": "2026-11-29"
   },
   "/races/2026/australia/": {
    "hash": "232406087e5ca18f8cb3ccae28ba4a1595a828d3",
@@ -236,7 +236,7 @@
    "lastmod": "2026-11-22"
   },
   "/races/2026/qatar/": {
-   "hash": "77c04f73ff47edef4219796ef4e14f67f0ef3577",
+   "hash": "92546793a64ba267765d9e25c2261a318e206849",
    "lastmod": "2026-11-29"
   },
   "/races/2026/abu-dhabi/": {
@@ -244,20 +244,20 @@
    "lastmod": "2026-11-16"
   },
   "/history/": {
-   "hash": "f3839fab3517520b42203c2d5453514a0e5e87b4",
-   "lastmod": "2026-11-22"
+   "hash": "c499ddb17af11600fbd765d236ecf88e3ebe67c7",
+   "lastmod": "2026-11-29"
   },
   "/history/circuits/": {
-   "hash": "7a1a6d279ded7978c90cf51e4b6bf81978804192",
-   "lastmod": "2026-11-22"
+   "hash": "c5937ff255df335a5b4eb164247381c5c4ecfa25",
+   "lastmod": "2026-11-29"
   },
   "/history/regulations/": {
    "hash": "120f719baa438a3f7417bfc96a2e5e230ad70e27",
    "lastmod": "2026-10-21"
   },
   "/history/constructors/": {
-   "hash": "705dce00dff7d53052e0243dad572e7f3f2aad2b",
-   "lastmod": "2026-11-22"
+   "hash": "f2d9b5249cb565e1db10b98994d31a165ecae1a8",
+   "lastmod": "2026-11-29"
   },
   "/archive/": {
    "hash": "0fba4e458b3c36f0b0c34261d1239919724a390e",
@@ -268,7 +268,7 @@
    "lastmod": "2026-11-16"
   },
   "/archive/2026/": {
-   "hash": "9fe2ade35b630d5eb0212435866ad7ec925fc6df",
+   "hash": "7b50a4ec1f05225a9a957077f7349d59b9f669e5",
    "lastmod": "2026-11-29"
   },
   "/archive/2025/": {
@@ -588,8 +588,8 @@
    "lastmod": "2026-10-21"
   },
   "/game/leaderboard/": {
-   "hash": "e2c188f38a94e214c4db9a7d1be03e5739972dbd",
-   "lastmod": "2026-11-22"
+   "hash": "4df9057836ae772ad92074a11783bfd873ea11f2",
+   "lastmod": "2026-11-29"
   },
   "/game/picks/": {
    "hash": "b447b2fe979a37ccee0187cbfc7882aa0a1d805e",
