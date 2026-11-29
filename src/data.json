@@ -10470,6 +10470,54 @@
     ["20", 18, "Stroll", "+3.365s", "19"],
     ["21", 77, "Bottas", "+3.857s", "20"],
     ["22", 11, "Perez", "+4.506s", "17"]
+   ],
+   "quali": [
+    ["1", 63, "Russell", "1:22.557", "1:22.079", "1:21.695", ""],
+    ["2", 12, "Antonelli", "1:22.708", "1:22.373", "1:21.823", ""],
+    ["3", 1, "Norris", "1:22.993", "1:22.540", "1:22.175", ""],
+    ["4", 81, "Piastri", "1:23.165", "1:22.615", "1:22.245", ""],
+    ["5", 6, "Hadjar", "1:22.858", "1:22.344", "1:22.291", ""],
+    ["6", 3, "Verstappen", "1:22.833", "1:22.435", "1:22.332", ""],
+    ["7", 16, "Leclerc", "1:23.369", "1:23.005", "1:22.955", ""],
+    ["8", 41, "Lindblad", "1:23.438", "1:23.071", "1:23.032", ""],
+    ["9", 44, "Hamilton", "1:23.550", "1:23.118", "1:23.108", ""],
+    ["10", 30, "Lawson", "1:24.100", "1:23.127", "1:23.134", ""],
+    ["11", 87, "Bearman", "1:23.819", "1:23.367", "", ""],
+    ["12", 10, "Gasly", "1:23.675", "1:23.568", "", ""],
+    ["13", 5, "Bortoleto", "1:23.985", "1:23.654", "", ""],
+    ["14", 43, "Colapinto", "1:24.274", "1:23.659", "", ""],
+    ["15", 51, "Camara", "1:24.026", "1:23.863", "", ""],
+    ["16", 27, "Hulkenberg", "1:23.867", "1:23.899", "", ""],
+    ["17", 55, "Sainz", "1:24.370", "", "", ""],
+    ["18", 23, "Albon", "1:24.552", "", "", ""],
+    ["19", 14, "Alonso", "1:24.710", "", "", ""],
+    ["20", 18, "Stroll", "1:25.250", "", "", ""],
+    ["21", 77, "Bottas", "1:25.363", "", "", ""],
+    ["22", 11, "Perez", "1:25.799", "", "", ""]
+   ],
+   "grid": [
+    [1, 63, "Russell"],
+    [2, 12, "Antonelli"],
+    [3, 1, "Norris"],
+    [4, 81, "Piastri"],
+    [5, 6, "Hadjar"],
+    [6, 3, "Verstappen"],
+    [7, 16, "Leclerc"],
+    [8, 41, "Lindblad"],
+    [9, 44, "Hamilton"],
+    [10, 30, "Lawson"],
+    [11, 87, "Bearman"],
+    [12, 10, "Gasly"],
+    [13, 5, "Bortoleto"],
+    [14, 43, "Colapinto"],
+    [15, 27, "Hulkenberg"],
+    [16, 55, "Sainz"],
+    [17, 23, "Albon"],
+    [18, 51, "Camara"],
+    [19, 14, "Alonso"],
+    [20, 18, "Stroll"],
+    [21, 77, "Bottas"],
+    [22, 11, "Perez"]
    ]
   },
   "23": {"tyres": "345"}
@@ -11870,7 +11918,8 @@
   "18": "Lindblad drops five places from ninth to 14th for using a sixth internal combustion engine. Colapinto takes a 10-place grid penalty for a fourth control electronics unit and starts 20th. Bortoleto starts from the back of the grid after Audi fitted a completely new power unit, including his fourth energy store and control electronics. Stroll starts from the pit lane after Aston Martin changed his power unit and set-up and repaired damage under parc fermé.",
   "19": "Lawson was disqualified from qualifying, where he had been eighth, for breaching the minimum MGU-K power requirement just after the line on his fastest Q2 lap, and starts from the back. Verstappen drops one place, from fourth to fifth, for his clash with Lawson in second practice; Lawson's one-place penalty for the same incident no longer matters. Bottas has a 50-place grid penalty after Cadillac changed his engine, turbocharger, energy store, control electronics and MGU-K; he had qualified last. Hirakawa makes his F1 debut for Haas in place of Ocon.",
   "20": "Hamilton, Verstappen and Pérez start from the back, in their qualifying order, after taking more than 15 places of engine penalties. Hamilton qualified 11th; Ferrari first fitted a fifth engine (10 places), then replaced his whole power unit after final practice. Verstappen (a fifth engine, turbocharger and exhaust) and Pérez (a fifth engine and turbocharger and a fourth MGU-K) each have 30 places. Leclerc drops 10 places from fourth to 14th for a fifth engine, and Russell five from second to seventh for a sixth.",
-  "21": "Antonelli was fastest in qualifying but takes a five-place grid penalty for an extra internal combustion engine, so he starts 6th and Verstappen inherits pole. Piastri drops ten places from 7th to 17th for a fifth internal combustion engine. Sainz takes a ten-place penalty for a fifth turbocharger and starts 20th. Stroll takes a ten-place penalty for a new energy store and control electronics and starts 21st. Bearman starts last after Haas fitted several new power unit elements (35 places). Lawson started from the pit lane after Racing Bulls repaired a fuel leak, leaving 7th place empty. Albon did not start after his brakes overheated on the way to the grid."
+  "21": "Antonelli was fastest in qualifying but takes a five-place grid penalty for an extra internal combustion engine, so he starts 6th and Verstappen inherits pole. Piastri drops ten places from 7th to 17th for a fifth internal combustion engine. Sainz takes a ten-place penalty for a fifth turbocharger and starts 20th. Stroll takes a ten-place penalty for a new energy store and control electronics and starts 21st. Bearman starts last after Haas fitted several new power unit elements (35 places). Lawson started from the pit lane after Racing Bulls repaired a fuel leak, leaving 7th place empty. Albon did not start after his brakes overheated on the way to the grid.",
+  "22": "Câmara takes a three-place grid penalty for impeding Bortoleto at the final corner in Q2, so he drops from 15th to 18th. Pérez carries a five-place penalty from Las Vegas for causing his collision with Câmara, but he qualified last, so it doesn't change his slot."
  },
  "SCHED": {
   "17": [
