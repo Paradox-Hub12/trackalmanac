@@ -7038,7 +7038,8 @@
     "pod": [["Kimi Antonelli", "Winner"], ["George Russell", "+31.476s"], ["Oscar Piastri", "+33.017s"]],
     "pole": "George Russell",
     "fl": ["Kimi Antonelli", "1:25.407", 37, 228.417],
-    "pit": ["Audi", "Gabriel Bortoleto", "2.10s"]
+    "pit": ["Audi", "Gabriel Bortoleto", "2.10s"],
+    "cls": "Kimi Antonelli won the Qatar Grand Prix by 31.476 seconds from George Russell, his tenth victory of the season. Russell led from pole until his second pit stop on lap 34, which took more than 10 seconds as Mercedes tried to clear debris that had been trapped in his floor since the second lap, and Antonelli took the lead. Oscar Piastri finished third ahead of Max Verstappen, whose fourth place makes him certain to finish second in the championship. A Virtual Safety Car on laps 11 and 12 was the only interruption. Arvid Lindblad, Fernando Alonso and Lance Stroll retired."
    }
   },
   {
@@ -10575,7 +10576,8 @@
     "18": [["M", 1, 8, 0], ["M", 9, 24, 0], ["H", 25, 25, 0]],
     "41": [["M", 1, 12, 0]]
    },
-   "wxm": [[23.7, 26.7, 26.7, 32.8, 0, 2.9], [22.0, 25.7, 25.9, 30.1, 0, 2.3], [24.6, 25.3, 28.0, 29.8, 0, 2.9]]
+   "wxm": [[23.7, 26.7, 26.7, 32.8, 0, 2.9], [22.0, 25.7, 25.9, 30.1, 0, 2.3], [24.6, 25.3, 28.0, 29.8, 0, 2.9]],
+   "wxnote": "A warm, dry night race, with air temperatures of 24.6–25.3°C and track temperatures of 28.0–29.8°C."
   },
   "23": {"tyres": "345"}
  },
@@ -23768,7 +23770,7 @@
  ],
  "ENTRIES2027": [
   ["McLaren", ["Lando Norris", "Oscar Piastri"]],
-  ["Mercedes", [null, null]],
+  ["Mercedes", ["Kimi Antonelli", "George Russell"]],
   ["Ferrari", ["Charles Leclerc", "Lewis Hamilton"]],
   ["Red Bull Racing", ["Max Verstappen", "Isack Hadjar"]],
   ["Williams", ["Alexander Albon", "Carlos Sainz"]],
@@ -23776,7 +23778,7 @@
   ["Audi", ["Gabriel Bortoleto", "Nico Hülkenberg"]],
   ["Cadillac", ["Sergio Pérez", "Valtteri Bottas"]],
   ["Aston Martin", ["Fernando Alonso", "Lance Stroll"]],
-  ["Haas F1 Team", ["Rafael Câmara", null]],
+  ["Haas F1 Team", ["Rafael Câmara", "Oliver Bearman"]],
   ["Racing Bulls", ["Liam Lawson", "Arvid Lindblad"]]
  ],
  "ARCHTXT": {
