@@ -1362,6 +1362,13 @@ a.dcard,a.tcard{text-decoration:none;color:inherit}
 .rstops button[aria-pressed="true"]{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 12%,var(--panel));color:var(--ink)}
 /* history */
 /* circuits */
+.dlbox{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:14px;padding:14px 16px;border:1.5px solid var(--rule-2);border-left:4px solid var(--signal);background:var(--panel)}
+.dlbox p{margin:4px 0 0;color:var(--ink-2);font-size:14px}
+.dlopts{display:flex;flex-wrap:wrap;gap:10px 24px}
+.dlopts>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dlopts b{font-size:14px}.dlopts span{font-family:var(--f-data);font-size:11px;color:var(--ink-3);margin-right:4px}
+.dlopts a{font-family:var(--f-data);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--rule-2);padding:6px 12px;background:var(--panel-2)}
+.dlopts a:hover,.dlopts a:focus-visible{border-color:var(--signal);color:var(--signal)}
 svg.cmap{display:block;fill:none}
 svg.cmap path{fill:none;stroke:var(--ink);stroke-width:18;stroke-linejoin:round;stroke-linecap:round}
 svg.cmap.xs{width:34px;height:34px}svg.cmap.xs path{stroke-width:26}

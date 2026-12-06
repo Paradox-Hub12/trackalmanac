@@ -1151,7 +1151,11 @@ function view2027(){const C=CAL2027;
   <div class="sec"><h2>2027 calendar</h2><span class="lbl">Provisional · subject to change</span></div>
   <div class="tw"><table class="t gpt"><thead><tr><th class="n">Rd</th><th>Grand Prix</th><th>Circuit</th><th>Location</th><th>Weekend</th><th>Race day</th><th>Format</th></tr></thead><tbody>
   ${C.map(c=>`<tr><td class="n">${c[0]}</td><td>${flagOf(c[2])} <b>${esc(c[1])}</b></td><td>${esc(c[3])}</td><td style="color:var(--ink-2)">${esc(c[4])}</td><td class="m">${esc(c[5])}</td><td class="m">${raceDay(c)}</td><td>${c[6]?'<span class="tag sig" style="margin:0">Sprint</span>':'<span style="color:var(--ink-3)">Standard</span>'}</td></tr>`).join("")}</tbody></table></div>
-  <div class="sec"><h2>Confirmed line-ups</h2><span class="lbl">As announced so far</span></div>
+  ${(()=>{const f=(m,t)=>`/downloads/track-almanac-2027-calendar${m?"-track-maps":""}-${t}.pdf`,l=(m,t,n)=>`<a href="${f(m,t)}" download>${n}</a>`;
+    return `<div class="dlbox"><div><span class="lbl">Download as PDF</span><p>Printable A4 calendar, in dark or light.</p></div>
+    <div class="dlopts"><div><b>With track maps</b><span>2 pages</span>${l(1,"dark","Dark")}${l(1,"light","Light")}</div>
+    <div><b>Table only</b><span>1 page</span>${l(0,"dark","Dark")}${l(0,"light","Light")}</div></div></div>`;})()}
+  <div class="sec"><h2>Confirmed line-ups</h2><span class="lbl">${ENTRIES2027.every(e=>e[1].every(x=>x))?"All seats confirmed":"As announced so far"}</span></div>
   <div class="tw"><table class="t" style="min-width:0"><thead><tr><th>Team</th><th>Drivers</th></tr></thead><tbody>${ENTRIES2027.map(e=>`<tr><td><span class="sw" style="background:${tcol(e[0])}"></span>${esc(e[0])}</td><td>${e[1].map(x=>x?esc(x):'<span style="color:var(--ink-3)">TBC</span>').join(" · ")}</td></tr>`).join("")}</tbody></table></div>
   <p class="note2">Sources: Formula 1 calendar announcement (16 September 2026), RaceFans and Wikipedia. Full race weekends, results and standings will appear here once the season starts.</p>`;}
 

@@ -131,6 +131,8 @@ Session times live in `SCHED[round]`: `[track time zone, [[session name, start i
   "2026 DHL Fastest Pit Stop Award" results page, driver from the Sky Sports award table or the F1 video title.
 - Tyre compounds for upcoming races once Pirelli announces them.
 - 2027 line-ups (`ENTRIES2027`): change only on an official team announcement, not reports.
+- **2027 calendar PDFs** (`/downloads/`, linked from the 2027 page): after any change to `CAL2027`, run
+  `node scripts/calendar_pdf.mjs` (setup line at the top of the script) and commit the four PDFs.
 - Next round's session times in `SCHED` against the official timetable.
 
 ## Handle with extra care (allowed, but test thoroughly and explain the change to the owner)

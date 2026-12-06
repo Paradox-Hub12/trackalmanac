@@ -44,7 +44,7 @@ STATE = os.path.join(ROOT, ".automation", "build-state.json")
 YEAR = 2026
 KEEP = {".git", ".github", ".automation", "src", "scripts", "build.py", "CNAME", ".nojekyll", "README.md", "robots.txt",
         "site.webmanifest", "og-image.png", "favicon.svg", "favicon.ico", "favicon-16.png", "favicon-32.png",
-        "apple-touch-icon.png", "icon-192.png", "icon-512.png", ".gitignore"}
+        "apple-touch-icon.png", "icon-192.png", "icon-512.png", ".gitignore", "downloads", "AGENTS.md", "node_modules", "package-lock.json"}
 
 esc = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
@@ -422,6 +422,7 @@ def archive_year_page(S, y):
         ent = [[esc(e[0]), esc(" · ".join(x or "TBC" for x in e[1]))] for e in S.ENT2027]
         return pagehead("2027 F1 calendar", "The confirmed 2027 Formula 1 calendar: %d Grands Prix, %d sprint weekends." % (len(rows), sum(1 for c in S.CAL2027 if c[6])), "Season 2027") + \
             sec("2027 calendar", table(["Rd", "Grand Prix", "Circuit", "Location", "Weekend", "Race day", "Format"], rows, "t gpt"), "Provisional") + \
+            "<p>Download as PDF: %s.</p>" % ", ".join('<a href="/downloads/track-almanac-2027-calendar%s-%s.pdf">%s, %s</a>' % (m, t, "with track maps" if m else "table only", t) for m in ("-track-maps", "") for t in ("dark", "light")) + \
             sec("Confirmed line-ups", table(["Team", "Drivers"], ent))
     if a.get("live"):
         lead = S.DRIVERS[0] if S.DRIVERS else None
