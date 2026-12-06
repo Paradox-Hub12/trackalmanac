@@ -13,19 +13,19 @@
   "Cadillac": "#c9a227"
  },
  "DRIVERS": [
-  ["Kimi Antonelli", "ITA", "Mercedes", 427],
-  ["Max Verstappen", "NED", "Red Bull Racing", 316],
-  ["George Russell", "GBR", "Mercedes", 282],
-  ["Lewis Hamilton", "GBR", "Ferrari", 275],
-  ["Lando Norris", "GBR", "McLaren", 274],
-  ["Charles Leclerc", "MON", "Ferrari", 256],
-  ["Oscar Piastri", "AUS", "McLaren", 182],
-  ["Isack Hadjar", "FRA", "Red Bull Racing", 126],
+  ["Kimi Antonelli", "ITA", "Mercedes", 442],
+  ["Max Verstappen", "NED", "Red Bull Racing", 341],
+  ["George Russell", "GBR", "Mercedes", 292],
+  ["Lando Norris", "GBR", "McLaren", 286],
+  ["Lewis Hamilton", "GBR", "Ferrari", 283],
+  ["Charles Leclerc", "MON", "Ferrari", 262],
+  ["Oscar Piastri", "AUS", "McLaren", 200],
+  ["Isack Hadjar", "FRA", "Red Bull Racing", 130],
   ["Liam Lawson", "NZL", "Racing Bulls", 91],
-  ["Pierre Gasly", "FRA", "Alpine", 52],
+  ["Pierre Gasly", "FRA", "Alpine", 54],
   ["Arvid Lindblad", "GBR", "Racing Bulls", 38],
   ["Franco Colapinto", "ARG", "Alpine", 35],
-  ["Oliver Bearman", "GBR", "Haas F1 Team", 23],
+  ["Oliver Bearman", "GBR", "Haas F1 Team", 24],
   ["Gabriel Bortoleto", "BRA", "Audi", 15],
   ["Nico Hulkenberg", "GER", "Audi", 14],
   ["Carlos Sainz", "ESP", "Williams", 11],
@@ -40,13 +40,13 @@
   ["Rafael Camara", "BRA", "Haas F1 Team", 0]
  ],
  "CONSTRUCTORS": [
-  ["Mercedes", 709],
-  ["Ferrari", 531],
-  ["Red Bull Racing", 456],
-  ["McLaren", 456],
+  ["Mercedes", 734],
+  ["Ferrari", 545],
+  ["McLaren", 486],
+  ["Red Bull Racing", 485],
   ["Racing Bulls", 116],
-  ["Alpine", 87],
-  ["Haas F1 Team", 31],
+  ["Alpine", 89],
+  ["Haas F1 Team", 32],
   ["Audi", 29],
   ["Williams", 16],
   ["Aston Martin", 7],
@@ -7052,7 +7052,13 @@
    "date": "2026-12-06",
    "len": 5.281,
    "laps": 58,
-   "days": "4–6 Dec"
+   "days": "4–6 Dec",
+   "res": {
+    "time": "1:27:36.635",
+    "pod": [["Max Verstappen", "Winner"], ["Oscar Piastri", "+1.672s"], ["Kimi Antonelli", "+2.315s"]],
+    "pole": "Isack Hadjar",
+    "fl": ["Max Verstappen", "1:27.335", 36, 217.686]
+   }
   }
  ],
  "ARCHIVE": {
@@ -10700,6 +10706,30 @@
     [20, 18, "Stroll"],
     [21, 77, "Bottas"],
     [22, 11, "Perez"]
+   ],
+   "race": [
+    ["1", 3, "Verstappen", 58, "1:27:36.635", 25, 4],
+    ["2", 81, "Piastri", 58, "+1.672s", 18, 5],
+    ["3", 12, "Antonelli", 58, "+2.315s", 15, 2],
+    ["4", 1, "Norris", 58, "+8.790s", 12, 7],
+    ["5", 63, "Russell", 58, "+9.533s", 10, 3],
+    ["6", 44, "Hamilton", 58, "+15.802s", 8, 6],
+    ["7", 16, "Leclerc", 58, "+17.050s", 6, 8],
+    ["8", 6, "Hadjar", 58, "+23.772s", 4, 1],
+    ["9", 10, "Gasly", 58, "+1:14.443", 2, 11],
+    ["10", 87, "Bearman", 58, "+1:23.174", 1, 14],
+    ["11", 43, "Colapinto", 58, "+1:25.366", 0, 13],
+    ["12", 27, "Hulkenberg", 58, "+1:26.310", 0, 12],
+    ["13", 30, "Lawson", 58, "+1:26.852", 0, 10],
+    ["14", 55, "Sainz", "", "", 0, 15],
+    ["15", 51, "Camara", "", "", 0, 18],
+    ["16", 14, "Alonso", "", "", 0, 19],
+    ["17", 23, "Albon", "", "", 0, 17],
+    ["18", 18, "Stroll", "", "", 0, 20],
+    ["19", 11, "Perez", "", "", 0, 22],
+    ["NC", 5, "Bortoleto", 36, "DNF", 0, 16],
+    ["NC", 77, "Bottas", 23, "DNF", 0, 21],
+    ["NC", 41, "Lindblad", 0, "DNF", 0, 9]
    ]
   }
  },
