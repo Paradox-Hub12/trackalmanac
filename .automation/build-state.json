@@ -128,24 +128,24 @@
  ],
  "pages": {
   "/": {
-   "hash": "6127ace6b721d42c4f75d54830c7c3c7034419c1",
-   "lastmod": "2026-12-06"
+   "hash": "774527f0eb34a69732612267780017e909db4987",
+   "lastmod": "2026-12-07"
   },
   "/championship/": {
-   "hash": "bb561206acb40a9d26850944649fa87b21ab67e5",
-   "lastmod": "2026-12-06"
+   "hash": "75e0ce12d95a189db041cdc102ac9e3e66ec9889",
+   "lastmod": "2026-12-07"
   },
   "/what-if/without-antonelli/": {
    "hash": "2a376cff012497ba4562f596edc37df81ae3870d",
    "lastmod": "2026-11-08"
   },
   "/drivers/": {
-   "hash": "ecb1f14232d77ded1cbc8f4440d814dcda4e291c",
-   "lastmod": "2026-12-06"
+   "hash": "9c9033ac40f0d71b77f5d737dfa69f1b5d00f040",
+   "lastmod": "2026-12-07"
   },
   "/teams/": {
-   "hash": "fbb92ae2de3fd0d993e72a69fcf78d23aa5f5991",
-   "lastmod": "2026-12-06"
+   "hash": "9b5af8410182a64343efea807c6686181fcc97dc",
+   "lastmod": "2026-12-07"
   },
   "/calendar/": {
    "hash": "94c17957cc7431d4b1a19531861ad5fcf777f70e",
@@ -240,12 +240,12 @@
    "lastmod": "2026-11-30"
   },
   "/races/2026/abu-dhabi/": {
-   "hash": "390a65584cb29954515b057053dfea9f680fe2bf",
-   "lastmod": "2026-12-06"
+   "hash": "9bf04765c8dd97ace06781538751e231481d1d75",
+   "lastmod": "2026-12-07"
   },
   "/history/": {
-   "hash": "8e4d8bfc31b12ce0906b12b9b4c928f82db09dbb",
-   "lastmod": "2026-12-06"
+   "hash": "ad88d7d6d1a19669102e5c7433a8940e60547aab",
+   "lastmod": "2026-12-07"
   },
   "/history/circuits/": {
    "hash": "6e11d038d1ef334888c20680a02e76c8f854fadc",
@@ -256,8 +256,8 @@
    "lastmod": "2026-10-21"
   },
   "/history/constructors/": {
-   "hash": "c920d990ccb575b525c5ebb58fdb65d0857da97c",
-   "lastmod": "2026-12-06"
+   "hash": "d064741d4b132292137972d363410413996276d6",
+   "lastmod": "2026-12-07"
   },
   "/archive/": {
    "hash": "0fba4e458b3c36f0b0c34261d1239919724a390e",
@@ -268,8 +268,8 @@
    "lastmod": "2026-12-06"
   },
   "/archive/2026/": {
-   "hash": "cefde94ab49dfdd2712fc08501e1a18b1d52cb0d",
-   "lastmod": "2026-12-06"
+   "hash": "087e5b050b0d6b54ef550735c6916c29ea5bf518",
+   "lastmod": "2026-12-07"
   },
   "/archive/2025/": {
    "hash": "32652a33b76d46d81079defdd3b052ebe8dff47c",
