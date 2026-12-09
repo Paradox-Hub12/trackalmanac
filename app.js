@@ -84,11 +84,12 @@ function keyToPath(k){if(k==="without-antonelli")return "/what-if/without-antone
   if(m=k.match(/^team-([\w-]+)$/))return "/teams/?team="+m[1];
   if(m=k.match(/^archive-(\d{4})$/))return `/archive/${m[1]}/`;
   if(k==="archive-1946-1949")return "/archive/1946-1949/";
-  if(m=k.match(/^history-([\w-]+)$/))return "/history/?driver="+m[1];
+  if(k.startsWith("pre:"))return k.slice(4);
+  if(m=k.match(/^history-([\w-]+)$/))return "/history/drivers/"+m[1]+"/";
   if(k==="hcons")return "/history/constructors/";
   if(k==="hcirc")return "/history/circuits/";
   if(k==="hregs")return "/history/regulations/";
-  if(m=k.match(/^hcirc-([\w-]+)$/))return "/history/circuits/?circuit="+m[1];
+  if(m=k.match(/^hcirc-([\w-]+)$/))return "/history/circuits/"+m[1]+"/";
   if(m=k.match(/^hcons-([\w-]+)$/))return "/history/constructors/?team="+m[1];
   if(m=k.match(/^heng-([\w-]+)$/))return "/history/constructors/?engine="+m[1];
   if(k==="game-picks")return "/game/picks/";if(k==="game-lb")return "/game/leaderboard/";if(k==="game-leagues")return "/game/leagues/";if(k==="game-account")return "/game/account/";
@@ -105,6 +106,8 @@ function pathToKey(){if(/^\/what-if\/without-antonelli\/?$/.test(location.pathna
   if(/^\/teams\/?$/.test(p))return q.get("team")?"team-"+q.get("team"):"teams";
   if(/^\/history\/?$/.test(p))return q.get("driver")?"history-"+q.get("driver"):"history";
   if(/^\/history\/regulations\/?$/.test(p))return "hregs";
+  /* full pages built by build.py (driver, circuit, season review): shown as served, see showPre() */
+  if(/^\/history\/(drivers|circuits)\/[a-z0-9-]+\/?$/.test(p)||/^\/review\/\d{4}\/?$/.test(p))return "pre:"+(p.endsWith("/")?p:p+"/");
   if(/^\/history\/circuits\/?$/.test(p))return q.get("circuit")?"hcirc-"+q.get("circuit"):"hcirc";
   if(/^\/history\/constructors\/?$/.test(p))return q.get("team")?"hcons-"+q.get("team"):q.get("engine")?"heng-"+q.get("engine"):"hcons";
   if(/^\/site-map\/?$/.test(p))return "sitemap";
@@ -120,12 +123,12 @@ function pageTitle(k){if(k==="without-antonelli")return "What if Antonelli had n
   if(k==="archive-1946-1949")return `Grand Prix Racing 1946–1949: Before the F1 World Championship${T}`;
   if(k.startsWith("hcons-")&&HIST&&HIST.tbyid&&HIST.tbyid[k.slice(6)])return `${HIST.tbyid[k.slice(6)].n}: F1 Team History, Stats & Records${T}`;
   if(k.startsWith("heng-")&&HIST&&HIST.ebyid&&HIST.ebyid[k.slice(5)])return `${HIST.ebyid[k.slice(5)].n} F1 Engines: History, Stats & Records${T}`;
-  if(k.startsWith("hcirc-")&&HIST&&HIST.cbyid&&HIST.cbyid[k.slice(6)])return `${HIST.cbyid[k.slice(6)].n}: F1 Circuit History, Records & Lap Record${T}`;
+  if(k.startsWith("hcirc-")&&HIST&&HIST.cbyid&&HIST.cbyid[k.slice(6)])return `${HIST.cbyid[k.slice(6)].n}: F1 Winners, Lap Record & History${T}`;
   if(k==="hcirc"||k.startsWith("hcirc-"))return `F1 Circuits: Every Track, Lap Records & Calendar Changes${T}`;
   if(k==="hregs")return `History of F1 Regulations 1946–2026 and Beyond, Explained${T}`;
   if(k==="game")return `Track Almanac Predictor: Free F1 Prediction Game${T}`;if(k==="game-picks")return `My Picks · Predictor${T}`;if(k==="game-lb")return `Predictor Leaderboard 2026${T}`;if(k==="game-leagues")return `Predictor Leagues${T}`;if(k==="game-account")return `Predictor Account${T}`;
   if(k==="hcons"||k.startsWith("hcons-")||k.startsWith("heng-"))return `F1 Constructors History: Every Team, Champion, Engine & Record${T}`;
-  if(k.startsWith("history-")&&HIST&&HIST.byid[k.slice(8)])return `${HIST.byid[k.slice(8)].n}: F1 Career Stats & Records${T}`;
+  if(k.startsWith("history-")&&HIST&&HIST.byid[k.slice(8)])return `${HIST.byid[k.slice(8)].n}: F1 Career Stats, Wins & Results${T}`;
   if(k==="history"||k.startsWith("history-"))return `F1 History: Every Driver, World Champion & All-Time Record${T}`;
   if(m=k.match(/^archive-(\d{4})$/)){const y=+m[1],a=ARCHIVE[y]||{};return a.next?`2027 F1 Calendar: All ${CAL2027.length} Races & Sprint Dates${T}`:a.live?`2026 Formula 1 Season${T}`:`${y} Formula 1 Season: Results, Standings & Champion${T}`;}
   if(k.startsWith("driver-")){const b=BIO[k.slice(7)];return b?`${b.name}: Profile, 2026 Season & Career Stats${T}`:`2026 F1 Drivers${T}`;}
@@ -303,7 +306,7 @@ function weekendResult(r,next){const x=r.res;
     <ol class="weekend-podium">${x.pod.slice(0,3).map((p,i)=>`<li><b>P${i+1}</b><i style="background:${tcol(teamAt(p[0],r.r)||teamOf(p[0]))}"></i><strong>${esc(p[0])}</strong></li>`).join("")}</ol>
     <dl class="weekend-facts"><div><dt>Winner’s time</dt><dd>${esc(x.time||SEASON[r.r]?.race?.[0]?.[4]||"—")}</dd></div><div><dt>Pole</dt><dd>${esc(x.pole||"—")}</dd></div><div><dt>Fastest lap</dt><dd>${x.fl?`${esc(x.fl[0])} · ${esc(x.fl[1])}`:"—"}</dd></div></dl>
     <a class="navbtn" href="${H("detail-"+r.r)}" data-detail="${r.r}">Full results →</a>
-    ${next?`<a class="navbtn weekend-next" href="${H("detail-"+next.r)}" data-detail="${next.r}">Next race: ${esc(next.gp.replace(" (Sepang)",""))} →<small>First session: ${tfmt(SCHED[next.r]?.[1]?.[0]?.[1]||next.date+"T12:00:00Z",null)}</small></a>`:`<p class="weekend-complete"><b>Season complete</b><br><a href="${H("championship")}" data-go="championship">Final championship standings →</a> · <a href="${H("game-lb")}" data-go="game-lb">Final Predictor leaderboard →</a></p>`}</div>`;}
+    ${next?`<a class="navbtn weekend-next" href="${H("detail-"+next.r)}" data-detail="${next.r}">Next race: ${esc(next.gp.replace(" (Sepang)",""))} →<small>First session: ${tfmt(SCHED[next.r]?.[1]?.[0]?.[1]||next.date+"T12:00:00Z",null)}</small></a>`:`<p class="weekend-complete"><b>Season complete</b><br><a href="/review/2026/">2026 season review →</a> · <a href="${H("championship")}" data-go="championship">Final championship standings →</a> · <a href="${H("game-lb")}" data-go="game-lb">Final Predictor leaderboard →</a></p>`}</div>`;}
 function weekendSession(n,k){if(k!=="race"&&k!=="sprint")return top3(n,k);
   const rows=sesRows(n,k);if(!rows)return top3(n,k);
   return rows.filter(x=>/^\d+$/.test(String(x[0]))&&+x[0]>=1&&+x[0]<=10).map(x=>`<span class="t3"><b>P${esc(x[0])}</b><i style="background:${tcol(teamAt(x[2],n))}"></i><strong>${esc(fullName(x[2]))}</strong><em>${esc(x[5])} pts</em></span>`).join("");}
@@ -1604,9 +1607,9 @@ function openHDriver(i){const d=HIST.by[i];if(!d)return;
     ${d.dod?`<div><span class="lbl">Died</span><b>${ldate(d.dod)}</b><small>aged ${ageAt(d.dob,d.dod)}</small></div>`:d.dob?`<div><span class="lbl">Age</span><b>${ageAt(d.dob)}</b></div>`:""}
     <div style="grid-column:1/-1"><span class="lbl">Teams</span><b style="font-weight:500">${d.teams.map(esc).join(" · ")||"—"}</b></div></div></div>
    ${d.facts.length?`<div><div class="mh"><h3>Achievements & facts</h3></div><ul class="hfacts">${d.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
-   ${bio?`<div><button class="navbtn sig" data-driver="${esc(d.ab)}">${HIST.now} season profile →</button></div>`:""}
+   <div class="mlinks"><a class="navbtn" href="/history/drivers/${esc(d.id)}/">Full career page: every season and win →</a>${bio?`<button class="navbtn sig" data-driver="${esc(d.ab)}">${HIST.now} season profile →</button>`:""}</div>
   </div>`;
-  modalShell("history",inner,tc,pv,nx);document.title=`${d.n}: F1 Career Stats & Records | Track Almanac`;setKey("history-"+d.id);}
+  modalShell("history",inner,tc,pv,nx);document.title=`${d.n}: F1 Career Stats, Wins & Results | Track Almanac`;setKey("history-"+d.id);}
 const ordn=n=>n+(n%100>=11&&n%100<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
 /* ---------- HISTORY · CONSTRUCTORS: constructors' champions, every team, engine makers, records ---------- */
 const CS={q:"",cc:"",era:"",show:"all",sort:"w",dir:-1,limit:60,rcat:0,rmore:{},esort:"w",edir:-1};
@@ -2498,6 +2501,7 @@ function openHCirc(i){histIndexCirc();histIndexTeams();const c=HIST.cby[i];if(!c
    ${(c.facts.length||(note.notes||[]).length)?`<div><div class="mh"><h3>Facts</h3></div><ul class="hfacts">${[...(note.notes||[]),...c.facts].map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
    ${c.races.length?`<div><div class="mh"><h3>Every race here</h3><span class="lbl">${c.races.length}</span></div><div class="tw"><table class="t" style="min-width:0"><thead><tr><th class="n">Year</th><th>Grand Prix</th><th>Winner</th><th>Team</th><th>Pole</th></tr></thead><tbody>
      ${[...c.races].reverse().map(([y,g,w,t,p])=>`<tr><td class="n">${y}</td><td>${esc(g)}</td><td>${w!=null?hdl(w):"—"}</td><td>${t!=null?tcl(t):"—"}</td><td>${p!=null?`<span style="color:var(--ink-2)">${esc(D(p).n||"")}</span>`:"—"}</td></tr>`).join("")}</tbody></table></div></div>`:""}
+   <div class="mlinks"><a class="navbtn" href="/history/circuits/${esc(c.id)}/">Full circuit page →</a></div>
   </div>`;
   modalShell("hcirc",inner,"var(--signal)",pv,nx);loadTrackMap();setKey("hcirc-"+c.id);document.title=pageTitle("hcirc-"+c.id);loadMaps().then(()=>document.querySelectorAll(".modal svg.cmap").forEach(fillMap));}
 function viewPage(k){const p=PAGES[k];return `<article class="doc"><span class="lbl">${SITE.name}</span><h1>${p.t}</h1>${p.b}</article>`;}
@@ -2672,6 +2676,14 @@ function freezeCols(){document.querySelectorAll(".tw>table.t").forEach(tb=>{cons
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",run);}
 function pinSizes(){const p=$(".dnav.pin"),j=$(".jump"),R=document.documentElement.style;R.setProperty("--pinh",(p?p.offsetHeight:0)+"px");R.setProperty("--jumph",(j?j.offsetHeight:0)+"px");}
 window.addEventListener("resize",()=>pinSizes());
+/* pages that exist only as served HTML (driver and circuit pages, season review): keep what the server sent; after
+   back/forward from another page, fetch the page and show its content */
+function showPre(p){const hist=p.startsWith("/history/");setNav(hist?"history":"");$("#sheetname").textContent=hist?"F1 HISTORY":"2026 · SEASON REVIEW";
+  const done=()=>{const t=$("#app [data-pre]");document.title=(t&&t.dataset.title)||document.title;};
+  if($(`#app [data-pre="${p}"]`)){done();return;}
+  $("#app").innerHTML=`<div class="pagehead"><div><p class="dload">Loading…</p></div></div>`;
+  fetch(p).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const m=t.match(/<main id="app">([\s\S]*?)<\/main>/);if(curKey()!=="pre:"+p)return;$("#app").innerHTML=m?m[1]:viewNotFound();done();window.scrollTo(0,0);})
+    .catch(()=>{location.reload();});}
 function route(){const _yr=$(".yrail"),yrX=_yr?_yr.scrollLeft:null;document.body.classList.remove("fs-lock","pzmode");document.title="Track Almanac · Races. Drivers. Teams. Numbers.";
   document.querySelectorAll("[data-clock]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.clock===CLOCK));
   document.querySelectorAll("[data-unit]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.unit===UNIT));
@@ -2679,6 +2691,7 @@ function route(){const _yr=$(".yrail"),yrX=_yr?_yr.scrollLeft:null;document.body
   clearInterval(t); closeDrawer();
   const h=curKey();
   if(gKeys.includes(h)){gameRoute(h);}
+  else if(h.startsWith("pre:")){showPre(h.slice(4));}
   else if(h==="hregs"){if(!$(".regs"))$("#app").innerHTML=`<div class="hist regs" data-mode="g"><div class="pagehead"><div><span class="lbl">Formula 1 history</span><h2 class="h1">Regulations</h2><p class="dload">Loading…</p>${htabs("g")}</div></div></div>`;$("#sheetname").textContent="F1 HISTORY";setNav("history");document.title=pageTitle("hregs");
     Promise.all([loadHist(),loadRegs(),loadDict()]).then(()=>{if(curKey()!=="hregs"||$(".regs .rgera"))return;histIndexTeams();$("#app").innerHTML=viewRegs();pinSizes();regsInit();}).catch(()=>{const n=$(".dload");if(n)n.textContent="This page could not be loaded. Check your connection and reload.";});}
   else if(h==="dictionary"){if(!$(".dict")){const q0=new URLSearchParams(location.search).get("q");if(q0)DS.q=q0;}if(!$(".dict"))$("#app").innerHTML=DICT?viewDict():`<div class="dict"><div class="pagehead"><div><span class="lbl">Formula 1 A to Z</span><h2 class="h1">F1 dictionary</h2><p class="dload">Loading…</p></div></div></div>`;$("#sheetname").textContent="F1 DICTIONARY";setNav("");document.title=pageTitle("dictionary");

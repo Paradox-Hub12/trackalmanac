@@ -6,7 +6,7 @@ name: Rebuild site
 on:
   push:
     branches: [main]
-    paths: ["src/**", "build.py", "historylib.py"]
+    paths: ["src/**", "build.py", "historylib.py", "sitepages.py"]
   workflow_dispatch:
 
 permissions:

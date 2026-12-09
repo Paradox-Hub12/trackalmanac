@@ -19,6 +19,7 @@ This repository is the master copy of the site. Start any change from the files 
 | `downloads/` | The four printable 2027 calendar PDFs (with/without track maps, dark/light). Made by `node scripts/calendar_pdf.mjs`; re-run it when `CAL2027` changes | when the calendar changes |
 | `src/circuitmaps.json` | Track outline of every circuit layout for the Circuits page (F1DB circuit SVGs by Jules Roy, CC BY 4.0). Made by `scripts/history.py` | rarely |
 | `historylib.py` | Works out the History page (career stats, champions, records, countries) at build time. Rounds newer than `src/history.json` are added from `src/data.json`, so it stays current after every race | — |
+| `sitepages.py` | Builds one page per driver (`/history/drivers/<id>/`, season-by-season results and every win), one per circuit (`/history/circuits/<id>/`, every race, winners, lap record, map) and the season review (`/review/<year>/`), all from the history data. The app shows these pages as served; the History lists' pop-up cards link to them | — |
 | `src/world.json` | World map outline for the 2027 route map (Natural Earth 1:110m via world-atlas, public domain, already projected) | design work |
 | `build.py` | Builds the site from `src/` | — |
 | `scripts/update.py` | Fetches new results into `src/data.json` | — |

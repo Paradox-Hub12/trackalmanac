@@ -187,7 +187,8 @@ def compute(base, D):
     # current season: is the title already decided? Replay the rounds run so far and find the first one after which
     # nobody can catch the leader (25 a race and 8 a sprint still to come; a tie goes to the driver with more wins)
     clinched = None
-    if not season_done:
+    # replay unless the history file already marks the deciding race (keeps working once the season is over)
+    if not any(races[k].get("dec") for k in by_year.get(year_now, [])):
         rnds = sorted(D["RACES"], key=lambda r: r["r"])
         pts, wins = {}, {}
         for k in by_year.get(year_now, []):

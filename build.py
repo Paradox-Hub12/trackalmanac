@@ -38,7 +38,7 @@ MEDIA = os.path.join(ROOT, "src", "media.json")
 WORLD = os.path.join(ROOT, "src", "world.json")
 HISTBASE = os.path.join(ROOT, "src", "history.json")
 sys.path.insert(0, ROOT)
-import historylib
+import historylib, sitepages
 SITE = "https://trackalmanac.com"
 STATE = os.path.join(ROOT, ".automation", "build-state.json")
 YEAR = 2026
@@ -492,7 +492,7 @@ def static_page(S, key):
 
 
 def history_page(S):
-    H = S.HIST; dv = {d["i"]: d for d in H["drivers"]}; nm = lambda i: esc(dv[i]["n"]) if i in dv else ""
+    H = S.HIST; dv = {d["i"]: d for d in H["drivers"]}; nm = lambda i: '<a href="/history/drivers/%s/">%s</a>' % (dv[i]["id"], esc(dv[i]["n"])) if i in dv else ""
     lead = ("Every driver to start or enter a Formula 1 World Championship race since 1950: %d drivers across %d races. "
             "World champions by year, every champion's titles, all-time records and stats by country." % (len(H["drivers"]), H["races"]))
     out = [pagehead("Formula 1 history: drivers", lead, "Formula 1 history")]
@@ -504,13 +504,13 @@ def history_page(S):
                      "%s (%s)" % (nm(t[2][0]), fmtn(t[2][2])) if len(t) > 2 else "", won])
     out.append(sec("World champions by year", table(["Year", "Champion", "Pts", "Runner-up", "Third", "Title won at"], rows)))
     ch = sorted((d for d in H["drivers"] if d["t"]), key=lambda d: (-d["t"], d["ty"][0]))
-    out.append(sec("All world champions", table(["Driver", "Titles", "Years"], [[esc(d["n"]), d["t"], ", ".join(map(str, d["ty"]))] for d in ch])))
+    out.append(sec("All world champions", table(["Driver", "Titles", "Years"], [[nm(d["i"]), d["t"], ", ".join(map(str, d["ty"]))] for d in ch])))
     for c in H["records"]:
         items = "".join("<h3>%s</h3><ol>%s</ol>" % (esc(it["t"]), "".join("<li>%s: %s%s</li>" % (nm(r[0]), fmtn(r[1]) if not isinstance(r[1], str) else esc(r[1]), (" (%s)" % esc(r[2])) if r[2] else "") for r in it["rows"][:5])) for it in c["items"])
         out.append(sec("Records: %s" % esc(c["cat"].lower()), items))
     ds = sorted(H["drivers"], key=lambda d: d["n"])
     out.append(sec("All Formula 1 drivers", table(["Driver", "Nationality", "Years", "Starts", "Wins", "Podiums", "Poles", "Titles"],
-               [[esc(d["n"]), esc(H["ccn"].get(d["cc"], d["cc"] or "")), "%d–%d" % tuple(d["y"]) if d["y"] else "", d["s"], d["w"], d["p"], d["pl"], d["t"]] for d in ds])))
+               [[nm(d["i"]), esc(H["ccn"].get(d["cc"], d["cc"] or "")), "%d–%d" % tuple(d["y"]) if d["y"] else "", d["s"], d["w"], d["p"], d["pl"], d["t"]] for d in ds])))
     out.append(sec("Drivers by country", table(["Country", "Drivers", "Wins", "Titles"], [[esc(c["n"]), c["d"], c["w"], c["t"]] for c in H["countries"]])))
     return "".join(out)
 
@@ -558,7 +558,7 @@ def history_circ_page(S, D):
     out.append(sec("Calendar changes", ch + fut))
     for it in H["crecords"][0]["items"]:
         out.append(sec(esc(it["t"]), "<ol>%s</ol>" % "".join("<li>%s: %s%s</li>" % (esc(cb[r[0]]["n"]), fmtn(r[1]) if not isinstance(r[1], str) else esc(r[1]), (" (%s)" % esc(r[2])) if r[2] else "") for r in it["rows"][:5])))
-    rows = [[esc(c["n"]), esc(c["place"]), esc(H["ccn"].get(c["cc"], c["cc"])), ("%d–%d" % tuple(c["y"])) if c["y"] else "", c["r"], ("%.3f km" % c["len"]) if c["len"] else "",
+    rows = [[('<a href="/history/circuits/%s/">%s</a>' % (c["id"], esc(c["n"])) if c["r"] else esc(c["n"])), esc(c["place"]), esc(H["ccn"].get(c["cc"], c["cc"])), ("%d–%d" % tuple(c["y"])) if c["y"] else "", c["r"], ("%.3f km" % c["len"]) if c["len"] else "",
              ("%s (%s, %d)" % (c["rec"][1], esc(dv[c["rec"][2]]["n"]) if c["rec"][2] in dv else "", c["rec"][4])) if c["rec"] else ""] for c in sorted(H["circuits"], key=lambda c: -c["r"])]
     out.append(sec("All Formula 1 circuits", table(["Circuit", "Location", "Country", "Years", "Grands Prix", "Length", "Lap record"], rows)))
     return "".join(out)
@@ -816,7 +816,8 @@ def build(out, data_path=DATA):
         archv[y] = vhash(txt)
     data += "const ARCHDATA={};const ARCHV=%s;\n" % json.dumps(archv, separators=(",", ":"))
     # history page data (all drivers, champions, records), loaded only on /history/
-    HIST = historylib.compute(load_data(HISTBASE), D) if os.path.exists(HISTBASE) else None
+    hbase = load_data(HISTBASE) if os.path.exists(HISTBASE) else None
+    HIST = historylib.compute(hbase, D) if hbase else None
     htxt = json.dumps(HIST, ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(out, "data", "history.json"), "w", encoding="utf-8").write(htxt)
     data += "const HISTV=%s;\n" % json.dumps(vhash(htxt))
@@ -867,6 +868,13 @@ def build(out, data_path=DATA):
             open(os.path.join(imgdir, name), "wb").write(raw); written.add(name)
             ti[f[:-4]] = ["/img/" + name] + ([tnotes[f[:-4]]] if f[:-4] in tnotes else [])
     data += "const TRACKIMG=%s;\n" % json.dumps(ti, separators=(",", ":"))
+    S = Site(D, app); S.HIST = HIST
+    X = None; review = ""; extra = []
+    if HIST:
+        X = sitepages.Ctx(HIST, hbase, D, sys.modules[__name__], YEAR, lambda n: S.path("detail-%d" % n) if any(r["r"] == n for r in S.RACES) else "")
+        lbp = os.path.join(ROOT, "data", "game", "leaderboard-%d.json" % YEAR)
+        review = sitepages.season_review(X, json.load(open(lbp, encoding="utf-8")) if os.path.exists(lbp) else None)
+        extra = sitepages.driver_pages(X) + sitepages.circuit_pages(X, json.load(open(cm, encoding="utf-8")) if os.path.exists(cm) else {})
     data_x = extract_images(data, imgdir, written)
     app_x = extract_images(app, imgdir, written)
     css_x = extract_images(css, imgdir, written)
@@ -875,7 +883,6 @@ def build(out, data_path=DATA):
     open(os.path.join(out, "data.js"), "w", encoding="utf-8").write(data_x)
     open(os.path.join(out, "app.js"), "w", encoding="utf-8").write(app_x)
     assets = {"css": vhash(css_x), "data": vhash(data_x), "app": vhash(app_x)}
-    S = Site(D, app); S.HIST = HIST
     assert wa_url(S), "src/app.html: const SITE needs whatsapp (the channel address)"
     assert ig_url(S), "src/app.html: const SITE needs instagram"
     body = body.replace("__WHATSAPP__", esc(wa_url(S))).replace("__INSTAGRAM__", esc(ig_url(S)))   # footer links
@@ -884,6 +891,7 @@ def build(out, data_path=DATA):
 
     home = [("Home", "/")]
     pages = []
+    pre = lambda path, title, main: '<div class="prepage" data-pre="%s" data-title="%s">%s</div>' % (path, esc(title), main)
     def add(key, title, desc, h1, main, sheet, bc, ld=None, path=None, noindex=False):
         pages.append({"key": key, "path": path or S.path(key), "title": title, "desc": desc, "h1": h1, "main": main, "sheet": sheet,
                       "ld": (ld or []) + [crumbs(bc)], "noindex": noindex})
@@ -895,6 +903,12 @@ def build(out, data_path=DATA):
     add("championship", "2026 F1 Championship Standings & Points Breakdown | Track Almanac",
         "2026 Formula 1 drivers' and constructors' standings after round %d, results grid for every Grand Prix, points progression and season statistics." % len(S.done),
         "2026 F1 Championship standings", championship_page(S), "2026 CHAMPIONSHIP · POINTS", home + [("2026 Championship", "/championship/")])
+    if review:
+        fin = all(r.get("res") for r in S.RACES)
+        add("review-%d" % YEAR, "%d F1 Season Review: Champions, Stats & Every Race | Track Almanac" % YEAR,
+            "The %d Formula 1 season %s: %s champion with %s points, %s constructors' champions, every winner, firsts, team-mate battles and the season in numbers." % (
+                YEAR, "in review" if fin else "so far", S.DRIVERS[0][0], fmtn(S.DRIVERS[0][3]), S.CONS[0][0]),
+            "%d Formula 1 season review" % YEAR, pre("/review/%d/" % YEAR, "%d F1 Season Review: Champions, Stats & Every Race | Track Almanac" % YEAR, review), "%d · SEASON REVIEW" % YEAR, home + [("%d Season review" % YEAR, "/review/%d/" % YEAR)], path="/review/%d/" % YEAR)
     add("without-antonelli", "What if Antonelli had never raced in 2026? | Track Almanac",
         "A hypothetical, just for fun: recalculate the 2026 standings and Grand Prix wins without Antonelli, using Track Almanac's latest results.",
         "What if Antonelli had never raced in 2026?", whatif, "2026 · WHAT IF?", home + [("Without Antonelli", "/what-if/without-antonelli/")])
@@ -933,6 +947,8 @@ def build(out, data_path=DATA):
         add("hcons", "F1 Constructors History: Every Team, Champion, Engine & Record | Track Almanac",
             "Every Formula 1 constructor since 1950 (%d teams, %d engine makers): constructors' champions by year, team and engine records like most wins and consecutive titles, and team histories." % (len(S.HIST["teams"]), len(S.HIST["engines"])),
             "Formula 1 history: constructors", history_cons_page(S), "F1 HISTORY", home + [("History", "/history/"), ("Constructors", "/history/constructors/")])
+    for x in extra:
+        add(x["key"], x["title"], x["desc"], x["h1"], pre(x["path"], x["title"], x["main"]), x["sheet"], home + x["bc"], x["ld"], path=x["path"])
     add("archive", "F1 Season Archive 1946–2025: Results & Champions | Track Almanac",
         "Every Formula 1 World Championship season since 1950: champions, Grand Prix winners, poles, fastest laps, sprint results and full standings, plus Grand Prix racing from 1946 to 1949.",
         "Formula 1 season archive", archive_index_page(S), "SEASON ARCHIVE", home + [("Archive", "/archive/")])

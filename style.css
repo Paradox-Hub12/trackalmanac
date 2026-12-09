@@ -1362,6 +1362,17 @@ a.dcard,a.tcard{text-decoration:none;color:inherit}
 .rstops button[aria-pressed="true"]{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 12%,var(--panel));color:var(--ink)}
 /* history */
 /* circuits */
+.prepage .facts.hstats{margin-top:4px}
+.prepage a:not(.navbtn){color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.prepage a:not(.navbtn):hover{color:var(--signal)}
+.prepage .hfacts{margin:0;padding-left:20px;line-height:1.55}.prepage .hfacts li{margin:4px 0}
+.prepage .dmore{margin:26px 0 8px;font-family:var(--f-data);font-size:13px;letter-spacing:.04em}
+.prepage .tw{margin-top:6px}.prepage table.kv th{text-align:left;color:var(--ink-3);font-weight:500;width:9em;white-space:nowrap}
+.cpwrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:start}
+svg.cpage{width:100%;height:auto;max-width:260px;color:var(--ink);background:var(--panel);border:1px solid var(--rule)}
+@media (max-width:640px){.cpwrap{grid-template-columns:1fr}svg.cpage{max-width:220px;margin:0 auto}}
+.rvcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.mlinks{display:flex;flex-wrap:wrap;gap:8px}
 .dlbox{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:14px;padding:14px 16px;border:1.5px solid var(--rule-2);border-left:4px solid var(--signal);background:var(--panel)}
 .dlbox p{margin:4px 0 0;color:var(--ink-2);font-size:14px}
 .dlopts{display:flex;flex-wrap:wrap;gap:10px 24px}

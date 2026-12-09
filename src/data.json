@@ -7171,7 +7171,10 @@
     ["16", 43, "Colapinto", "1:21.200", "1:21.270", "", "18"],
     ["17", 14, "Alonso", "1:21.969", "", "", "10"],
     ["18", 11, "Perez", "1:22.605", "", "", "7"],
-    ["19", 77, "Bottas", "1:23.244", "", "", "8"]
+    ["19", 77, "Bottas", "1:23.244", "", "", "8"],
+    ["20", 3, "Verstappen", "No time", "", "", ""],
+    ["21", 55, "Sainz", "No time", "", "", ""],
+    ["22", 18, "Stroll", "No time", "", "", ""]
    ],
    "fp1": [
     ["1", 16, "Leclerc", "1:20.267", "33"],
@@ -9129,7 +9132,9 @@
     ["17", 55, "Sainz", "1:35.312", "", "", "9"],
     ["18", 14, "Alonso", "1:35.388", "", "", "9"],
     ["19", 11, "Perez", "1:35.913", "", "", "9"],
-    ["20", 77, "Bottas", "1:38.011", "", "", "8"]
+    ["20", 77, "Bottas", "1:38.011", "", "", "8"],
+    ["21", 87, "Bearman", "No time", "", "", ""],
+    ["22", 18, "Stroll", "No time", "", "", ""]
    ],
    "fp1": [
     ["1", 63, "Russell", "1:34.077", "28"],
@@ -24627,7 +24632,10 @@
    "iwasa": ["Ayumu Iwasa", "Red Bull Racing", "FP1 driver"],
    "crawford": ["Jak Crawford", "Aston Martin", "FP1 driver"],
    "vandoorne": ["Stoffel Vandoorne", "Aston Martin", "FP1 driver"]
-  }
+  },
+  "12": {"lawson": ["Liam Lawson", "Red Bull Racing", "stand-in"], "tsunoda": ["Yuki Tsunoda", "Racing Bulls", "stand-in"]},
+  "13": {"lawson": ["Liam Lawson", "Red Bull Racing", "stand-in"], "tsunoda": ["Yuki Tsunoda", "Racing Bulls", "stand-in"]},
+  "14": {"lawson": ["Liam Lawson", "Red Bull Racing", "stand-in"], "tsunoda": ["Yuki Tsunoda", "Racing Bulls", "stand-in"]}
  },
  "NEWS": {
   "20": [

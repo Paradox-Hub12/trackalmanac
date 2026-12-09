@@ -4,7 +4,7 @@
 //   python3 build.py
 //   node scripts/site_check.mjs                         every page, 5 widths, dark and light
 //   node scripts/site_check.mjs / /championship/        only these pages
-//   node scripts/site_check.mjs --quick                 every page at 390px (dark) and 1366px (light)
+//   node scripts/site_check.mjs --quick                 every page at 390px (dark) and 1366px (light); a sample of the driver and circuit pages
 //
 // For each page it checks: no JavaScript errors, nothing wider than the screen (no sideways scrolling), and that
 // the page has a <title> and an <h1>/<h2>. Google Fonts, Analytics and Firebase are blocked during the check
@@ -25,6 +25,12 @@ if (!pages.length) {
   const sm = readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   pages = [...sm.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map(m => m[1]);
   pages.push("/game/picks/", "/game/account/", "/game/leagues/", "/404.html");
+  // --quick: the ~940 driver and circuit pages share one template, so check a spread-out sample of them
+  if (quick) {
+    const sample = (re, n) => { const all = pages.filter(u => re.test(u)); const step = Math.max(1, Math.floor(all.length / n)); return new Set(all.filter((u, i) => i % step === 0)); };
+    const keepD = sample(/^\/history\/drivers\/./, 25), keepC = sample(/^\/history\/circuits\/./, 10);
+    pages = pages.filter(u => !/^\/history\/(drivers|circuits)\/./.test(u) || keepD.has(u) || keepC.has(u));
+  }
 }
 const combos = quick ? [[390, "dark"], [1366, "light"]] : [[320, "dark"], [390, "light"], [820, "dark"], [1024, "light"], [1366, "dark"]];
 
