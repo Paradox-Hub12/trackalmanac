@@ -7057,7 +7057,9 @@
     "time": "1:27:36.635",
     "pod": [["Max Verstappen", "Winner"], ["Oscar Piastri", "+1.672s"], ["Kimi Antonelli", "+2.315s"]],
     "pole": "Isack Hadjar",
-    "fl": ["Max Verstappen", "1:27.335", 36, 217.686]
+    "fl": ["Max Verstappen", "1:27.335", 36, 217.686],
+    "cls": "Max Verstappen won the season finale by passing Oscar Piastri for the lead on the penultimate lap, a record sixth Abu Dhabi Grand Prix win. Isack Hadjar lost the lead from his first pole position to Kimi Antonelli at the start, was then passed by Verstappen and finished eighth. Antonelli took third, and Lando Norris was given a five-second penalty after the race for gaining an advantage off the track while defending against George Russell, dropping him to fifth and costing McLaren third place in the Constructors' Championship by one point. Arvid Lindblad's race ended in first-lap contact with Pierre Gasly, who received a five-second penalty, and Gabriel Bortoleto retired with a hydraulic failure.",
+    "pit": ["Williams", "Alexander Albon", "1.95s"]
    }
   }
  ],
@@ -10313,28 +10315,28 @@
     ["22", 77, "Bottas", "+3.655s", "27"]
    ],
    "quali": [
-    ["1", 12, "Antonelli", "1:34.684", "1:35.086", "1:33.893", ""],
-    ["2", 3, "Verstappen", "1:35.264", "1:34.394", "1:34.151", ""],
-    ["3", 63, "Russell", "1:34.664", "1:34.617", "1:34.224", ""],
-    ["4", 1, "Norris", "1:35.109", "1:34.766", "1:34.244", ""],
-    ["5", 6, "Hadjar", "1:35.413", "1:35.064", "1:34.592", ""],
-    ["6", 41, "Lindblad", "1:35.456", "1:34.963", "1:34.668", ""],
-    ["7", 81, "Piastri", "1:35.491", "1:34.763", "1:34.899", ""],
-    ["8", 30, "Lawson", "1:35.489", "1:35.048", "1:35.090", ""],
-    ["9", 10, "Gasly", "1:35.718", "1:34.559", "1:35.105", ""],
-    ["10", 43, "Colapinto", "1:35.930", "1:34.982", "1:35.314", ""],
-    ["11", 16, "Leclerc", "1:35.040", "1:35.197", "", ""],
-    ["12", 44, "Hamilton", "1:35.743", "1:35.253", "", ""],
-    ["13", 27, "Hulkenberg", "1:35.710", "1:35.460", "", ""],
-    ["14", 55, "Sainz", "1:35.588", "1:35.641", "", ""],
-    ["15", 5, "Bortoleto", "1:36.149", "1:35.993", "", ""],
-    ["16", 23, "Albon", "1:35.856", "1:36.125", "", ""],
-    ["17", 51, "Camara", "1:36.220", "", "", ""],
-    ["18", 11, "Perez", "1:37.383", "", "", ""],
-    ["19", 14, "Alonso", "1:37.400", "", "", ""],
-    ["20", 18, "Stroll", "1:37.550", "", "", ""],
-    ["21", 77, "Bottas", "1:37.601", "", "", ""],
-    ["22", 87, "Bearman", "1:48.005", "", "", ""]
+    ["1", 12, "Antonelli", "1:34.684", "1:35.086", "1:33.893", "26"],
+    ["2", 3, "Verstappen", "1:35.264", "1:34.394", "1:34.151", "21"],
+    ["3", 63, "Russell", "1:34.664", "1:34.617", "1:34.224", "26"],
+    ["4", 1, "Norris", "1:35.109", "1:34.766", "1:34.244", "21"],
+    ["5", 6, "Hadjar", "1:35.413", "1:35.064", "1:34.592", "22"],
+    ["6", 41, "Lindblad", "1:35.456", "1:34.963", "1:34.668", "25"],
+    ["7", 81, "Piastri", "1:35.491", "1:34.763", "1:34.899", "24"],
+    ["8", 30, "Lawson", "1:35.489", "1:35.048", "1:35.090", "25"],
+    ["9", 10, "Gasly", "1:35.718", "1:34.559", "1:35.105", "24"],
+    ["10", 43, "Colapinto", "1:35.930", "1:34.982", "1:35.314", "23"],
+    ["11", 16, "Leclerc", "1:35.040", "1:35.197", "", "17"],
+    ["12", 44, "Hamilton", "1:35.743", "1:35.253", "", "18"],
+    ["13", 27, "Hulkenberg", "1:35.710", "1:35.460", "", "16"],
+    ["14", 55, "Sainz", "1:35.588", "1:35.641", "", "18"],
+    ["15", 5, "Bortoleto", "1:36.149", "1:35.993", "", "12"],
+    ["16", 23, "Albon", "1:35.856", "1:36.125", "", "18"],
+    ["17", 51, "Camara", "1:36.220", "", "", "9"],
+    ["18", 11, "Perez", "1:37.383", "", "", "11"],
+    ["19", 14, "Alonso", "1:37.400", "", "", "10"],
+    ["20", 18, "Stroll", "1:37.550", "", "", "10"],
+    ["21", 77, "Bottas", "1:37.601", "", "", "11"],
+    ["22", 87, "Bearman", "1:48.005", "", "", "8"]
    ],
    "grid": [
     [1, 3, "Verstappen"],
@@ -10749,7 +10751,8 @@
     "5": [["S", 1, 15, 0], ["M", 16, 30, 0], ["S", 31, 36, 0]],
     "77": [["M", 1, 23, 0]]
    },
-   "wxm": [[25.5, 28.5, 29.0, 38.8, 1, 5.1], [24.8, 27.2, 27.5, 37.8, 0, 4.4], [25.4, 26.8, 28.3, 32.8, 0, 3.2]]
+   "wxm": [[25.5, 28.5, 29.0, 38.8, 1, 5.1], [24.8, 27.2, 27.5, 37.8, 0, 4.4], [25.4, 26.8, 28.3, 32.8, 0, 3.2]],
+   "wxnote": "A dry evening race into the night, with air temperatures of 25.4–26.8°C and track temperatures of 28.3–32.8°C."
   }
  },
  "LAPS": {
