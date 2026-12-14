@@ -312,14 +312,51 @@ function weekendSession(n,k){if(k!=="race"&&k!=="sprint")return top3(n,k);
   return rows.filter(x=>/^\d+$/.test(String(x[0]))&&+x[0]>=1&&+x[0]<=10).map(x=>`<span class="t3"><b>P${esc(x[0])}</b><i style="background:${tcol(teamAt(x[2],n))}"></i><strong>${esc(fullName(x[2]))}</strong><em>${esc(x[5])} pts</em></span>`).join("");}
 function weekendNews(r){const N=((typeof NEWS!=="undefined"&&NEWS[r.r])||[]).slice().sort((a,b)=>Date.parse(b[0])-Date.parse(a[0])).slice(0,4);
   return N.length?`<aside class="weekend-news"><span class="lbl">Latest from ${esc(pName(r.r))}</span><ul class="pnews">${N.map((x,i)=>`<li${i?"":' class="top"'}><time datetime="${esc(x[0])}">${tfmt(x[0],null,{hour:"2-digit",minute:"2-digit"})}</time><span>${esc(x[1])}</span></li>`).join("")}</ul></aside>`:"";}
+/* home page: what's next and what just happened; everything else is one tap away.
+   Race week (first session within 5 days): the weekend schedule with live session status.
+   Off-season (season complete, after the last Tuesday): a 2027 card instead of the race card. */
+const HOME_PLATES=4;
+function cal27Start(){const c=(typeof CAL2027!=="undefined"&&CAL2027[0])||null;if(!c)return null;
+  const M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11},last=c[5].split("–").pop().trim().split(" ");
+  const mon=last[1]||c[5].split(" ").pop();return {c,date:new Date(Date.UTC(2027,M[mon],+last[0],12))};}
+function offSeasonCard(){const s=cal27Start(),T=typeof TEST2027!=="undefined"?TEST2027:null;
+  const days=s?Math.max(0,Math.ceil((s.date.getTime()-Date.now())/864e5)):null;
+  const td=T?`${+T[2].slice(8)}–${+T[3].slice(8)} ${fmt(T[3],{month:"short"})}`:"";
+  return `<section class="sheet off" aria-labelledby="nr">
+      <div class="l">
+        <span class="lbl">Off-season · 2026 complete</span>
+        <h2 class="h1" id="nr">2027 season</h2>
+        ${s?`<p class="offlead">Starts with the ${esc(s.c[1])}, ${esc(s.c[5])}${T?`, after pre-season testing in ${esc(T[1])} on ${esc(td)}`:""}.</p>`:""}
+        ${days!=null?`<div class="offcd"><b>${days}</b><span>day${days===1?"":"s"} to the first race</span></div>`:""}
+        <div class="offbtns"><a class="navbtn sig" href="/archive/2027/">2027 calendar and line-ups →</a><a class="navbtn" href="/downloads/track-almanac-2027-calendar-track-maps-${THEME==="light"?"light":"dark"}.pdf" download>Calendar PDF</a></div>
+        <div class="pcm">${pcard()}</div>
+      </div>
+      <div class="r offr">
+        <span class="lbl">2026 champions</span>
+        <div class="champ"><i style="background:${tcol(DRIVERS[0][2])}"></i><div><b>${esc(DRIVERS[0][0])}</b><small>Drivers' champion · ${esc(DRIVERS[0][2])} · ${DRIVERS[0][3]} pts</small></div></div>
+        <div class="champ"><i style="background:${tcol(CONSTRUCTORS[0][0])}"></i><div><b>${esc(CONSTRUCTORS[0][0])}</b><small>Constructors' champions · ${CONSTRUCTORS[0][1]} pts</small></div></div>
+        <a class="navbtn" href="/review/2026/">2026 season review →</a>
+        <div class="pcd">${pcard()}</div>
+      </div>
+    </section>`;}
+function exploreStrip(){const X=[["/review/2026/","2026 season review","Champions, every race, firsts and team-mate battles"],
+    ["/what-if/without-antonelli/","What if?","The 2026 season without its champion"],
+    ["/history/","Drivers and circuits","Every F1 driver and circuit since 1950"],
+    ["/archive/2027/","2027 calendar","24 races, line-ups and a printable PDF"]];
+  return `<section class="explore" aria-label="Explore"><div class="sec"><h2>Explore</h2></div><div class="exg">${X.map(([u,t,d])=>`<a class="exc" href="${u}"><b>${t}</b><span>${d}</span><i aria-hidden="true">→</i></a>`).join("")}</div></section>`;}
+function plateBlock(title,lbl,list,id,extra){if(!list.length)return "";const more=list.length>HOME_PLATES;
+  return `<div class="sec" style="margin-top:4px"><h2>${title}</h2><div class="secbar"><span class="lbl">${lbl}</span>${extra||""}</div></div>
+      <div class="plates${more?" short":""}" id="${id}">${list.map(plateHTML).join("")}</div>
+      ${more?`<button class="navbtn platesall" data-platesall="${id}" aria-controls="${id}">Show all ${list.length} →</button>`:""}`;}
 function viewSeason(){
-  const weekend=homeWeekend(),nr=weekend.race,finished=weekend.mode!=="next", n=RACES.length, st=raceStart(nr), tz=SCHED[nr.r]?.[0];
+  const weekend=homeWeekend(),nr=weekend.race,mode=weekend.mode,finished=mode!=="next", n=RACES.length, st=raceStart(nr), tz=SCHED[nr.r]?.[0];
   const list=plateOrder==="asc"?done:[...done].reverse();
   const upcoming=RACES.filter(r=>!r.res);
-  return `
-  ${ribbon()}
-  <div class="home">
-    <section class="sheet${finished?" weekend-done":""}" data-home-weekend="${homeWeekendKey(weekend)}" aria-labelledby="nr">
+  const first=SCHED[nr.r]?.[1]?.[0]?.[1];
+  const raceWeek=mode==="next"&&first&&Date.parse(first)-Date.now()<5*864e5;
+  const sorter=`<div class="sort" role="group" aria-label="Order"><button data-order="asc" aria-pressed="${plateOrder==="asc"}">Round 1 first</button><button data-order="desc" aria-pressed="${plateOrder==="desc"}">Latest first</button></div>`;
+  const hero=mode==="complete"?offSeasonCard():`
+    <section class="sheet slim${finished?" weekend-done":""}" data-home-weekend="${homeWeekendKey(weekend)}" aria-labelledby="nr">
       <div class="l">
         <span class="lbl">${finished?`Round ${nr.r} / ${n} · ${esc(nr.gp.replace(" (Sepang)",""))} · Result`:`Next · Round ${nr.r} / ${n}`}</span>
         <h2 class="h1" id="nr">${esc(nr.short)}</h2>
@@ -327,41 +364,37 @@ function viewSeason(){
         <div><span class="tag sig">${esc(nr.days)}</span>${nr.sprint?'<span class="tag">Sprint</span>':""}${["marina","vegas","lusail","yas"].includes(nr.track)?'<span class="tag">Night</span>':""}</div>
         ${finished?weekendResult(nr,weekend.next):'<div class="cdx" id="cdx" aria-live="off"></div>'}
         <div class="pcm">${pcard()}</div>
-        <div class="spec"><div><span class="lbl">Lap</span><b>${dist(nr.len,3)}</b></div><div><span class="lbl">Laps</span><b>${nr.laps}</b></div><div><span class="lbl">Distance</span><b>${dist(nr.len*nr.laps,1)}</b></div></div>
-        <button class="navbtn" data-quick="${nr.r}" style="align-self:flex-start">Weekend schedule →</button>
+        ${finished?"":`<div class="hbtns"><button class="navbtn" data-quick="${nr.r}">Weekend schedule →</button><a class="navbtn" href="${H("detail-"+nr.r)}" data-detail="${nr.r}">Race page: circuit, tyres, history →</a></div>`}
       </div>
       <div class="r">
-        <span class="corner" style="top:8px;left:12px">FIG. ${String(nr.r).padStart(2,"0")}</span>
-        ${plan(nr.track,{big:true,label:nr.circuit,len:nr.len,sectors:true})}
-        ${mapLegend(nr.track)}
-        <div class="rtyre">${tyreBlock(nr.r)}</div>
+        <div class="hplan">${plan(nr.track,{label:nr.circuit})}</div>
         <div class="pcd">${pcard()}</div>
       </div>
     <div class="pcw">${pcard()}</div>
-    ${weekend.mode==="result"?weekendNews(nr):""}
-    <div class="wk">
+    ${mode==="result"?weekendNews(nr):""}
+    ${raceWeek?`<div class="wk">
         <div class="wkh"><span class="lbl">Weekend schedule</span><span class="lbl">Select a session for full results</span></div>
         <div class="nxs" aria-label="Weekend schedule">
-          <div class="nr h"><span>Session</span><span>Your time (${esc(tzName(st,null))})</span><span>Track time (${esc(tzName(st,tz))})</span><span>${finished?"Session results":"Top three"}</span></div>
-          ${(SCHED[nr.r]?.[1]||[]).map(([nm,t,du])=>`<a href="${H("detail-"+nr.r+"-"+(SESKEY[nm]||"race"))}" class="nr go${nm==="Grand Prix"?" gp":""}" data-t="${Date.parse(t)}" data-d="${du||120}" data-sess="${nr.r}:${SESKEY[nm]||"race"}"><span>${esc(nm==="Grand Prix"?"Race":nm)}</span><span>${tfmt(t,null)}</span><span>${tfmt(t,tz)}</span><div class="sres">${finished?weekendSession(nr.r,SESKEY[nm]):top3(nr.r,SESKEY[nm])}</div></a>`).join("")}
+          <div class="nr h"><span>Session</span><span>Your time (${esc(tzName(st,null))})</span><span>Track time (${esc(tzName(st,tz))})</span><span>Top three</span></div>
+          ${(SCHED[nr.r]?.[1]||[]).map(([nm,t,du])=>`<a href="${H("detail-"+nr.r+"-"+(SESKEY[nm]||"race"))}" class="nr go${nm==="Grand Prix"?" gp":""}" data-t="${Date.parse(t)}" data-d="${du||120}" data-sess="${nr.r}:${SESKEY[nm]||"race"}"><span>${esc(nm==="Grand Prix"?"Race":nm)}</span><span>${tfmt(t,null)}</span><span>${tfmt(t,tz)}</span><div class="sres">${top3(nr.r,SESKEY[nm])}</div></a>`).join("")}
         </div>
-    </div>
-    </section>
-
-    <aside class="tower" aria-label="Championship standings">
+    </div>`:""}
+    </section>`;
+  return `
+  ${mode==="complete"?"":ribbon()}
+  <div class="home">
+    ${hero}
+    <aside class="tower short" aria-label="Championship standings">
       <header><span class="lbl">Classification · after R${done.length}</span><h2>Standings</h2>
         <div class="tg" role="group" aria-label="Championship"><button id="t-d" aria-pressed="true">Drivers</button><button id="t-c" aria-pressed="false">Teams</button></div></header>
-      <div class="tscroll" tabindex="0" aria-label="Standings list, scrolls independently"><ol id="tower"></ol></div>
+      <div class="tscroll" tabindex="0" aria-label="Standings list"><ol id="tower"></ol></div>
+      <button class="tmore" data-towerall aria-expanded="false">Show all</button>
       <div class="gapline"><span id="gapline"></span> <button data-go="championship">Full breakdown</button></div>
     </aside>
-
     <div class="plates-wrap">
-      <div class="sec" style="margin-top:4px"><h2>Race plates</h2>
-        <div class="secbar"><span class="lbl">${done.length} completed</span>
-          <div class="sort" role="group" aria-label="Order"><button data-order="asc" aria-pressed="${plateOrder==="asc"}">Round 1 first</button><button data-order="desc" aria-pressed="${plateOrder==="desc"}">Latest first</button></div></div></div>
-      <div class="plates">${list.map(plateHTML).join("")}</div>
-      <div class="sec"><h2>Upcoming races</h2><span class="lbl">${upcoming.length} to go · times shown for the track and for you</span></div>
-      <div class="plates">${upcoming.map(plateHTML).join("")}</div>
+      ${exploreStrip()}
+      ${mode==="complete"?"":plateBlock("Upcoming races",`${upcoming.length} to go · race time for you and the track`,upcoming,"pl-up")}
+      ${plateBlock("Race plates",`${done.length} completed`,list,"pl-done",sorter)}
     </div>
   </div>`;
 }
@@ -2761,6 +2794,7 @@ const PC={sig:"",pick:undefined,pts:undefined,uid:null};
 const pcard=()=>`<aside class="pcard" data-pcard aria-live="polite"></aside>`;
 function homePredictorState(now=Date.now()){const w=homeWeekend(now),rounds=typeof gRounds==="function"?gRounds():[];
   const next=rounds.find(x=>x.r===w.next?.r);
+  if(w.mode==="complete")return {s:"off"};
   if(w.mode!=="next")return {s:"results",r:rounds.find(x=>x.r===w.race.r)||{r:w.race.r},next};
   const st=predState(now);
   if(st.s==="results"&&next&&next.lock.getTime()>now)return {s:"open",r:next,lock:next.lock,next};
@@ -2856,7 +2890,7 @@ document.addEventListener("click",e=>{
   const tm=e.target.closest("[data-team]");if(tm){openTeam(tm.dataset.team);return;}
   const ds=e.target.closest("[data-dsort]");if(ds){driverSort=ds.dataset.dsort;try{localStorage.setItem("ta-dsort",driverSort)}catch(err){}const y=window.scrollY;$("#app").innerHTML=viewDrivers();window.scrollTo(0,y);return;}
   if(e.target.closest("[data-close]")){setKey("season");closeDrawer();return;}
-  const b=e.target.closest("[data-quick],[data-detail],[data-go],[data-year],[data-fp],[data-chip],[data-jump],[data-order],[data-lap],[data-fs],[data-spd],[data-clock],[data-unit],[data-theme-set],[data-standall],[data-top],[data-consent],[data-cookies],[data-copy],[data-chipset],#t-d,#t-c");if(!b)return;
+  const b=e.target.closest("[data-quick],[data-detail],[data-go],[data-year],[data-platesall],[data-towerall],[data-fp],[data-chip],[data-jump],[data-order],[data-lap],[data-fs],[data-spd],[data-clock],[data-unit],[data-theme-set],[data-standall],[data-top],[data-consent],[data-cookies],[data-copy],[data-chipset],#t-d,#t-c");if(!b)return;
   if(b.dataset.fs){toggleFS(b.dataset.fs);return;}
   if(b.hasAttribute("data-top")){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return;}
   if(b.hasAttribute("data-standall")){const st=b.closest(".stand"),on=!st.classList.contains("all");st.classList.toggle("all",on);b.setAttribute("aria-expanded",String(on));
@@ -2868,6 +2902,8 @@ document.addEventListener("click",e=>{
   if(b.dataset.cookies){consentBanner(true);return;}
   if(b.dataset.copy){const v=b.dataset.copy;try{navigator.clipboard.writeText(v).then(()=>{b.textContent="Copied";},()=>{const r=document.createRange();r.selectNodeContents($("#cmail"));getSelection().removeAllRanges();getSelection().addRange(r);});}catch(err){}return;}
   if(b.dataset.spd){ANIM_SPEED=+b.dataset.spd;document.querySelectorAll("[data-spd]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.spd===ANIM_SPEED));return;}
+  if(b.dataset.platesall){const g=document.getElementById(b.dataset.platesall);if(g)g.classList.remove("short");b.remove();return;}
+  if(b.hasAttribute("data-towerall")){const tw=b.closest(".tower"),open=tw.classList.toggle("short");b.textContent=open?"Show all":"Show top 10";b.setAttribute("aria-expanded",!open);return;}
   if(b.dataset.order){plateOrder=b.dataset.order;try{localStorage.setItem("pa-order2",plateOrder)}catch(err){}const y=window.scrollY;route();window.scrollTo(0,y);return;}
   if(b.dataset.lap){const v=b.dataset.lap;if(v==="clear")lapSel.clear();else{const d=+v;lapSel.has(d)?lapSel.delete(d):lapSel.add(d);}applyLapSel();return;}
   if(b.dataset.chipset){const v=b.dataset.chipset;chartSel=new Set(v==="all"?DRIVERS.map(d=>d[0]):v==="top"?DRIVERS.slice(0,6).map(d=>d[0]):[]);drawCharts();return;}
