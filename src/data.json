@@ -24643,5 +24643,57 @@
    ["2026-11-09T13:12:37Z", "Norris wins for McLaren over Verstappen and Hadjar"]
   ]
  },
- "TEST2027": ["Bahrain International Circuit", "Sakhir", "2027-02-24", "2027-02-27"]
+ "TEST2027": ["Bahrain International Circuit", "Sakhir", "2027-02-24", "2027-02-27"],
+ "HEADLINES": [
+  [
+   "2026-12-14",
+   "Announcement",
+   "Vasseur leaves Ferrari",
+   "Fred Vasseur has resigned as Ferrari team principal with immediate effect after four seasons, citing personal reasons. Ferrari CEO Benedetto Vigna takes charge of the team for now, and a permanent successor will be named before the 2027 season.",
+   [
+    ["RaceFans", "https://www.racefans.net/2026/12/14/vasseur-resigns-as-ferrari-team-principal/"],
+    ["PlanetF1", "https://www.planetf1.com/news/fred-vasseur-quits-ferrari"],
+    ["RacingNews365", "https://racingnews365.com/ferrari-announce-departure-of-f1-team-principal-fred-vasseur"]
+   ]
+  ],
+  [
+   "2026-12-14",
+   "Rumour",
+   "Who will run Ferrari in 2027?",
+   "Italian media name Aprilia Racing boss Massimo Rivola as a candidate to replace Vasseur, Crash.net reports, citing Motorsport Italy. Ferrari has only said it will look at people from inside and outside the team.",
+   [
+    ["Crash.net", "https://www.crash.net/f1/news/1112380/1/heres-who-italian-media-think-getting-top-job-ferrari-new-name-emerges"]
+   ]
+  ],
+  [
+   "2026-12-12",
+   "Awards",
+   "Antonelli collects his title trophy",
+   "Kimi Antonelli received the drivers' championship trophy at the FIA Awards in Shanghai, and Mercedes collected the constructors' trophy.",
+   [
+    ["Sky Sports", "https://www.skysports.com/f1/news/13622686/kimi-antonelli-collects-drivers-championship-trophy-for-2026-f1-title-win-at-fia-awards-with-mercedes-also-crowned"],
+    ["FIA", "https://www.fia.com/news/fia-crowns-2026-world-champions-spectacular-shanghai-awards-show"]
+   ]
+  ],
+  [
+   "2026-12-10",
+   "Announcement",
+   "Wheatley to lead Aston Martin",
+   "Jonathan Wheatley becomes Aston Martin team principal from January 2027. Adrian Newey gives up the team-boss role and stays on as managing technical partner.",
+   [
+    ["The Race", "https://the-race.com/formula-1/wheatley-joins-aston-martin-as-team-boss-in-latest-reshuffle"],
+    ["Formula1.com", "https://formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"]
+   ]
+  ],
+  [
+   "2026-12-07",
+   "Result",
+   "Norris penalty hands Red Bull third",
+   "A five-second penalty for Lando Norris in Abu Dhabi moved George Russell up to fourth, and Red Bull beat McLaren to third in the Constructors' Championship by one point.",
+   [
+    ["PlanetF1", "https://www.planetf1.com/news/lando-norris-punishment-fia-investigation-2026-abu-dhabi-grand-prix"],
+    ["Auto Action", "https://autoaction.com.au/2026/12/07/norris-penalty-hands-red-bull-p3-in-constructors-championship"]
+   ]
+  ]
+ ]
 }

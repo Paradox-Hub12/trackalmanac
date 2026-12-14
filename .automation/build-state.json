@@ -1,6 +1,8 @@
 {
  "generated": [
   "/",
+  "/season/2026/",
+  "/news/",
   "/championship/",
   "/review/2026/",
   "/what-if/without-antonelli/",
@@ -1069,16 +1071,24 @@
  ],
  "pages": {
   "/": {
-   "hash": "774527f0eb34a69732612267780017e909db4987",
-   "lastmod": "2026-12-07"
+   "hash": "dde431b5702b892ec824b9b92cd5ab0ff41cef64",
+   "lastmod": "2026-12-14"
+  },
+  "/season/2026/": {
+   "hash": "193f31beb5d9881186b0547220f51d30003adbdb",
+   "lastmod": "2026-12-14"
+  },
+  "/news/": {
+   "hash": "6175d909bdb31c1028a87e94daf171c1875533bb",
+   "lastmod": "2026-12-14"
   },
   "/championship/": {
    "hash": "75e0ce12d95a189db041cdc102ac9e3e66ec9889",
    "lastmod": "2026-12-07"
   },
   "/review/2026/": {
-   "hash": "30851c12d0670edda995c84ac346ad23f08f725c",
-   "lastmod": "2026-12-09"
+   "hash": "9963c19d9ddd3c7c0c2a8d30e0859bb189d11273",
+   "lastmod": "2026-12-14"
   },
   "/what-if/without-antonelli/": {
    "hash": "2a376cff012497ba4562f596edc37df81ae3870d",

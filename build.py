@@ -194,6 +194,7 @@ class Site:
         g = lambda n: D.get(n)
         self.RACES, self.SEASON, self.SCHED = g("RACES"), g("SEASON") or {}, g("SCHED") or {}
         self.DRIVERS, self.CONS = g("DRIVERS"), g("CONSTRUCTORS")
+        self.D = D
         self.ARCHIVE, self.ARCHDATA = g("ARCHIVE") or {}, g("ARCHDATA") or {}
         self.ARCHIVE = dict(self.ARCHIVE)
         for y, t in (g("ARCHTXT") or {}).items(): self.ARCHIVE[y] = t
@@ -356,7 +357,7 @@ def drivers_title_decided(S):
     return all(L[0][3] - d[3] > mx or (L[0][3] - d[3] == mx and w.get(d[0], 0) + len(left) < w.get(L[0][0], 0)) for d in L[1:])
 
 
-def home_page(S):
+def home_page(S, overview=False):
     nr = S.next; out = []
     if drivers_title_decided(S):
         lead = ("%d of %d rounds run. %s is the 2026 world champion, with %s points; %s lead the constructors' standings." %
@@ -367,10 +368,20 @@ def home_page(S):
     out.append(pagehead("2026 Formula 1 season", esc(lead), "Track Almanac · Races. Drivers. Teams. Numbers."))
     if nr:
         out.append(sec("Next race: " + esc(gp_name(nr)), "<p>Round %d · %s · %s, %s. %s</p>%s" % (nr["r"], esc(nr.get("days", "")), esc(nr["circuit"]), esc(nr["city"]), S.a("detail-%d" % nr["r"], "Weekend schedule and session results"), session_rows(S, nr))))
+    if not overview and S.D.get("HEADLINES"):
+        out.append(sec("Latest news", news_list(S.D["HEADLINES"][:4]) + '<p><a href="/news/">All news</a> · <a href="/season/%d/">%d season overview</a></p>' % (YEAR, YEAR)))
     out.append(standings_tables(S, 10))
-    rows = [[r["r"], S.a("detail-%d" % r["r"], esc(gp_name(r))), fmt_date(r["date"], False), esc(r["res"]["pod"][0][0]) if r.get("res") else "—"] for r in reversed(S.RACES)]
-    out.append(sec("Race results", table(["Rd", "Grand Prix", "Date", "Winner"], rows), "Latest first"))
+    if overview:
+        rows = [[r["r"], S.a("detail-%d" % r["r"], esc(gp_name(r))), fmt_date(r["date"], False), esc(r["res"]["pod"][0][0]) if r.get("res") else "—"] for r in reversed(S.RACES)]
+        out.append(sec("Race results", table(["Rd", "Grand Prix", "Date", "Winner"], rows), "Latest first"))
     return "".join(out)
+
+
+def news_list(H):
+    H = sorted(H, key=lambda h: h[0], reverse=True)
+    return "".join('<article><h3>%s</h3><p><b>%s · %s.</b> %s</p><p>%s: %s</p></article>' % (
+        esc(t), esc(tag), fmt_date(d), esc(sm), "Reported by" if tag == "Rumour" else "Sources",
+        " · ".join('<a href="%s" rel="noopener">%s</a>' % (esc(u), esc(n)) for n, u in src)) for d, tag, t, sm, src in H)
 
 
 def championship_page(S):
@@ -779,7 +790,7 @@ def head(p, assets, fonts):
 """
 
 
-NAVKEY = {"/": "season", "/championship/": "championship", "/drivers/": "drivers", "/teams/": "teams", "/history/": "history", "/history/constructors/": "history", "/history/circuits/": "history", "/history/regulations/": "history"}
+NAVKEY = {"/": "season", "/season/%d/" % YEAR: "overview", "/news/": "news", "/championship/": "championship", "/drivers/": "drivers", "/teams/": "teams", "/history/": "history", "/history/constructors/": "history", "/history/circuits/": "history", "/history/regulations/": "history"}
 
 
 def page_html(p, body_tpl, assets, fonts):
@@ -900,6 +911,14 @@ def build(out, data_path=DATA):
         "Formula 1 2026: calendar with session times, live standings, race results, qualifying, grids and lap-by-lap charts.%s" %
         (" Next: %s, %s." % (gp_name(nr), nr.get("days", "")) if nr else ""),
         "2026 Formula 1 season", home_page(S), "2026 WORLD CHAMPIONSHIP", home, org_ld([wa_url(S), ig_url(S)]))
+    add("overview", "%d F1 Season Overview: Every Race, Result & Standings | Track Almanac" % YEAR,
+        "The whole %d Formula 1 season on one page: every race with its winner, the standings and the calendar." % YEAR,
+        "%d Formula 1 season overview" % YEAR, home_page(S, True), "%d SEASON OVERVIEW" % YEAR, home + [("%d Season overview" % YEAR, "/season/%d/" % YEAR)], path="/season/%d/" % YEAR)
+    if S.D.get("HEADLINES"):
+        add("news", "F1 News: Announcements, Results & Paddock Talk | Track Almanac",
+            "Formula 1 team announcements, results changed after the race, awards and paddock talk, each linked to where it was reported.",
+            "Formula 1 news", pagehead("Formula 1 news", "Team announcements, results changed after the race, awards and paddock talk. Rumours are marked as rumours.") + news_list(S.D["HEADLINES"]),
+            "F1 NEWS", home + [("News", "/news/")], path="/news/")
     add("championship", "2026 F1 Championship Standings & Points Breakdown | Track Almanac",
         "2026 Formula 1 drivers' and constructors' standings after round %d, results grid for every Grand Prix, points progression and season statistics." % len(S.done),
         "2026 F1 Championship standings", championship_page(S), "2026 CHAMPIONSHIP · POINTS", home + [("2026 Championship", "/championship/")])

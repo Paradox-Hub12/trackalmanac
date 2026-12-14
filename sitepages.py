@@ -257,9 +257,13 @@ def season_review(X, lb=None):
     jr = lambda n: re.sub(r"\s+jr\.?$", "", _norm(n))
     hid = {jr(d["n"]): d for d in H["drivers"] if not d.get("act")}
     hid.update({jr(d["n"]): d for d in H["drivers"] if d.get("act")})     # current drivers win a name clash
-    def dl(name):
+    TC = D.get("TEAMS") or {}
+    dot = lambda t: '<i class="tdot" style="background:%s" aria-hidden="true"></i>' % TC.get(t, "var(--ink-3)") if t else ""
+    tm = lambda t: '<span class="tnm">%s%s</span>' % (dot(t), esc(t))
+    def dl(name, t=None):
         d = hid.get(jr(name))
-        return '<a href="/history/drivers/%s/">%s</a>' % (d["id"], esc(name)) if d else esc(name)
+        if t is None: t = full.get(last(name), [0, 0, ""])[2]
+        return '%s<a href="/history/drivers/%s/">%s</a>' % (dot(t), d["id"], esc(name)) if d else dot(t) + esc(name)
     rl = lambda r: '<a href="%s">%s</a>' % (X.race_path(r["r"]), esc(r["gp"].replace(" Grand Prix", " GP")))
     # per-driver season stats
     st = {}
@@ -345,19 +349,24 @@ def season_review(X, lb=None):
     lines.append("<b>%s</b> won the Constructors' Championship with %s points, %s ahead of %s." % (esc(cc[0]), fmtn(cc[1]), fmtn(cc[1] - CONS[1][1]), esc(CONS[1][0])))
     if len(CONS) > 3 and CONS[2][1] - CONS[3][1] <= 5:
         lines.append("%s beat %s to third by %d point%s." % (esc(CONS[2][0]), esc(CONS[3][0]), CONS[2][1] - CONS[3][1], "" if CONS[2][1] - CONS[3][1] == 1 else "s"))
-    out.append(sec("The champions", "<ul class=\"hfacts\">%s</ul>" % "".join("<li>%s</li>" % l for l in lines)))
+    cards = '<div class="rvchamp">%s%s</div>' % (
+        '<div style="--tc:%s"><span class="lbl">Drivers&#39; champion</span><b>%s</b><small>%s · %s points · %d win%s</small></div>' % (
+            TC.get(ch[2], "var(--signal)"), esc(ch[0]), esc(ch[2]), fmtn(ch[3]), chs.get("w", 0), "" if chs.get("w") == 1 else "s"),
+        '<div style="--tc:%s"><span class="lbl">Constructors&#39; champions</span><b>%s</b><small>%s points</small></div>' % (
+            TC.get(cc[0], "var(--signal)"), esc(cc[0]), fmtn(cc[1])))
+    out.append(sec("The champions", cards + "<ul class=\"hfacts\">%s</ul>" % "".join("<li>%s</li>" % l for l in lines)))
     # numbers
     nums = [("Grands Prix", len(done), "of %d" % len(RACES) if not fin else ""), ("Sprints", len(sprints), ""),
             ("Different winners", len(set(winners)), ""), ("Different pole sitters", len(set(poles)), ""),
             ("Podium finishers", len(podium), ""), ("Points scorers", sum(1 for s in st.values() if s["pts"] > 0), ""),
             ("Safety Car periods", sc["SC"], ""), ("Virtual Safety Car periods", sc["VSC"], ""), ("Red flags", sc["RF"], "")]
-    out.append(sec("The season in numbers", '<div class="facts hstats">%s</div>' % "".join('<div><span class="lbl">%s</span><b>%s</b>%s</div>' % (a, b, "<small>%s</small>" % c if c else "") for a, b, c in nums)))
+    out.append(sec("The season in numbers", '<div class="facts hstats rvnums">%s</div>' % "".join('<div><span class="lbl">%s</span><b>%s</b>%s</div>' % (a, b, "<small>%s</small>" % c if c else "") for a, b, c in nums)))
     # driver table (final standings order)
     rows = []
     for k, d in enumerate(DRV):
         s = st.get(d[0])
         if not s or not s["s"]: continue
-        rows.append([k + 1, dl(d[0]), esc(d[2]), "<b>%s</b>" % fmtn(d[3]), s["w"] or "", s["p"] or "", s["pl"] or "", s["fl"] or "", s["sw"] or "", s["dnf"] or "", _ord(s["best"]) if s["best"] < 99 else "—"])
+        rows.append([k + 1, dl(d[0], d[2]), esc(d[2]), "<b>%s</b>" % fmtn(d[3]), s["w"] or "", s["p"] or "", s["pl"] or "", s["fl"] or "", s["sw"] or "", s["dnf"] or "", _ord(s["best"]) if s["best"] < 99 else "—"])
     out.append(sec("Every driver's season", table(["Pos", "Driver", "Team", "Pts", "Wins", "Podiums", "Poles", "Fastest laps", "Sprint wins", "DNFs", "Best"], rows), "final standings order"))
     # wins by driver and team
     wcount = {}
@@ -366,7 +375,7 @@ def season_review(X, lb=None):
     for w in winners: tw[full.get(last(w), [0, 0, "?"])[2]] = tw.get(full.get(last(w), [0, 0, "?"])[2], 0) + 1
     out.append(sec("Who won", '<div class="rvcols">%s%s</div>' % (
         table(["Driver", "Wins"], [[dl(n), c] for n, c in sorted(wcount.items(), key=lambda x: -x[1])]),
-        table(["Team", "Wins"], [[esc(t), c] for t, c in sorted(tw.items(), key=lambda x: -x[1])]))))
+        table(["Team", "Wins"], [[tm(t), c] for t, c in sorted(tw.items(), key=lambda x: -x[1])]))))
     # race by race
     rows = []
     for r in done:
@@ -413,7 +422,7 @@ def season_review(X, lb=None):
             fa, fb = pos(se.get("race", []), a), pos(se.get("race", []), b)
             if fa and fb: n_r += 1; rc[0 if fa < fb else 1] += 1
         pa = st.get(a, {}).get("pts", 0); pb = st.get(b, {}).get("pts", 0)
-        rows.append([esc(t), "%s vs %s" % (dl(a), dl(b)), "%d–%d" % tuple(q), "%d–%d" % tuple(rc), "%s–%s" % (fmtn(pa), fmtn(pb)), len(set(ra) & set(rb))])
+        rows.append([tm(t), "%s vs %s" % (dl(a, ""), dl(b, "")), "%d–%d" % tuple(q), "%d–%d" % tuple(rc), "%s–%s" % (fmtn(pa), fmtn(pb)), len(set(ra) & set(rb))])
     if rows: out.append(sec("Team-mate battles", table(["Team", "Drivers", "Qualifying", "Races (both finished)", "Points", "Races together"], rows),
                             "head to head in the races both started; points for the whole season"))
     # predictor

@@ -76,6 +76,8 @@ The owner's other assistant reviews the site from time to time, so keep commits 
 - `RACES[i]["res"]["cls"]`: the short race write-up (4–5 sentences, facts only); `SEASON[round]["wxnote"]`: one-sentence weather note.
 - `NEWS[round]`: short news lines from the owner, shown after the Predictor picks lock (see "Add a news line").
 - `DRIVERS` `[name, nat, team, points]` and `CONSTRUCTORS` `[team, points]`: the standings, kept sorted by points.
+- `HEADLINES`: stories for the home page's "Latest news" and the /news/ page, `[date, tag, title, summary, [[source, url], …]]`,
+  tag one of `Announcement`, `Result`, `Awards`, `News`, `Rumour` (see "Add a story").
 
 ## Race-weekend jobs (what the owner will ask for)
 
@@ -119,6 +121,14 @@ Session times live in `SCHED[round]`: `[track time zone, [[session name, start i
 - Use the owner's text exactly as given (fix only obvious typos), with the current UTC time.
 - Lines appear on the home page's next-race card from the start of qualifying until the race result is in.
   Newest first, at most 4. With no lines, the space stays empty. Never write news lines yourself unless asked.
+
+### "Add a story" (any time, mostly off-season)
+- Add a row to `HEADLINES`, e.g. `["2026-12-14", "Announcement", "Vasseur leaves Ferrari", "Two or three plain sentences.", [["RaceFans", "https://…"], ["PlanetF1", "https://…"]]]`.
+- Facts (Announcement, Result, Awards, News) need at least two reputable sources, and both go in the list.
+- A rumour gets the tag `Rumour`, says who reported it ("X reports, citing Y") and links that outlet. The page marks it "Not confirmed".
+  When a rumour is confirmed or denied, add a new story; don't edit the old one.
+- Title: short, no clickbait. Summary: facts only, neutral about people, no quotes longer than a few words.
+- The home page shows the newest 4; /news/ shows all of them, grouped by month. Keep about the last 3 months; delete older rows.
 
 ### "Fix the result" (post-race penalties)
 1. Apply time penalties to the race time / gap, re-sort the classified finishers, and reassign points (25-18-15-12-10-8-6-4-2-1).
