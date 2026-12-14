@@ -6,6 +6,7 @@ Every page is plain HTML that search engines read; the app opens the matching in
 circuit pages) or shows the same HTML (season review, kept in the app as REVIEW_HTML).
 """
 import json, re, unicodedata
+from html import escape as _h
 
 NONSTART = {1, 2, 3, 4, 9}
 SITE = "https://trackalmanac.com"
@@ -235,7 +236,7 @@ def _gap(s):
     return (int(m.group(1) or 0) * 60 + float(m.group(2))) if m else None
 
 
-def tm_card(team, col, la, lb_, a, b, ql, q, qn, r, rn, pa, pb, together, fmtn):
+def tm_card(team, col, la, lb_, a, b, ql, q, qn, r, rn, pa, pb, together, fmtn, also=()):
     """One team-mate battle as a card (same markup as the archive's, see tmCard in app.html)."""
     def bar(x, y):
         t = (x + y) or 1
@@ -245,10 +246,12 @@ def tm_card(team, col, la, lb_, a, b, ql, q, qn, r, rn, pa, pb, together, fmtn):
             lab, "<small>%d counted</small>" % n if n is not None else "", "win" if x > y else "", fmtn(x), bar(x, y), "win" if y > x else "", fmtn(y))
     lead = "" if pa == pb else a if pa > pb else b
     return ('<div class="tmb" style="--tc:%s"><div class="tmh"><b>%s</b><span>%d race%s together</span></div>'
-            '<div class="tmn"><span class="%s">%s</span><em>vs</em><span class="%s">%s</span></div>%s%s%s<p class="tmf">%s</p></div>') % (
+            '<div class="tmn"><span class="%s">%s</span><em>vs</em><span class="%s">%s</span></div>%s%s%s<p class="tmf">%s</p>') % (
         col, team, together, "" if together == 1 else "s", "lead" if lead == a else "", la, "lead" if lead == b else "", lb_,
         row(ql, q[0], q[1], qn), row("Races", r[0], r[1], rn), row("Points", pa, pb),
-        "Level on points" if not lead else "<b>%s</b> led on points" % lead)
+        "Level on points" if not lead else "<b>%s</b> led on points" % lead) + (
+        '<p class="tmalso"><span>Also drove</span> %s%s</p>' % (", ".join("%s (%d race%s)" % (_h(n_), c, "" if c == 1 else "s") for n_, c in also[:3]),
+                                                             " + %d other%s" % (len(also) - 3, "" if len(also) == 4 else "s") if len(also) > 3 else "") if also else "") + "</div>"
 
 
 def season_review(X, lb=None):
@@ -267,7 +270,7 @@ def season_review(X, lb=None):
     def who(rnd, sur):
         k = _norm(sur).replace(" ", "")
         v = standin.get((rnd, k))
-        if v: return v[0], v[1]
+        if v: return next((d[0] for d in DRV if _norm(d[0]) == _norm(v[0])), v[0]), v[1]
         d = full.get(_norm(sur.split()[-1]))
         return (d[0], d[2]) if d else (sur, "")
     jr = lambda n: re.sub(r"\s+jr\.?$", "", _norm(n))
@@ -424,8 +427,9 @@ def season_review(X, lb=None):
             if t: starts.setdefault(t, {}).setdefault(n, []).append(r["r"])
     rows = []
     for t, _ in CONS:
-        dm = sorted(starts.get(t, {}).items(), key=lambda kv: -len(kv[1]))[:2]
+        allm = sorted(starts.get(t, {}).items(), key=lambda kv: -len(kv[1])); dm = allm[:2]
         if len(dm) < 2: continue
+        also = [(n_, len(rs)) for n_, rs in allm[2:]]
         (a, ra), (b, rb) = dm
         q = [0, 0]; rc = [0, 0]; n_q = n_r = 0
         for rr in sorted(set(ra) & set(rb)):
@@ -438,7 +442,7 @@ def season_review(X, lb=None):
             fa, fb = pos(se.get("race", []), a), pos(se.get("race", []), b)
             if fa and fb: n_r += 1; rc[0 if fa < fb else 1] += 1
         pa = st.get(a, {}).get("pts", 0); pb = st.get(b, {}).get("pts", 0)
-        rows.append(tm_card(esc(t), TC.get(t, "var(--ink-3)"), dl(a, ""), dl(b, ""), a, b, "Qualifying", q, n_q, rc, n_r, pa, pb, len(set(ra) & set(rb)), fmtn))
+        rows.append(tm_card(esc(t), TC.get(t, "var(--ink-3)"), dl(a, ""), dl(b, ""), a, b, "Qualifying", q, n_q, rc, n_r, pa, pb, len(set(ra) & set(rb)), fmtn, also))
     if rows: out.append(sec("Team-mate battles", '<div class="tmg">%s</div><p class="note2">Qualifying and races: head to head in the races both started (races: only when both finished). Points: each driver\'s season total, including races for another team.</p>' % "".join(rows),
                             "who qualified ahead, finished ahead and scored more"))
     # predictor
@@ -495,11 +499,17 @@ def arch_extra(D, hbase, year):
     full = {_norm(d[0].split()[-1]): d for d in DRV}
     def who(rnd, sur):
         v = standin.get((rnd, _norm(sur).replace(" ", "")))
-        if v: return v[0], v[1]
+        if v: return next((d[0] for d in DRV if _norm(d[0]) == _norm(v[0])), v[0]), v[1]
         d = full.get(_norm(sur.split()[-1]))
         return (d[0], d[2]) if d else (sur, "")
     hd = {d["n"]: d for d in (hbase or {}).get("drivers", [])}
     bio = {_norm(b["last"]): b for b in (D.get("BIO") or {}).values()}
+    DRV = [list(d) for d in DRV]
+    for r in RACES:      # drivers who raced but are not in the standings table (no points), e.g. a stand-in
+        for kind in ("race", "sprint"):
+            for x in SEASON.get(str(r["r"]), {}).get(kind, []):
+                nm, t = who(r["r"], x[2])
+                if not any(d[0] == nm for d in DRV): DRV.append([nm, "", t, 0])
     idx = {d[0]: i for i, d in enumerate(DRV)}
     n = len(RACES)
     res = [[""] * n for _ in DRV]; sp = [[""] * n for _ in DRV]; gr = [[""] * n for _ in DRV]; tm = [[""] * n for _ in DRV]

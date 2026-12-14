@@ -1111,18 +1111,21 @@ function tmCard(o){const bar=(a,b,lo)=>{const A=lo?b:a,B=lo?a:b,t=(A+B)||1;retur
   return `<div class="tmb" style="--tc:${o.col}"><div class="tmh"><b>${esc(o.team)}</b><span>${o.together} race${o.together===1?"":"s"} together</span></div>
     <div class="tmn"><span class="${pl===o.a?"lead":""}">${esc(o.a)}</span><em>vs</em><span class="${pl===o.b?"lead":""}">${esc(o.b)}</span></div>
     ${row(o.ql,o.q[0],o.q[1],o.qn)}${row("Races",o.r[0],o.r[1],o.rn)}${row("Points",o.pa,o.pb)}
-    <p class="tmf">${pl?`<b>${esc(pl)}</b> led on points`:"Level on points"}${o.pnote?` · ${o.pnote}`:""}</p></div>`;}
+    <p class="tmf">${pl?`<b>${esc(pl)}</b> led on points`:"Level on points"}${o.pnote?` · ${o.pnote}`:""}</p>${alsoLine(o.also)}</div>`;}
+const alsoLine=a=>{if(!a||!a.length)return "";const L=a.slice(0,3).map(([n,c])=>`${esc(n)} (${c} race${c===1?"":"s"})`),more=a.length-3;
+  return `<p class="tmalso"><span>Also drove</span> ${L.join(", ")}${more>0?` + ${more} other${more===1?"":"s"}`:""}</p>`;};
 const fmtN=v=>Number.isInteger(v)?String(v):String(+v.toFixed(1));
 function archBattles(S){if(!S.gr)return "";const T={};
   S.D.forEach(d=>S.R.forEach((r,k)=>{const t=S.res[d.i][k];if(!t||/^(DNQ|DNPQ|DNP|DNS|EX)$/.test(t))return;const id=S.team(d.i,k);((T[id]=T[id]||{})[d.i]=T[id][d.i]||[]).push(k);}));
   const order=[...S.C.map(c=>c.id),...Object.keys(T).filter(id=>!S.C.some(c=>c.id===id))];
-  const cards=[];order.forEach(id=>{const m=T[id];if(!m)return;const ds=Object.entries(m).sort((a,b)=>(b[1].length-a[1].length)||(S.D[b[0]].pts-S.D[a[0]].pts)).slice(0,2);if(ds.length<2)return;
+  const cards=[];order.forEach(id=>{const m=T[id];if(!m)return;const all=Object.entries(m).sort((a,b)=>(b[1].length-a[1].length)||(S.D[b[0]].pts-S.D[a[0]].pts)),ds=all.slice(0,2);if(ds.length<2)return;
+    const also=all.slice(2).map(([i,k])=>[S.D[+i].name,k.length]);
     const [[ia,ka],[ib,kb]]=ds.map(([i,k])=>[+i,k]),both=ka.filter(k=>kb.includes(k));if(both.length<3)return;
     const g=v=>v==="PL"?99:/^\d+$/.test(v||"")?+v:null;let q=[0,0],qn=0,rr=[0,0],rn=0;
     both.forEach(k=>{const ga=g(S.gr[ia][k]),gb=g(S.gr[ib][k]);if(ga!=null&&gb!=null&&ga!==gb){qn++;q[ga<gb?0:1]++;}
       const fa=S.res[ia][k],fb=S.res[ib][k];if(/^\d+$/.test(fa)&&/^\d+$/.test(fb)){rn++;rr[+fa<+fb?0:1]++;}});
     const A=S.D[ia],B=S.D[ib],moved=[A,B].some(d=>S.R.some((r,k)=>S.res[d.i][k]&&S.team(d.i,k)!==id));
-    cards.push({team:S.tname(id)||id,col:hcol(id,S.y),a:A.name,b:B.name,together:both.length,ql:"Grid",q,qn,r:rr,rn,pa:A.pts,pb:B.pts,pnote:moved?"season points, including other teams":""});});
+    cards.push({team:S.tname(id)||id,col:hcol(id,S.y),a:A.name,b:B.name,together:both.length,ql:"Grid",q,qn,r:rr,rn,pa:A.pts,pb:B.pts,pnote:moved?"season points, including other teams":"",also});});
   if(!cards.length)return "";
   return asec(S,"battles","Team-mate battles","Who started ahead and finished ahead, in the races both started")+`<div class="tmg">${cards.map(tmCard).join("")}</div>
     <p class="note2">Grid: starting position (a pit-lane start counts as behind). Races: only races both drivers finished. Points: each driver's season total.</p>`;}

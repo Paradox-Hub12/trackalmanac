@@ -1457,6 +1457,7 @@ svg.cpage{width:100%;height:auto;max-width:260px;color:var(--ink);background:var
 .tmr b{font-family:var(--f-data);font-size:13.5px;font-weight:500;color:var(--ink-2)}.tmr b:last-child{text-align:right}
 .tmr b.win{color:var(--ink);font-weight:700}
 .tmbar{display:flex;height:8px;gap:2px}.tmbar i{display:block;min-width:2px;background:var(--tc)}.tmbar i+i{background:color-mix(in srgb,var(--tc) 38%,var(--panel-2))}
+.tmalso{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--rule-2);font-size:12.5px;color:var(--ink-2)}.tmalso span{font-family:var(--f-data);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
 .tmf{margin:6px 0 0;font-size:12.5px;color:var(--ink-3)}.tmf b{color:var(--ink-2)}
 .dlmenu{position:relative}
 .dlmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-data);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--signal);padding:6px 12px;background:var(--panel)}
