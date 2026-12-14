@@ -235,6 +235,22 @@ def _gap(s):
     return (int(m.group(1) or 0) * 60 + float(m.group(2))) if m else None
 
 
+def tm_card(team, col, la, lb_, a, b, ql, q, qn, r, rn, pa, pb, together, fmtn):
+    """One team-mate battle as a card (same markup as the archive's, see tmCard in app.html)."""
+    def bar(x, y):
+        t = (x + y) or 1
+        return '<span class="tmbar"><i style="flex:%s"></i><i style="flex:%s"></i></span>' % (x / t or 0.0001, y / t or 0.0001)
+    def row(lab, x, y, n=None):
+        return '<div class="tmr"><span class="tml">%s%s</span><b class="%s">%s</b>%s<b class="%s">%s</b></div>' % (
+            lab, "<small>%d counted</small>" % n if n is not None else "", "win" if x > y else "", fmtn(x), bar(x, y), "win" if y > x else "", fmtn(y))
+    lead = "" if pa == pb else a if pa > pb else b
+    return ('<div class="tmb" style="--tc:%s"><div class="tmh"><b>%s</b><span>%d race%s together</span></div>'
+            '<div class="tmn"><span class="%s">%s</span><em>vs</em><span class="%s">%s</span></div>%s%s%s<p class="tmf">%s</p></div>') % (
+        col, team, together, "" if together == 1 else "s", "lead" if lead == a else "", la, "lead" if lead == b else "", lb_,
+        row(ql, q[0], q[1], qn), row("Races", r[0], r[1], rn), row("Points", pa, pb),
+        "Level on points" if not lead else "<b>%s</b> led on points" % lead)
+
+
 def season_review(X, lb=None):
     """The finished (or running) season in one page, from the site's own results."""
     esc, table, sec, pagehead, fmtn = X.h.esc, X.h.table, X.h.sec, X.h.pagehead, X.h.fmtn
@@ -422,9 +438,9 @@ def season_review(X, lb=None):
             fa, fb = pos(se.get("race", []), a), pos(se.get("race", []), b)
             if fa and fb: n_r += 1; rc[0 if fa < fb else 1] += 1
         pa = st.get(a, {}).get("pts", 0); pb = st.get(b, {}).get("pts", 0)
-        rows.append([tm(t), "%s vs %s" % (dl(a, ""), dl(b, "")), "%d–%d" % tuple(q), "%d–%d" % tuple(rc), "%s–%s" % (fmtn(pa), fmtn(pb)), len(set(ra) & set(rb))])
-    if rows: out.append(sec("Team-mate battles", table(["Team", "Drivers", "Qualifying", "Races (both finished)", "Points", "Races together"], rows),
-                            "head to head in the races both started; points for the whole season"))
+        rows.append(tm_card(esc(t), TC.get(t, "var(--ink-3)"), dl(a, ""), dl(b, ""), a, b, "Qualifying", q, n_q, rc, n_r, pa, pb, len(set(ra) & set(rb)), fmtn))
+    if rows: out.append(sec("Team-mate battles", '<div class="tmg">%s</div><p class="note2">Qualifying and races: head to head in the races both started (races: only when both finished). Points: each driver\'s season total, including races for another team.</p>' % "".join(rows),
+                            "who qualified ahead, finished ahead and scored more"))
     # predictor
     if lb and lb.get("top"):
         t = lb["top"]
@@ -433,3 +449,109 @@ def season_review(X, lb=None):
             (", ahead of %s" % _and("%s (%d)" % (esc(x["name"]), x["points"]) for x in t[1:3])) if len(t) > 1 else "")))
     out.append('<p class="dmore"><a href="/championship/">%d championship standings</a> · <a href="/calendar/">%d calendar and results</a> · <a href="/archive/2027/">2027 calendar</a></p>' % (Y, Y))
     return '<div class="review">%s</div>' % "".join(out)
+
+
+# ---------------------------------------------------------------- archive season files
+RACECC = {"albert": "AU", "shanghai": "CN", "suzuka": "JP", "miami": "US", "montreal": "CA", "monaco": "MC", "catalunya": "ES", "rbring": "AT",
+          "silverstone": "GB", "spa": "BE", "hungaro": "HU", "zandvoort": "NL", "monza": "IT", "madring": "ES", "baku": "AZ", "sepang": "MY",
+          "marina": "SG", "cota": "US", "mexico": "MX", "interlagos": "BR", "vegas": "US", "lusail": "QA", "yas": "AE"}
+TEAMID = {"McLaren": ("mclaren", "GB"), "Mercedes": ("mercedes", "DE"), "Red Bull Racing": ("red-bull", "AT"), "Ferrari": ("ferrari", "IT"),
+          "Williams": ("williams", "GB"), "Racing Bulls": ("racing-bulls", "IT"), "Aston Martin": ("aston-martin", "GB"),
+          "Haas F1 Team": ("haas", "US"), "Audi": ("audi", "DE"), "Alpine": ("alpine", "FR"), "Cadillac": ("cadillac", "US")}
+
+
+def arch_extra(D, hbase, year):
+    """Adds the starting grid ("gr", same layout as "res") to every archive season, and builds the current season's
+    archive file from the live data once the season is over (ARCHIVE[year] without "live")."""
+    A_all = D.setdefault("ARCHDATA", {})
+    if hbase:
+        hid = {d["n"]: i for i, d in enumerate(hbase["drivers"])}
+        by = {}
+        for R in hbase["races"]: by.setdefault(R["y"], {})[R["r"]] = R
+        for y, A in A_all.items():
+            races = by.get(int(y))
+            if not races or "gr" in A: continue
+            out = []
+            for d in A["D"]:
+                i = hid.get(d[0]); cells = []
+                for r in A["R"]:
+                    R = races.get(r[0]); g = ""
+                    if R is not None and i is not None:
+                        gs = [row[4] for row in R["rows"] if row[0] == i]
+                        if gs:
+                            g = min(gs, key=lambda v: v if v else 999)
+                            g = "PL" if g == 0 else str(g)
+                    cells.append(g)
+                out.append("|".join(cells))
+            A["gr"] = out
+    meta = (D.get("ARCHIVE") or {}).get(str(year)) or {}
+    RACES = D["RACES"]
+    if meta.get("live") or meta.get("next") or not all(r.get("res") for r in RACES): return
+    SEASON, DRV, CONS = D["SEASON"], D["DRIVERS"], D["CONSTRUCTORS"]
+    standin = {}
+    for rk, m in (D.get("STANDINS") or {}).items():
+        for k, v in m.items():
+            if v[2] != "FP1 driver": standin[(int(rk), k)] = v
+    full = {_norm(d[0].split()[-1]): d for d in DRV}
+    def who(rnd, sur):
+        v = standin.get((rnd, _norm(sur).replace(" ", "")))
+        if v: return v[0], v[1]
+        d = full.get(_norm(sur.split()[-1]))
+        return (d[0], d[2]) if d else (sur, "")
+    hd = {d["n"]: d for d in (hbase or {}).get("drivers", [])}
+    bio = {_norm(b["last"]): b for b in (D.get("BIO") or {}).values()}
+    idx = {d[0]: i for i, d in enumerate(DRV)}
+    n = len(RACES)
+    res = [[""] * n for _ in DRV]; sp = [[""] * n for _ in DRV]; gr = [[""] * n for _ in DRV]; tm = [[""] * n for _ in DRV]
+    pts = [[0.0] * n for _ in DRV]
+    tid = lambda t: TEAMID.get(t, (_norm(t).replace(" ", "-"), ""))[0]
+    Rrows = []
+    for k, r in enumerate(RACES):
+        se = SEASON.get(str(r["r"]), {})
+        def put(rows, grid, kind):
+            for x in rows:
+                nm, t = who(r["r"], x[2]); i = idx.get(nm)
+                if i is None: continue
+                pos = str(x[0])
+                if pos.isdigit(): cell = pos
+                else:
+                    st = str(x[4]).upper()
+                    cell = "DNS" if st == "DNS" else "DSQ" if st in ("DSQ", "DQ") else "NC" if pos == "NC" and st not in ("DNF",) and False else "Ret"
+                (res if kind == "race" else sp)[i][k] = cell
+                pts[i][k] += x[5] or 0
+                if kind == "race":
+                    if t and t != DRV[i][2]: tm[i][k] = tid(t)
+                    gr[i][k] = str(x[6]) if isinstance(x[6], int) and x[6] > 0 else ""
+        put(se.get("race", []), True, "race"); put(se.get("sprint", []), False, "sprint")
+        for g in se.get("grid", []):
+            nm, _ = who(r["r"], g[2]); i = idx.get(nm)
+            if i is not None: gr[i][k] = "PL" if str(g[0]) == "PL" else str(g[0])
+        q = se.get("quali", []); res_ = r["res"]
+        ix = lambda name: idx.get(who(r["r"], name)[0]) if name else None
+        pole = ix(q[0][2]) if q else None
+        flx = idx.get(res_["fl"][0]) if res_.get("fl") else None
+        win = idx.get(res_["pod"][0][0])
+        wt = who(r["r"], res_["pod"][0][0].split()[-1])[1] or (DRV[win][2] if win is not None else "")
+        s1 = next((x for x in se.get("sprint", []) if str(x[0]) == "1"), None)
+        Rrows.append([r["r"], r["gp"].replace(" (Sepang)", ""), RACECC.get(r["track"], ""), r["date"], r["circuit"], pole, flx, win, tid(wt),
+                      ix(s1[2]) if s1 else None])
+    Dl = []
+    for i, d in enumerate(DRV):
+        b = bio.get(_norm(d[0].split()[-1])); h = hd.get(d[0]) or {}
+        Dl.append([d[0], (b or {}).get("code") or h.get("ab") or d[0].split()[-1][:3].upper(), tid(d[2]), d[3], str(i + 1), (b or {}).get("iso2") or h.get("cc") or ""])
+    Cl = [[tid(c[0]), c[0], c[1], str(i + 1), TEAMID.get(c[0], ("", ""))[1]] for i, c in enumerate(CONS)]
+    cum = []
+    for i in range(len(DRV)):
+        s, row = 0, []
+        for k in range(n): s += pts[i][k]; row.append(int(s) if s == int(s) else s)
+        cum.append(row)
+    ccum = []
+    for c in CONS:
+        s, row = 0, []
+        for k in range(n):
+            for i, d in enumerate(DRV):
+                if (tm[i][k] or tid(d[2])) == tid(c[0]): s += pts[i][k]
+            row.append(int(s) if s == int(s) else s)
+        ccum.append(row)
+    A_all[str(year)] = {"R": Rrows, "D": Dl, "C": Cl, "res": ["|".join(x) for x in res], "sp": ["|".join(x) for x in sp],
+                        "tm": ["|".join(x) for x in tm], "gr": ["|".join(x) for x in gr], "cum": cum, "ccum": ccum}

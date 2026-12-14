@@ -393,6 +393,9 @@ body.hmob-open{overflow:hidden}
 .hl::before{content:"";position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:4px;background:var(--hc)}
 .hl-res{--hc:#2f9e8f}.hl-awd{--hc:#d9a21b}.hl-nws{--hc:var(--ink-3)}
 .hl-rum{--hc:#c77d1a;border-style:dashed}
+.hl-gos{--hc:#b05cc9;border-style:dashed}
+.hl-fan{--hc:#3d8fd6;border-style:dotted}
+.newsf{margin:6px 0 4px;flex-wrap:wrap}.newsf small{margin-left:6px;opacity:.6;font-size:.85em}
 .hlm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--f-data);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .hltag{color:var(--hc);font-weight:600}
 .hl h3{font-size:21px;line-height:1.05;margin:8px 0 6px}
@@ -1438,6 +1441,28 @@ svg.cpage{width:100%;height:auto;max-width:260px;color:var(--ink);background:var
 @media (max-width:640px){.cpwrap{grid-template-columns:1fr}svg.cpage{max-width:220px;margin:0 auto}}
 .rvcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .mlinks{display:flex;flex-wrap:wrap;gap:8px}
+.ajump{display:inline-flex;gap:4px}
+.ajump a,.ajump span{font-family:var(--f-data);font-size:11.5px;letter-spacing:.04em;padding:4px 8px;border:1px solid var(--rule-2);color:var(--ink-2);text-decoration:none;background:var(--panel);white-space:nowrap}
+.ajump a:hover,.ajump a:focus-visible{border-color:var(--signal);color:var(--signal)}
+.ajump .off{opacity:.35}
+.sec[id]{scroll-margin-top:84px}
+.tmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.tmb{position:relative;padding:12px 14px 10px 17px;border:1.5px solid var(--rule-2);background:var(--panel);min-width:0}
+.tmb::before{content:"";position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:4px;background:var(--tc)}
+.tmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tmh b{font-family:var(--f-display);font-size:19px;text-transform:uppercase;line-height:1}
+.tmh span{font-family:var(--f-data);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.tmn{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:10px 0 6px;font-weight:600;font-size:14.5px}
+.tmn span:last-child{text-align:right}.tmn em{font-style:normal;font-family:var(--f-data);font-size:11px;color:var(--ink-3)}
+.tmn .lead{color:var(--ink)}.tmn .lead::after{content:"▲";font-size:9px;color:var(--tc);margin-left:5px;vertical-align:2px}
+.tmn span:not(.lead){color:var(--ink-2)}
+.tmr{display:grid;grid-template-columns:64px 34px 1fr 34px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--rule)}
+.tml{font-family:var(--f-data);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);line-height:1.1}
+.tml small{display:block;font-size:10px;letter-spacing:0;text-transform:none}
+.tmr b{font-family:var(--f-data);font-size:13.5px;font-weight:500;color:var(--ink-2)}.tmr b:last-child{text-align:right}
+.tmr b.win{color:var(--ink);font-weight:700}
+.tmbar{display:flex;height:8px;gap:2px}.tmbar i{display:block;min-width:2px;background:var(--tc)}.tmbar i+i{background:color-mix(in srgb,var(--tc) 38%,var(--panel-2))}
+.tmf{margin:6px 0 0;font-size:12.5px;color:var(--ink-3)}.tmf b{color:var(--ink-2)}
 .dlmenu{position:relative}
 .dlmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-data);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--signal);padding:6px 12px;background:var(--panel)}
 .dlmenu summary::-webkit-details-marker{display:none}
@@ -1912,6 +1937,22 @@ function ribbon(){
     <div class="rib-key"><span><i style="background:var(--done)"></i>Completed</span><span><i style="background:var(--signal)"></i>Next race</span><span><i style="border:1.5px solid var(--ink-3)"></i>Upcoming</span><span><i style="background:var(--signal);border-radius:50%;width:6px;height:6px"></i>Sprint weekend</span><span>Select a round for quick info</span></div>
   </section>`;
 }
+/* off-season: the same band for next season's calendar (every round upcoming; testing marked) */
+function ribbon27(){const C=typeof CAL2027!=="undefined"?CAL2027:[];if(!C.length)return "";const T=typeof TEST2027!=="undefined"?TEST2027:null;
+  const day=c=>{const m=c[5].split("–").pop().trim().match(/^(\d+)\s*([A-Za-z]{3})?/),mo=MONS.indexOf(m[2]||c[5].trim().slice(-3));return `2027-${String(mo+1).padStart(2,"0")}-${String(+m[1]).padStart(2,"0")}`;};
+  const t0=Date.parse("2027-01-29T00:00:00Z"),t1=Date.parse("2027-12-20T00:00:00Z"),X=d=>((Date.parse(d+"T12:00:00Z")-t0)/(t1-t0)*100);
+  const months=MONS.slice(1).map((m,i)=>`<span class="mon" style="left:${X(`2027-${String(i+2).padStart(2,"0")}-01`)}%">${m}</span>`).join("");
+  const s=cal27Start(),days=s?Math.max(0,Math.ceil((s.date.getTime()-Date.now())/864e5)):null;
+  return `<section class="ribbon r27" aria-label="2027 calendar">
+    <div class="rib-head"><b>2027 Season · <span>${C.length}</span> rounds</b><span class="lbl">${days!=null?`First race in ${days} day${days===1?"":"s"} · ${esc(C[0][1])}`:""}</span></div>
+    <div class="rib-scroll"><div class="rib">
+      ${months}<div class="rail"></div>
+      ${T?`<div class="today" style="left:${X(T[2])}%"><i>TEST<br>${+T[2].slice(8)}–${+T[3].slice(8)} FEB</i></div>`:""}
+      ${C.map((c,i)=>`<button class="${i===0?"next":"fut"}" style="left:${X(day(c))}%" data-year="2027" aria-label="Round ${c[0]}, ${esc(c[1])}, ${esc(c[5])}" title="R${c[0]} ${esc(c[1])} · ${esc(c[5])}">
+        ${c[6]?'<span class="sp" aria-hidden="true"></span>':""}<span class="chip">${c[0]}</span><span class="cc">${esc(c[2])}</span></button>`).join("")}
+    </div></div>
+    <div class="rib-key"><span><i style="background:var(--signal)"></i>First race</span><span><i style="border:1.5px solid var(--ink-3)"></i>Upcoming</span><span><i style="background:var(--signal);border-radius:50%;width:6px;height:6px"></i>Sprint weekend</span><span>Select a round for the 2027 calendar</span></div>
+  </section>`;}
 const PLATECTRY={"Miami":"USA","Barcelona":"Spain","Madrid":"Spain","Las Vegas":"USA","Abu Dhabi":"UAE","Bahrain (Sepang)":"Malaysia"};
 const plateName=r=>`${esc(r.short.replace(" (Sepang)",""))}${PLATECTRY[r.short]?`<small class="ctyc">(${PLATECTRY[r.short]})</small>`:""}`;
 function plateHTML(r){
@@ -1990,19 +2031,24 @@ function plateBlock(title,lbl,list,id,extra){if(!list.length)return "";const mor
       <div class="plates${more?" short":""}" id="${id}">${list.map(plateHTML).join("")}</div>
       ${more?`<button class="navbtn platesall" data-platesall="${id}" aria-controls="${id}">Show all ${list.length} →</button>`:""}`;}
 /* NEWS: HEADLINES rows [date, tag, title, summary, [[source, url], …]], newest first; a Rumour is labelled and credited to who reported it */
-const HLTAG={Announcement:"ann",Rumour:"rum",Awards:"awd",Result:"res",News:"nws"};
+const HLTAG={Announcement:"ann",Rumour:"rum",Gossip:"gos","Fan theory":"fan",Awards:"awd",Result:"res",News:"nws"};
+const HLNOTE={rum:"Not confirmed. We report it as the outlets below do.",gos:"Paddock gossip, not confirmed. Take it with a pinch of salt.",fan:"A fan theory, not a fact. Shared for fun."};
+const HLFILT=[["all","All"],["fact","News"],["rum","Rumours & gossip"],["fan","Fan theories"]];
+const hlGroup=k=>k==="rum"||k==="gos"?"rum":k==="fan"?"fan":"fact";
+let NEWSF="all";
 const HL=()=>(typeof HEADLINES!=="undefined"?HEADLINES:[]).slice().sort((a,b)=>b[0].localeCompare(a[0]));
 function hlItem([d,tag,t,sum,src]){const k=HLTAG[tag]||"nws";
   return `<article class="hl hl-${k}"><div class="hlm"><span class="hltag">${esc(tag)}</span><time datetime="${d}">${fmt(d,{day:"numeric",month:"short",year:"numeric"})}</time></div>
-    <h3>${esc(t)}</h3><p>${esc(sum)}</p>${k==="rum"?'<p class="hlnote">Not confirmed. We report it as the outlets below do.</p>':""}
-    ${src&&src.length?`<div class="hls">${k==="rum"?"Reported by":"Sources"}: ${src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</div>`:""}</article>`;}
+    <h3>${esc(t)}</h3><p>${esc(sum)}</p>${HLNOTE[k]?`<p class="hlnote">${HLNOTE[k]}</p>`:""}
+    ${src&&src.length?`<div class="hls">${k==="fan"?"Seen on":HLNOTE[k]?"Reported by":"Sources"}: ${src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</div>`:""}</article>`;}
 function newsBlock(n){const L=HL();if(!L.length)return "";
   return `<section class="news" aria-labelledby="hlh"><div class="sec"><h2 id="hlh">Latest news</h2><div class="secbar"><span class="lbl">Announcements, results and paddock talk</span><a class="navbtn" href="${H("news")}" data-go="news">All news →</a></div></div>
     <div class="hlg">${L.slice(0,n).map(hlItem).join("")}</div></section>`;}
-function viewNews(){const L=HL(),by={};L.forEach(h=>{const m=fmt(h[0],{month:"long",year:"numeric"});(by[m]=by[m]||[]).push(h);});
+function viewNews(){const A=HL(),L=NEWSF==="all"?A:A.filter(h=>hlGroup(HLTAG[h[1]]||"nws")===NEWSF),by={};L.forEach(h=>{const m=fmt(h[0],{month:"long",year:"numeric"});(by[m]=by[m]||[]).push(h);});
   return `<article class="doc newsdoc"><span class="lbl">Off the track</span><h1>Formula 1 news</h1>
-    <p class="lead">Team announcements, results changed after the race, awards and paddock talk. Each story links to where it was reported. Rumours are marked as rumours until a team or the FIA confirms them.</p>
-    ${Object.entries(by).map(([m,a])=>`<h2 class="newsm">${esc(m)}</h2><div class="hlg all">${a.map(hlItem).join("")}</div>`).join("")||"<p>No stories yet.</p>"}</article>`;}
+    <p class="lead">Team announcements, results changed after the race, awards, paddock gossip and fan theories. Each story links to where it was reported or posted. Rumours, gossip and fan theories are always labelled and are never presented as fact.</p>
+    <div class="dsort newsf" role="group" aria-label="Show">${HLFILT.map(([k,n])=>`<button data-newsf="${k}" aria-pressed="${NEWSF===k}">${n}<small>${k==="all"?A.length:A.filter(h=>hlGroup(HLTAG[h[1]]||"nws")===k).length}</small></button>`).join("")}</div>
+    ${Object.entries(by).map(([m,a])=>`<h2 class="newsm">${esc(m)}</h2><div class="hlg all">${a.map(hlItem).join("")}</div>`).join("")||`<p class="note2">${NEWSF==="fan"?"No fan theories yet.":NEWSF==="rum"?"No rumours or gossip right now.":"No stories yet."}</p>`}</article>`;}
 function viewOverview(){
   const weekend=homeWeekend(),nr=weekend.race,finished=weekend.mode!=="next", n=RACES.length, st=raceStart(nr), tz=SCHED[nr.r]?.[0];
   const list=plateOrder==="asc"?done:[...done].reverse();
@@ -2010,7 +2056,7 @@ function viewOverview(){
   return `
   ${ribbon()}
   <div class="home ov">
-    <section class="sheet${finished?" weekend-done":""}" data-home-weekend="${homeWeekendKey(weekend)}" aria-labelledby="nr">
+    ${weekend.mode==="complete"?"":`    <section class="sheet${finished?" weekend-done":""}" data-home-weekend="${homeWeekendKey(weekend)}" aria-labelledby="nr">
       <div class="l">
         <span class="lbl">${finished?`Round ${nr.r} / ${n} · ${esc(nr.gp.replace(" (Sepang)",""))} · Result`:`Next · Round ${nr.r} / ${n}`}</span>
         <h2 class="h1" id="nr">${esc(nr.short)}</h2>
@@ -2038,6 +2084,7 @@ function viewOverview(){
         </div>
     </div>
     </section>
+`}
 
     <aside class="tower" aria-label="Championship standings">
       <header><span class="lbl">Classification · after R${done.length}</span><h2>Standings</h2>
@@ -2090,7 +2137,7 @@ function viewSeason(){
     </div>`:""}
     </section>`;
   return `
-  ${mode==="complete"?"":ribbon()}
+  ${mode==="complete"?ribbon27():ribbon()}
   <div class="home latest">
     ${hero}
     ${newsBlock(4)}
@@ -2665,15 +2712,15 @@ function drawCharts(){
 }
 
 /* ---------- SEASON ARCHIVE: full championship pages 1950–2025 ---------- */
-const HCOL={"red-bull":"#3671c6","mercedes":"#00a19c","ferrari":"#dc0000","mclaren":"#ff8000","williams":"#1868db","renault":"#ffd800","lotus-f1":"#c9a227","force-india":"#f596c8","racing-point":"#f596c8","aston-martin":"#229971","alpine":"#ff5fa2","sauber":"#9b9fa6","alfa-romeo":"#a6192e","kick-sauber":"#52e252","toro-rosso":"#469bff","alphatauri":"#7d9bb8","rb":"#6c98ff","racing-bulls":"#6c98ff","haas":"#b6babd","caterham":"#1f9e57","lotus-racing":"#1f9e57","virgin":"#d62d3a","marussia":"#e2231a","manor":"#e8434b","hrt":"#b5a26a","benetton":"#5fb0e8","jordan":"#c6d300","arrows":"#ff8c1a","bar":"#f0f0f0","jaguar":"#1a8a55","prost":"#2f49c4","minardi":"#b07cc6","toyota":"#ff6f61","honda":"#4caf50","bmw-sauber":"#bcd4f6","super-aguri":"#d94f8b","midland":"#b23a48","spyker":"#ff7f00","brawn":"#c8f000","alfa-romeo-1":"#a6192e","maserati":"#2f5fd0","vanwall":"#1f7a5c","cooper":"#3aa0a0","lotus":"#2f9e5f","brm":"#5b6b2e","brabham":"#2e9bd6","march":"#ff9f40","matra":"#4a7bd8","tyrrell":"#2d5fc0","ligier":"#4f9be8","shadow":"#5a5f6a","surtees":"#c94040","hesketh":"#d9d9d9","wolf":"#c8a048","lola":"#e06666","porsche":"#bfbfbf","gordini":"#3d6fb5","simca-gordini":"#3d6fb5","talbot-lago":"#4766b3","connaught":"#3c8f3c","era":"#6b8e23","alta":"#8a9a5b","hwm":"#4f7f4f","kurtis-kraft":"#c79a3a","toleman":"#5a8fd6","leyton-house":"#3fb7b0","footwork":"#d9d9d9","dallara":"#e05050","larrousse":"#e66aa8","stewart":"#f2f2f2","prost":"#2f49c4","eagle":"#3f62c8","honda":"#4caf50","bugatti":"#2f6fd6","delage":"#3a7fc1","delahaye":"#4c6fa8","cisitalia":"#c9503c"};
+const HCOL={"audi":"#bb0a30","cadillac":"#c8c8c8","red-bull":"#3671c6","mercedes":"#00a19c","ferrari":"#dc0000","mclaren":"#ff8000","williams":"#1868db","renault":"#ffd800","lotus-f1":"#c9a227","force-india":"#f596c8","racing-point":"#f596c8","aston-martin":"#229971","alpine":"#ff5fa2","sauber":"#9b9fa6","alfa-romeo":"#a6192e","kick-sauber":"#52e252","toro-rosso":"#469bff","alphatauri":"#7d9bb8","rb":"#6c98ff","racing-bulls":"#6c98ff","haas":"#b6babd","caterham":"#1f9e57","lotus-racing":"#1f9e57","virgin":"#d62d3a","marussia":"#e2231a","manor":"#e8434b","hrt":"#b5a26a","benetton":"#5fb0e8","jordan":"#c6d300","arrows":"#ff8c1a","bar":"#f0f0f0","jaguar":"#1a8a55","prost":"#2f49c4","minardi":"#b07cc6","toyota":"#ff6f61","honda":"#4caf50","bmw-sauber":"#bcd4f6","super-aguri":"#d94f8b","midland":"#b23a48","spyker":"#ff7f00","brawn":"#c8f000","alfa-romeo-1":"#a6192e","maserati":"#2f5fd0","vanwall":"#1f7a5c","cooper":"#3aa0a0","lotus":"#2f9e5f","brm":"#5b6b2e","brabham":"#2e9bd6","march":"#ff9f40","matra":"#4a7bd8","tyrrell":"#2d5fc0","ligier":"#4f9be8","shadow":"#5a5f6a","surtees":"#c94040","hesketh":"#d9d9d9","wolf":"#c8a048","lola":"#e06666","porsche":"#bfbfbf","gordini":"#3d6fb5","simca-gordini":"#3d6fb5","talbot-lago":"#4766b3","connaught":"#3c8f3c","era":"#6b8e23","alta":"#8a9a5b","hwm":"#4f7f4f","kurtis-kraft":"#c79a3a","toleman":"#5a8fd6","leyton-house":"#3fb7b0","footwork":"#d9d9d9","dallara":"#e05050","larrousse":"#e66aa8","stewart":"#f2f2f2","prost":"#2f49c4","eagle":"#3f62c8","honda":"#4caf50","bugatti":"#2f6fd6","delage":"#3a7fc1","delahaye":"#4c6fa8","cisitalia":"#c9503c"};
 const hcol=(id,y)=>id&&id.includes("@")?hcol(id.split("@")[0],y):id==="mclaren"&&y<2017?"#a8b0b8":id==="force-india"&&y<2017?"#ff8f1f":id==="williams"&&y<2014?"#5b8ad6":HCOL[id]||"var(--ink-3)";
 const gpShort=n=>n.replace(/ Grand Prix$/,"").replace(/^Grand Prix of /,"");
 const RACECC={albert:"AU",shanghai:"CN",suzuka:"JP",miami:"US",montreal:"CA",monaco:"MC",catalunya:"ES",rbring:"AT",silverstone:"GB",spa:"BE",hungaro:"HU",zandvoort:"NL",monza:"IT",madring:"ES",baku:"AZ",sepang:"MY",marina:"SG",cota:"US",mexico:"MX",interlagos:"BR",vegas:"US",lusail:"QA",yas:"AE"};
 function seasonModel(y){const A=ARCHDATA[y];if(!A)return null;
-  const split=a=>a?a.map(s=>s.split("|")):null;const res=split(A.res),sp=split(A.sp),tm=split(A.tm);
+  const split=a=>a?a.map(s=>s.split("|")):null;const res=split(A.res),sp=split(A.sp),tm=split(A.tm),gr=split(A.gr);
   return {y,n:A.R.length,R:A.R.map(r=>({r:r[0],gp:r[1],cc:r[2],date:r[3],circuit:r[4],pole:r[5],fl:r[6],win:r[7],wc:r[8],sw:r[9]})),
     D:A.D.map((d,i)=>({name:d[0],abbr:d[1],team:d[2],pts:d[3],pos:d[4],cc:d[5],i})),C:A.C.map(c=>({id:c[0],name:c[1],pts:c[2],pos:c[3],cc:c[4]})),
-    res,sp,team:(i,k)=>(tm[i][k]||A.D[i][2]),cum:A.cum,ccum:A.ccum,
+    res,sp,gr,team:(i,k)=>(tm[i][k]||A.D[i][2]),cum:A.cum,ccum:A.ccum,
     tname:id=>((A.C.find(c=>c[0]===id)||[])[1])||((A.cn||{})[id]||[])[0]||id,tcc:id=>((A.C.find(c=>c[0]===id)||[])[4])||((A.cn||{})[id]||[])[1]};}
 const ptsCut=y=>y<1960?5:y<2003?6:y<2010?8:10, spCut=y=>y===2021?3:8;   /* points went to the top 5 until 1959, top 6 1960-2002, top 8 2003-2009 */
 function aCell(t,y){if(!t)return {cls:"c-none",txt:""};if(/^\d+$/.test(t)){const p=+t;return {txt:t,cls:p===1?"c-p1":p===2?"c-p2":p===3?"c-p3":p<=ptsCut(y)?"c-pts":"c-fin"};}
@@ -2687,7 +2734,7 @@ function gpTableHTML(rows,hasSprint){
   </tbody></table></div>`;}
 function archGpRows(S){const D=S.D,cn={};S.C.forEach(c=>cn[c.id]=c);
   const p=i=>i!=null&&i>=0?{n:D[i].name,cc:D[i].cc}:null;
-  return S.R.map(r=>({r:r.r,gp:r.gp,cc:r.cc,date:r.date,pole:p(r.pole),fl:p(r.fl),win:p(r.win),wc:r.wc?{n:S.tname(r.wc),cc:S.tcc(r.wc),col:hcol(r.wc,S.y)}:null,sprint:r.sw!=null,sw:p(r.sw)}));}
+  return S.R.map(r=>({r:r.r,go:S.y===2026?"detail-"+r.r:null,gp:r.gp,cc:r.cc,date:r.date,pole:p(r.pole),fl:p(r.fl),win:p(r.win),wc:r.wc?{n:S.tname(r.wc),cc:S.tcc(r.wc),col:hcol(r.wc,S.y)}:null,sprint:r.sw!=null,sw:p(r.sw)}));}
 function gpRows2026(){return RACES.map(r=>{const S=SEASON[r.r]||{};const nat=n=>{const b=n&&bioOf(n);return b?b.iso2:null;};
   const pq=S.quali&&S.quali[0]?fullName(S.quali[0][2]):null;
   const sw=S.sprint&&S.sprint[0]?fullName(S.sprint[0][2]):(typeof r.sprint==="string"?r.sprint:null);
@@ -2713,19 +2760,50 @@ function archStats(S){const st=S.D.map(d=>{let w=0,pod=0,pol=0,fl=0,sw=0,dnf=0,b
   return `<div class="tw"><table class="t"><thead><tr><th class="n stk0">Pos</th><th class="stk1">Driver</th><th>Team</th><th class="n">Pts</th><th class="n">Wins</th><th class="n">Podiums</th><th class="n">Poles</th><th class="n">Fastest laps</th>${hasS?'<th class="n">Sprint wins</th>':""}<th class="n">Retirements</th><th class="n">Best finish</th></tr></thead><tbody>
   ${st.map(z=>`<tr><td class="n stk0">${esc(z[0].pos)}</td><td class="stk1"><span class="sw" style="background:${hcol(z[0].team,S.y)}"></span><span class="fn">${esc(z[0].name)}</span><span class="c3">${esc(z[0].abbr)}</span></td><td style="color:var(--ink-2)">${esc(S.tname(z[0].team)||"")}</td><td class="n">${z[0].pts}</td>${[z[1],z[2],z[3],z[4]].concat(hasS?[z[5]]:[]).concat([z[6],z[7]]).map(v=>`<td class="n">${v||"–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
 const MATKEY=`<div class="keyrow"><span><i class="c-p1"></i>Winner</span><span><i class="c-p2"></i>2nd</span><span><i class="c-p3"></i>3rd</span><span><i class="c-pts"></i>Points</span><span><i class="c-fin"></i>Finished, no points</span><span><i class="c-ret"></i>Retired / not classified</span><span><i class="c-dns" style="border:1px solid var(--rule-2)"></i>Did not start / disqualified</span><span><b style="text-decoration:underline">Underline</b> pole</span><span><i style="box-shadow:inset 0 -3px 0 var(--purple);background:var(--panel-2)"></i>Fastest lap</span><span><small class="spx pts" style="position:static">S3</small> Sprint result (purple = scored points)</span></div>`;
+/* section heading with arrows to the same section of the previous and next season */
+const AYEARS=()=>Object.keys(ARCHIVE).map(Number).filter(y=>ARCHV[y]).sort((a,b)=>a-b);
+function asec(S,key,title,lbl){const Y=AYEARS(),i=Y.indexOf(S.y),pv=Y[i-1],nx=Y[i+1];
+  const a=(y,t,cls)=>y?`<a class="${cls}" href="/archive/${y}/#${key}" data-ajump="${y}:${key}" aria-label="${esc(title)}, ${y}">${t}</a>`:`<span class="${cls} off" aria-hidden="true">${t}</span>`;
+  return `<div class="sec" id="as-${key}"><h2>${title}</h2><div class="secbar">${lbl?`<span class="lbl">${lbl}</span>`:""}<span class="ajump" role="group" aria-label="Same table in other seasons">${a(pv,`‹ ${pv||""}`,"pv")}${a(nx,`${nx||""} ›`,"nx")}</span></div></div>`;}
+let AJUMP=null;
+function ajumpDo(){const k=AJUMP||decodeURIComponent(location.hash.slice(1));if(!k||!/^[a-z]+$/.test(k))return;const el=document.getElementById("as-"+k)||(AJUMP&&document.getElementById("as-gp"));
+  if(!el)return;AJUMP=null;requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));if(location.hash!=="#"+k)history.replaceState(null,"",location.pathname+location.search+"#"+k);}
+/* team-mate battles: the two drivers with most starts for each team, head to head in the races both started */
+function tmCard(o){const bar=(a,b,lo)=>{const A=lo?b:a,B=lo?a:b,t=(A+B)||1;return `<span class="tmbar"><i style="flex:${A/t||0.0001}"></i><i style="flex:${B/t||0.0001}"></i></span>`;};
+  const row=(lab,a,b,n,lo)=>`<div class="tmr"><span class="tml">${lab}${n!=null?`<small>${n} counted</small>`:""}</span><b class="${a>b?"win":""}">${fmtN(a)}</b>${bar(a,b)}<b class="${b>a?"win":""}">${fmtN(b)}</b></div>`;
+  const pl=o.pa===o.pb?"":o.pa>o.pb?o.a:o.b;
+  return `<div class="tmb" style="--tc:${o.col}"><div class="tmh"><b>${esc(o.team)}</b><span>${o.together} race${o.together===1?"":"s"} together</span></div>
+    <div class="tmn"><span class="${pl===o.a?"lead":""}">${esc(o.a)}</span><em>vs</em><span class="${pl===o.b?"lead":""}">${esc(o.b)}</span></div>
+    ${row(o.ql,o.q[0],o.q[1],o.qn)}${row("Races",o.r[0],o.r[1],o.rn)}${row("Points",o.pa,o.pb)}
+    <p class="tmf">${pl?`<b>${esc(pl)}</b> led on points`:"Level on points"}${o.pnote?` · ${o.pnote}`:""}</p></div>`;}
+const fmtN=v=>Number.isInteger(v)?String(v):String(+v.toFixed(1));
+function archBattles(S){if(!S.gr)return "";const T={};
+  S.D.forEach(d=>S.R.forEach((r,k)=>{const t=S.res[d.i][k];if(!t||/^(DNQ|DNPQ|DNP|DNS|EX)$/.test(t))return;const id=S.team(d.i,k);((T[id]=T[id]||{})[d.i]=T[id][d.i]||[]).push(k);}));
+  const order=[...S.C.map(c=>c.id),...Object.keys(T).filter(id=>!S.C.some(c=>c.id===id))];
+  const cards=[];order.forEach(id=>{const m=T[id];if(!m)return;const ds=Object.entries(m).sort((a,b)=>(b[1].length-a[1].length)||(S.D[b[0]].pts-S.D[a[0]].pts)).slice(0,2);if(ds.length<2)return;
+    const [[ia,ka],[ib,kb]]=ds.map(([i,k])=>[+i,k]),both=ka.filter(k=>kb.includes(k));if(both.length<3)return;
+    const g=v=>v==="PL"?99:/^\d+$/.test(v||"")?+v:null;let q=[0,0],qn=0,rr=[0,0],rn=0;
+    both.forEach(k=>{const ga=g(S.gr[ia][k]),gb=g(S.gr[ib][k]);if(ga!=null&&gb!=null&&ga!==gb){qn++;q[ga<gb?0:1]++;}
+      const fa=S.res[ia][k],fb=S.res[ib][k];if(/^\d+$/.test(fa)&&/^\d+$/.test(fb)){rn++;rr[+fa<+fb?0:1]++;}});
+    const A=S.D[ia],B=S.D[ib],moved=[A,B].some(d=>S.R.some((r,k)=>S.res[d.i][k]&&S.team(d.i,k)!==id));
+    cards.push({team:S.tname(id)||id,col:hcol(id,S.y),a:A.name,b:B.name,together:both.length,ql:"Grid",q,qn,r:rr,rn,pa:A.pts,pb:B.pts,pnote:moved?"season points, including other teams":""});});
+  if(!cards.length)return "";
+  return asec(S,"battles","Team-mate battles","Who started ahead and finished ahead, in the races both started")+`<div class="tmg">${cards.map(tmCard).join("")}</div>
+    <p class="note2">Grid: starting position (a pit-lane start counts as behind). Races: only races both drivers finished. Points: each driver's season total.</p>`;}
 function archSections(S){const hasS=S.R.some(r=>r.sw!=null);
-  return `<div class="sec"><h2>Grands Prix</h2><span class="lbl">${S.n} rounds${hasS?` · ${S.R.filter(r=>r.sw!=null).length} sprints`:""}</span></div>
+  return `${asec(S,"gp","Grands Prix",`${S.n} rounds${hasS?` · ${S.R.filter(r=>r.sw!=null).length} sprints`:""}`)}
   ${gpTableHTML(archGpRows(S),hasS)}
-  <div class="sec"><h2>Points progression</h2><span class="lbl">Cumulative points after each round · top 10</span></div>
+  ${asec(S,"progress","Points progression","Cumulative points after each round · top 10")}
   ${fsbox("fs-aprog",`${S.y} points progression`,`<div class="chart" id="achart"></div>`)}
-  <div class="sec"><h2>Drivers' championship</h2><span class="lbl">Finishing position by round${hasS?" · with sprint":""}</span></div>
+  ${asec(S,"drivers","Drivers' championship",`Finishing position by round${hasS?" · with sprint":""}`)}
   ${fsbox("fs-admx",`${S.y} drivers' championship`,archDriverMatrix(S))}${MATKEY}
-  ${S.C.length?`<div class="sec"><h2>Constructors' championship</h2><span class="lbl">Each driver's result for the team</span></div>
+  ${S.C.length?`${asec(S,"constructors","Constructors' championship","Each driver's result for the team")}
   ${fsbox("fs-acmx",`${S.y} constructors' championship`,archConsMatrix(S))}
-  <div class="sec"><h2>Team progression</h2><span class="lbl">Cumulative constructors' points</span></div>
+  ${asec(S,"teams","Team progression","Cumulative constructors' points")}
   ${fsbox("fs-ateam",`${S.y} team progression`,`<div class="chart" id="atchart"></div>`)}`:`<p class="note2">There was no constructors' championship until 1958.</p>`}
-  <div class="sec"><h2>Season statistics</h2><span class="lbl">Drivers who scored or won</span></div>${archStats(S)}
-  <p class="note2">Results data: F1DB (CC BY 4.0). Pole is the driver who started first on merit; in 2021 sprint weekends that was the sprint winner.</p>`;}
+  ${archBattles(S)}
+  ${asec(S,"stats","Season statistics","Drivers who scored or won")}${archStats(S)}
+  <p class="note2">Results data: F1DB (CC BY 4.0)${S.y===2026?" and the 2026 timing data":""}. Pole is the driver who started first on merit; in 2021 sprint weekends that was the sprint winner.</p>`;}
 function drawArchCharts(y){const S=seasonModel(y);if(!S)return;const rn=S.R.map(r=>r.r),names=S.R.map(r=>gpShort(r.gp));const seen={};
   const ser=S.D.slice(0,10).map(d=>{const dash=seen[d.team];seen[d.team]=1;return {name:d.name.split(" ").slice(-1)[0],lab:d.abbr,col:hcol(d.team,y),dash,vals:[0,...S.cum[d.i]]};});
   const el=$("#achart");if(el)lineChart(el,ser,{h:420,rn,names});
@@ -2970,7 +3048,7 @@ function viewArchive(yr){
   const races=S?S.n:a.races, wins=S?S.R.filter(r=>r.win===0).length:+(a.wins||"").split(" ")[0];
   const row=(p,i)=>`<div class="row"><span class="pp">${i+1}</span><span class="c" style="background:${p[3]}"></span><span><strong>${esc(p[0])}</strong><small style="display:block;color:var(--ink-3);font-size:12px">${esc(p[1])}</small></span><span class="mono">${p[2]}</span></div>`;
   return rail+`<div class="arch">
-    <div class="txt"><span class="lbl">Season report</span><h2 class="h1">${yr}</h2><p>${esc(a.sum)}</p><ul>${(a.keys||[]).map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>
+    <div class="txt"><span class="lbl">Season report</span><h2 class="h1">${yr}</h2><p>${esc(a.sum)}</p><ul>${(a.keys||[]).map(k=>`<li>${esc(k)}</li>`).join("")}</ul>${yr===2026?`<div class="offbtns"><a class="navbtn sig" href="/review/2026/">2026 season review →</a><a class="navbtn" href="/season/2026/" data-go="overview">Season overview: every race →</a></div>`:""}</div>
     <div class="side">
       <div class="box"><div class="bh lbl">Drivers' championship · top 3</div>${top.map(row).join("")}</div>
       <div class="box"><div class="bh lbl">Constructors' champion</div>${cons?`<div class="row"><span class="pp">1</span><span class="c" style="background:${cons[2]}"></span><strong>${esc(cons[0])}</strong><span class="mono">${cons[1]}</span></div>`:`<div class="row" style="grid-template-columns:1fr"><span style="color:var(--ink-2)">No constructors' championship until 1958</span></div>`}</div>
@@ -4455,8 +4533,8 @@ function route(){const _yr=$(".yrail"),yrX=_yr?_yr.scrollLeft:null;document.body
     const after=()=>{if(curKey()!==h)return;if(!$('.hist:not([data-mode]) .hjump')){$("#app").innerHTML=viewHistory();pinSizes();}if(dk&&HIST.byid[dk])openHDriver(HIST.byid[dk].i);};
     loadHist().then(after).catch(()=>{});}
   else if(h==="archive-1946-1949"){$("#app").innerHTML=viewPrewar();centreYrail(yrX);$("#sheetname").textContent="SEASON ARCHIVE";setNav("archive");}
-  else if(h.startsWith("archive")){const y=+h.split("-")[1];const ay=ARCHIVE[y]?y:2025;$("#app").innerHTML=viewArchive(ARCHIVE[y]?y:null);drawArchCharts(ay);centreYrail(yrX);if((ARCHIVE[ay]||{}).next)initRoute();
-    if(ARCHV[ay]&&!ARCHDATA[ay])loadSeason(ay).then(()=>{if(curKey()===h){const r=$(".yrail"),x=r?r.scrollLeft:null;$("#app").innerHTML=viewArchive(ARCHIVE[y]?y:null);drawArchCharts(ay);const r2=$(".yrail");if(r2&&x!=null)r2.scrollLeft=x;}});$("#sheetname").textContent="SEASON ARCHIVE";setNav("archive");}
+  else if(h.startsWith("archive")){const y=+h.split("-")[1];const ay=ARCHIVE[y]?y:2025;$("#app").innerHTML=viewArchive(ARCHIVE[y]?y:null);drawArchCharts(ay);centreYrail(yrX);ajumpDo();if((ARCHIVE[ay]||{}).next)initRoute();
+    if(ARCHV[ay]&&!ARCHDATA[ay])loadSeason(ay).then(()=>{if(curKey()===h){const r=$(".yrail"),x=r?r.scrollLeft:null;$("#app").innerHTML=viewArchive(ARCHIVE[y]?y:null);drawArchCharts(ay);const r2=$(".yrail");if(r2&&x!=null)r2.scrollLeft=x;ajumpDo();}});$("#sheetname").textContent="SEASON ARCHIVE";setNav("archive");}
   else if(h==="drivers"||h.startsWith("driver-")){$("#app").innerHTML=viewDrivers();$("#sheetname").textContent="2026 DRIVERS";setNav("drivers");document.title="2026 Drivers · Track Almanac";if(h.startsWith("driver-"))openDriver(h.slice(7));}
   else if(h==="teams"||h.startsWith("team-")){$("#app").innerHTML=viewTeams();$("#sheetname").textContent="2026 TEAMS";setNav("teams");document.title="2026 Teams · Track Almanac";if(h.startsWith("team-")){const k=teamByKey(h.slice(5));if(k)openTeam(k);}}
   else if(h==="championship"){$("#app").innerHTML=viewChampionship();drawCharts();{const l=$("#cstl");if(l){const f=()=>l.parentElement.classList.toggle("end",l.scrollTop+l.clientHeight>=l.scrollHeight-4);l.addEventListener("scroll",f,{passive:true});f();}}$("#sheetname").textContent="2026 CHAMPIONSHIP · POINTS";setNav("championship");}
@@ -4631,6 +4709,8 @@ document.addEventListener("click",e=>{
    else if(e.target.id==="rdir"){RS.dir2=e.target.value;circRefresh();}
    else if(e.target.id==="rcc"){RS.cc=e.target.value;circRefresh();}else if(e.target.id==="rtype"){RS.type=e.target.value;circRefresh();}else if(e.target.id==="rera"){RS.era=e.target.value;circRefresh();}
    else if(e.target.id==="ccc"){CS.cc=e.target.value;CS.limit=60;consRefresh();}else if(e.target.id==="cera"){CS.era=e.target.value;CS.limit=60;consRefresh();}});}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ajump]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();e.stopPropagation();const [y,k]=a.dataset.ajump.split(":");AJUMP=k;go("archive-"+y);},true);
+document.addEventListener("click",e=>{const f=e.target.closest("[data-newsf]");if(f){NEWSF=f.dataset.newsf;$("#app").innerHTML=viewNews();return;}});
 document.addEventListener("click",e=>{document.querySelectorAll("details.dlmenu[open]").forEach(d=>{if(!d.contains(e.target))d.open=false;});});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$(".moremenu")&&!$(".moremenu").hidden){$(".moremenu").hidden=true;$(".morebtn").setAttribute("aria-expanded","false");$(".morebtn").focus();return;}if(e.key==="Escape"&&$(".modal")){closeModal(pageBase());return;}if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".tower li[role=button],[data-sess]")){e.preventDefault();e.target.click();return;}if(e.key==="Escape"&&$(".fsbox.full")){toggleFS($(".fsbox.full").id,false);return;}if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("article[role=button]")){e.preventDefault();e.target.click();return;}if(e.key==="Escape"&&$(".drawer")){setKey($(".home.ov")?"overview":"season");closeDrawer();}});
 if(PATHMODE){window.addEventListener("popstate",()=>{NAVD=true;route();});window.addEventListener("hashchange",()=>{if(location.pathname==="/"&&isLegacy(location.hash.slice(1)))route();});}else window.addEventListener("hashchange",route);

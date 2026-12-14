@@ -380,7 +380,7 @@ def home_page(S, overview=False):
 def news_list(H):
     H = sorted(H, key=lambda h: h[0], reverse=True)
     return "".join('<article><h3>%s</h3><p><b>%s · %s.</b> %s</p><p>%s: %s</p></article>' % (
-        esc(t), esc(tag), fmt_date(d), esc(sm), "Reported by" if tag == "Rumour" else "Sources",
+        esc(t), esc(tag), fmt_date(d), esc(sm), "Seen on" if tag == "Fan theory" else "Reported by" if tag in ("Rumour", "Gossip") else "Sources",
         " · ".join('<a href="%s" rel="noopener">%s</a>' % (esc(u), esc(n)) for n, u in src)) for d, tag, t, sm, src in H)
 
 
@@ -816,7 +816,9 @@ def build(out, data_path=DATA):
     written = set(); imgdir = os.path.join(out, "img")
     if os.path.isdir(imgdir): shutil.rmtree(imgdir)
     body = extract_images(body, imgdir, written)
-    # one file per archive season: /data/archive/<year>.json, versioned in ARCHV
+    # one file per archive season: /data/archive/<year>.json, versioned in ARCHV (plus the starting grid, and the
+    # current season once it is over: sitepages.arch_extra)
+    sitepages.arch_extra(D, load_data(HISTBASE) if os.path.exists(HISTBASE) else None, YEAR)
     adir = os.path.join(out, "data", "archive")
     if os.path.isdir(adir): shutil.rmtree(adir)
     os.makedirs(adir)

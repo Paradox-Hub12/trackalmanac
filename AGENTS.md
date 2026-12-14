@@ -77,7 +77,7 @@ The owner's other assistant reviews the site from time to time, so keep commits 
 - `NEWS[round]`: short news lines from the owner, shown after the Predictor picks lock (see "Add a news line").
 - `DRIVERS` `[name, nat, team, points]` and `CONSTRUCTORS` `[team, points]`: the standings, kept sorted by points.
 - `HEADLINES`: stories for the home page's "Latest news" and the /news/ page, `[date, tag, title, summary, [[source, url], …]]`,
-  tag one of `Announcement`, `Result`, `Awards`, `News`, `Rumour` (see "Add a story").
+  tag one of `Announcement`, `Result`, `Awards`, `News`, `Rumour`, `Gossip`, `Fan theory` (see "Add a story").
 
 ## Race-weekend jobs (what the owner will ask for)
 
@@ -127,8 +127,13 @@ Session times live in `SCHED[round]`: `[track time zone, [[session name, start i
 - Facts (Announcement, Result, Awards, News) need at least two reputable sources, and both go in the list.
 - A rumour gets the tag `Rumour`, says who reported it ("X reports, citing Y") and links that outlet. The page marks it "Not confirmed".
   When a rumour is confirmed or denied, add a new story; don't edit the old one.
+- `Gossip`: light paddock talk from a named outlet (who is talking to whom, a driver's helmet or number, a team's upgrade plans).
+  Never gossip about anyone's private life, health, family or relationships, and nothing mocking or hurtful.
+- `Fan theory`: a popular theory from fans, linked to where it was posted (a forum or social thread). Say plainly that it's a theory,
+  e.g. "Some fans think…", and never word it as fact. Keep it about racing, cars and strategy, not about people's private lives.
+- Both are labelled on the page ("Paddock gossip, not confirmed" / "A fan theory, not a fact"); one source is enough for them.
 - Title: short, no clickbait. Summary: facts only, neutral about people, no quotes longer than a few words.
-- The home page shows the newest 4; /news/ shows all of them, grouped by month. Keep about the last 3 months; delete older rows.
+- The home page shows the newest 4; /news/ shows all of them, grouped by month. Keep about the last 3 months; delete older rows. The /news/ page has filters: All, News, Rumours & gossip, Fan theories.
 
 ### "Fix the result" (post-race penalties)
 1. Apply time penalties to the race time / gap, re-sort the classified finishers, and reassign points (25-18-15-12-10-8-6-4-2-1).

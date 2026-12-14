@@ -7064,7 +7064,16 @@
   }
  ],
  "ARCHIVE": {
-  "2026": {"live": true},
+  "2026": {
+   "races": 23,
+   "champ": ["Kimi Antonelli", "Mercedes", 442],
+   "p2": ["Max Verstappen", "Red Bull Racing", 341],
+   "p3": ["George Russell", "Mercedes", 294],
+   "cons": ["Mercedes", 736],
+   "wins": "10 wins for Antonelli",
+   "sum": "Mercedes mastered the new power-unit and active-aero rules. Kimi Antonelli won ten races and clinched the title at the Mexico City Grand Prix with four rounds to go, becoming the youngest world champion in Formula 1 history at 20. Max Verstappen finished second for Red Bull, who beat McLaren to third in the constructors' standings by one point after Lando Norris's penalty in Abu Dhabi.",
+   "keys": ["Mercedes won the constructors' title with 736 points.", "Cadillac joined as an eleventh team and Sauber became Audi: 22 cars on the grid.", "First year of the 2026 power-unit and active-aero rules."]
+  },
   "2025": {
    "races": 24,
    "champ": ["Lando Norris", "McLaren", 423],
