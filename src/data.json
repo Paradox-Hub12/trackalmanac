@@ -24655,6 +24655,27 @@
  "TEST2027": ["Bahrain International Circuit", "Sakhir", "2027-02-24", "2027-02-27"],
  "HEADLINES": [
   [
+   "2026-12-15",
+   "Rumour",
+   "Rivola tipped as Ferrari's next team boss",
+   "Aprilia's MotoGP boss Massimo Rivola is the favourite to replace Fred Vasseur, according to Sky Sports Italy and PlanetF1. Rivola worked at Ferrari before, including as sporting director. Ferrari has not named anyone and Benedetto Vigna remains in interim charge.",
+   [
+    ["PlanetF1", "https://www.planetf1.com/news/fred-vasseur-massimo-rivola-replacement"],
+    ["F1 Oversteer (citing Sky Sports Italy)", "https://www.f1oversteer.com/news/long-time-charles-leclerc-ally-on-pole-position-to-replace-fred-vasseur-as-ferrari-team-principal/"]
+   ]
+  ],
+  [
+   "2026-12-15",
+   "News",
+   "FIA hiring full-time F1 stewards",
+   "The FIA has advertised for permanent stewards ahead of 2027, when full-time stewards start to replace the rotating panels at Grands Prix. The change, announced in November, aims to make penalty decisions more consistent.",
+   [
+    ["Formula1.com", "https://www.formula1.com/en/latest/article/fia-to-introduce-full-time-stewards-in-f1-from-2027.tbSC1HZmNj46TbAjzEPGj"],
+    ["The Race", "https://www.the-race.com/formula-1/f1-to-use-full-time-stewards-from-2027/"],
+    ["FIA job advert", "https://www.jobs.ch/en/vacancies/detail/168b3667-0273-4786-bea9-f5bee6c9552a/"]
+   ]
+  ],
+  [
    "2026-12-14",
    "Announcement",
    "Vasseur leaves Ferrari",
