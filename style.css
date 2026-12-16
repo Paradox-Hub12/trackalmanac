@@ -1085,6 +1085,10 @@ body.fs-lock{overflow:hidden}
 .foot{flex-direction:column;align-items:flex-start;gap:6px}
 .foot p{margin:0}
 .foot .fine{max-width:110ch;line-height:1.5}
+/* footer: JustForge mark (Made by Paradox) on the right on desktop, at the end on phones; the mark itself is unchanged */
+footer.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:6px;align-items:start}footer.foot>*{grid-column:1}footer.foot>.fmark{grid-column:2;grid-row:1/span 3;justify-self:end}
+@media (max-width:640px){footer.foot{grid-template-columns:minmax(0,1fr)}footer.foot>.fmark{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}}
+
 .flinks{display:flex;flex-wrap:wrap;gap:4px 16px}
 .flinks a,.flinks button{color:var(--ink-2);font-family:var(--f-data);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .flinks a:hover,.flinks button:hover{color:var(--ink)}
