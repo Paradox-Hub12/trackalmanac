@@ -23968,30 +23968,30 @@
   }
  },
  "CAL2027": [
-  [1, "Bahrain Grand Prix", "BH", "Bahrain International Circuit", "Sakhir", "12–14 Mar", 1],
-  [2, "Saudi Arabian Grand Prix", "SA", "Jeddah Corniche Circuit", "Jeddah", "19–21 Mar", 0],
-  [3, "Australian Grand Prix", "AU", "Albert Park Circuit", "Melbourne", "2–4 Apr", 1],
-  [4, "Japanese Grand Prix", "JP", "Suzuka Circuit", "Suzuka", "9–11 Apr", 1],
-  [5, "Chinese Grand Prix", "CN", "Shanghai International Circuit", "Shanghai", "16–18 Apr", 0],
-  [6, "Miami Grand Prix", "US", "Miami International Autodrome", "Miami Gardens", "30 Apr–2 May", 0],
-  [7, "Canadian Grand Prix", "CA", "Circuit Gilles Villeneuve", "Montreal", "21–23 May", 1],
-  [8, "Monaco Grand Prix", "MC", "Circuit de Monaco", "Monaco", "4–6 Jun", 1],
-  [9, "Portuguese Grand Prix", "PT", "Algarve International Circuit", "Portimão", "18–20 Jun", 0],
-  [10, "British Grand Prix", "GB", "Silverstone Circuit", "Silverstone", "2–4 Jul", 1],
-  [11, "Austrian Grand Prix", "AT", "Red Bull Ring", "Spielberg", "9–11 Jul", 0],
-  [12, "Belgian Grand Prix", "BE", "Circuit de Spa-Francorchamps", "Stavelot", "23–25 Jul", 0],
-  [13, "Hungarian Grand Prix", "HU", "Hungaroring", "Mogyoród", "30 Jul–1 Aug", 0],
-  [14, "Italian Grand Prix", "IT", "Monza Circuit", "Monza", "3–5 Sep", 1],
-  [15, "Spanish Grand Prix", "ES", "Madring", "Madrid", "10–12 Sep", 0],
-  [16, "Azerbaijan Grand Prix", "AZ", "Baku City Circuit", "Baku", "24–26 Sep", 0],
-  [17, "Turkish Grand Prix", "TR", "Istanbul Park", "Istanbul", "1–3 Oct", 0],
-  [18, "Singapore Grand Prix", "SG", "Marina Bay Street Circuit", "Singapore", "8–10 Oct", 0],
-  [19, "United States Grand Prix", "US", "Circuit of the Americas", "Austin", "22–24 Oct", 0],
-  [20, "Mexico City Grand Prix", "MX", "Autódromo Hermanos Rodríguez", "Mexico City", "29–31 Oct", 0],
-  [21, "São Paulo Grand Prix", "BR", "Interlagos Circuit", "São Paulo", "5–7 Nov", 1],
-  [22, "Las Vegas Grand Prix", "US", "Las Vegas Strip Circuit", "Las Vegas", "18–20 Nov", 0],
-  [23, "Qatar Grand Prix", "QA", "Lusail International Circuit", "Lusail", "3–5 Dec", 1],
-  [24, "Abu Dhabi Grand Prix", "AE", "Yas Marina Circuit", "Abu Dhabi", "10–12 Dec", 1]
+  [1, "Bahrain Grand Prix", "BH", "Bahrain International Circuit", "Sakhir", "12–14 Mar", 1, "2027-03-14T15:00:00Z"],
+  [2, "Saudi Arabian Grand Prix", "SA", "Jeddah Corniche Circuit", "Jeddah", "19–21 Mar", 0, "2027-03-21T18:00:00Z"],
+  [3, "Australian Grand Prix", "AU", "Albert Park Circuit", "Melbourne", "2–4 Apr", 1, "2027-04-04T05:00:00Z"],
+  [4, "Japanese Grand Prix", "JP", "Suzuka Circuit", "Suzuka", "9–11 Apr", 1, "2027-04-11T06:00:00Z"],
+  [5, "Chinese Grand Prix", "CN", "Shanghai International Circuit", "Shanghai", "16–18 Apr", 0, "2027-04-18T07:00:00Z"],
+  [6, "Miami Grand Prix", "US", "Miami International Autodrome", "Miami Gardens", "30 Apr–2 May", 0, "2027-05-02T20:00:00Z"],
+  [7, "Canadian Grand Prix", "CA", "Circuit Gilles Villeneuve", "Montreal", "21–23 May", 1, "2027-05-23T19:00:00Z"],
+  [8, "Monaco Grand Prix", "MC", "Circuit de Monaco", "Monaco", "4–6 Jun", 1, "2027-06-06T13:00:00Z"],
+  [9, "Portuguese Grand Prix", "PT", "Algarve International Circuit", "Portimão", "18–20 Jun", 0, "2027-06-20T14:00:00Z"],
+  [10, "British Grand Prix", "GB", "Silverstone Circuit", "Silverstone", "2–4 Jul", 1, "2027-07-04T14:00:00Z"],
+  [11, "Austrian Grand Prix", "AT", "Red Bull Ring", "Spielberg", "9–11 Jul", 0, "2027-07-11T13:00:00Z"],
+  [12, "Belgian Grand Prix", "BE", "Circuit de Spa-Francorchamps", "Stavelot", "23–25 Jul", 0, "2027-07-25T13:00:00Z"],
+  [13, "Hungarian Grand Prix", "HU", "Hungaroring", "Mogyoród", "30 Jul–1 Aug", 0, "2027-08-01T13:00:00Z"],
+  [14, "Italian Grand Prix", "IT", "Monza Circuit", "Monza", "3–5 Sep", 1, "2027-09-05T13:00:00Z"],
+  [15, "Spanish Grand Prix", "ES", "Madring", "Madrid", "10–12 Sep", 0, "2027-09-12T13:00:00Z"],
+  [16, "Azerbaijan Grand Prix", "AZ", "Baku City Circuit", "Baku", "24–26 Sep", 0, "2027-09-26T11:00:00Z"],
+  [17, "Turkish Grand Prix", "TR", "Istanbul Park", "Istanbul", "1–3 Oct", 0, "2027-10-03T12:00:00Z"],
+  [18, "Singapore Grand Prix", "SG", "Marina Bay Street Circuit", "Singapore", "8–10 Oct", 0, "2027-10-10T12:00:00Z"],
+  [19, "United States Grand Prix", "US", "Circuit of the Americas", "Austin", "22–24 Oct", 0, "2027-10-24T20:00:00Z"],
+  [20, "Mexico City Grand Prix", "MX", "Autódromo Hermanos Rodríguez", "Mexico City", "29–31 Oct", 0, "2027-10-31T20:00:00Z"],
+  [21, "São Paulo Grand Prix", "BR", "Interlagos Circuit", "São Paulo", "5–7 Nov", 1, "2027-11-07T17:00:00Z"],
+  [22, "Las Vegas Grand Prix", "US", "Las Vegas Strip Circuit", "Las Vegas", "18–20 Nov", 0, "2027-11-21T04:00:00Z"],
+  [23, "Qatar Grand Prix", "QA", "Lusail International Circuit", "Lusail", "3–5 Dec", 1, "2027-12-05T16:00:00Z"],
+  [24, "Abu Dhabi Grand Prix", "AE", "Yas Marina Circuit", "Abu Dhabi", "10–12 Dec", 1, "2027-12-12T13:00:00Z"]
  ],
  "CALGEO2027": [
   [26.0325, 50.5106, "Asia/Bahrain", null, null],
@@ -24654,6 +24654,27 @@
  },
  "TEST2027": ["Bahrain International Circuit", "Sakhir", "2027-02-24", "2027-02-27"],
  "HEADLINES": [
+  [
+   "2026-12-09",
+   "News",
+   "2027 race start times confirmed",
+   "The FIA has set the start times for all 24 races in 2027. Bahrain goes back to an 18:00 night race, Saudi Arabia starts at 21:00 and Las Vegas keeps its Saturday 20:00 slot. All the times are on the 2027 page, in track time and in yours.",
+   [
+    ["RacingNews365", "https://racingnews365.com/2027-f1-calendar-grand-prix-start-times-confirmed-by-fia"],
+    ["GPFans", "https://www.gpfans.com/en/f1-news/1094023/f1-2027-grand-prix-race-times-revealed-night-race-returns/"]
+   ]
+  ],
+  [
+   "2026-12-21",
+   "Announcement",
+   "Cowell leaves Aston Martin",
+   "Andy Cowell, Aston Martin's team principal in 2025 and chief strategy officer this year, leaves the team at the end of December. David George, Honda's former chief engineer in its Red Bull years, joins in January as technical director for power-unit integration and performance.",
+   [
+    ["Formula1.com", "https://www.formula1.com/en/latest/article/andy-cowell-departs-aston-martin-as-team-confirm-new-senior-addition.2T31IZYK1F9xIe4HeBTJ8l"],
+    ["The Race", "https://www.the-race.com/formula-1/another-aston-martin-f1-reshuffle-ex-ceo-andy-cowell-leaves/"],
+    ["RaceFans", "https://www.racefans.net/2026/12/21/cowell-leaves-aston-martin-honda-after-two-years/"]
+   ]
+  ],
   [
    "2026-12-22",
    "Rumour",
