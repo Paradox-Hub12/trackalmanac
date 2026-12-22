@@ -1,0 +1,22 @@
+name: tmp fetch qualifying laps
+on:
+  push:
+    branches: [tmp-fetch-laps]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch OpenF1 qualifying lap counts
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, time
+          def get(u):
+              for i in range(4):
+                  try: return json.load(urllib.request.urlopen("https://api.openf1.org/v1/"+u, timeout=30))
+                  except Exception as e: print("retry", u, e); time.sleep(5)
+          S = get("sessions?year=2026&session_name=Qualifying") or []
+          for s in S:
+              if s["date_start"][:10] in ("2026-03-07","2026-09-12","2026-11-28"):
+                  r = get("session_result?session_key=%d" % s["session_key"]) or []
+                  print("RESULT", s["date_start"][:10], s.get("location"), json.dumps({x["driver_number"]: x.get("number_of_laps") for x in r}))
+          PY
