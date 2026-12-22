@@ -1481,6 +1481,32 @@ svg.cpage{width:100%;height:auto;max-width:260px;color:var(--ink);background:var
 @media (max-width:560px){.lch{grid-template-columns:58px minmax(0,1fr)}.lchw{grid-column:2;padding-top:0}.lchd b{font-size:26px}}
 .offlaunch{margin:10px 0 0;font-size:14px}.offlaunch a{color:var(--ink);text-decoration:none}.offlaunch a:hover{color:var(--signal)}.offlaunch .lbl{margin-right:6px}
 .rst{white-space:nowrap}.rst small{font-size:10.5px;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}.rst span{color:var(--ink-2)}
+.stdoc{max-width:1100px}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0 8px}
+.stcard{--hc:#d9a21b;position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 16px 14px 19px;border:1.5px solid var(--rule-2);background:var(--panel);color:var(--ink);text-decoration:none!important;font-weight:400!important}
+.stcard::before{content:"";position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:4px;background:var(--hc)}
+.stcard:hover,.stcard:focus-visible{border-color:var(--hc)}
+.stcard b{font-family:var(--f-display);font-size:22px;line-height:1.05;text-transform:uppercase}
+.stcard .stdek{color:var(--ink-2);font-size:14.5px;line-height:1.45}
+.stcard .stgo{margin-top:auto;font-family:var(--f-data);font-size:11.5px;color:var(--ink-3);letter-spacing:.05em}
+.sttag{font-family:var(--f-data);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--hc);font-weight:600}
+.st-emo{--hc:#d65b7d}.st-fun{--hc:#d9a21b}.st-unx{--hc:#3d8fd6}.st-odds{--hc:#2f9e8f}
+.story{--hc:#d9a21b}.story.st-emo{--hc:#d65b7d}.story.st-unx{--hc:#3d8fd6}.story.st-odds{--hc:#2f9e8f}
+.story>h1{border-left:5px solid var(--hc);padding-left:12px}
+.story>p{font-size:17px;line-height:1.7;max-width:68ch}
+.stback{display:inline-block;margin-bottom:10px;font-family:var(--f-data);font-size:12px}
+.stmeta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 6px;padding-top:12px;border-top:1px solid var(--rule-2)}.stmeta .lbl,.stsrc .lbl{margin-right:8px}
+.stsrc{font-size:13.5px;color:var(--ink-3)}
+.stnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 4px;font-size:14px}
+.stmoreh{margin-top:26px}
+.stf,.fff{flex-wrap:wrap;margin:4px 0}.stf small,.fff small{margin-left:6px;opacity:.6;font-size:.85em}
+.ffbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ffg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0 8px}
+.ff{padding:14px 16px;border:1.5px solid var(--rule-2);background:var(--panel);display:flex;flex-direction:column;gap:6px;transition:box-shadow .3s,border-color .3s}
+.ff.pick{border-color:var(--signal);box-shadow:0 0 0 3px color-mix(in srgb,var(--signal) 30%,transparent)}
+.ffbig{font-family:var(--f-display);font-size:30px;line-height:1;color:var(--signal)}
+.ff p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.ffm{margin-top:auto;font-size:12px;color:var(--ink-3)}
 .dlmenu{position:relative}
 .dlmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-data);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--signal);padding:6px 12px;background:var(--panel)}
 .dlmenu summary::-webkit-details-marker{display:none}
@@ -1719,7 +1745,7 @@ a.gco{display:inline-block;margin-top:4px;font-family:var(--f-data);font-size:12
       <div class="hdd" data-nav="y26"><button class="hbtn" type="button" data-dd="dd26" aria-expanded="false" aria-controls="dd26">2026<i aria-hidden="true">▾</i></button><div class="hmenu" id="dd26" hidden><a href="/season/2026/" data-go="overview">Season overview</a><a href="__LATEST_HREF__" data-detail="__LATEST_R__" data-latest>Latest race</a><a href="/calendar/" data-go="calendar">Calendar &amp; session times</a><a href="/championship/" data-go="championship">Championship</a><a href="/drivers/" data-go="drivers">Drivers</a><a href="/teams/" data-go="teams">Teams</a><a href="/review/2026/">Season review</a></div></div>
       <a class="hbtn" href="/archive/2027/" data-year="2027" data-nav="y27">2027</a>
       <a class="hbtn" href="/what-if/without-antonelli/" data-go="without-antonelli" data-nav="whatif">What if?</a>
-      <div class="hdd" data-nav="hist"><button class="hbtn" type="button" data-dd="ddh" aria-expanded="false" aria-controls="ddh">All about F1<i aria-hidden="true">▾</i></button><div class="hmenu" id="ddh" hidden><a href="/archive/" data-go="archive">Season archive (1950–2025)</a><a href="/archive/1946-1949/" data-go="archive-1946-1949">1946–1949</a><a href="/history/" data-go="history">All-time drivers</a><a href="/history/constructors/" data-go="hcons">Constructors</a><a href="/history/circuits/" data-go="hcirc">Circuits</a><a href="/history/regulations/" data-go="hregs">Regulations</a><a href="/dictionary/" data-go="dictionary">F1 Dictionary</a></div></div>
+      <div class="hdd" data-nav="hist"><button class="hbtn" type="button" data-dd="ddh" aria-expanded="false" aria-controls="ddh">All about F1<i aria-hidden="true">▾</i></button><div class="hmenu" id="ddh" hidden><a href="/archive/" data-go="archive">Season archive (1950–2025)</a><a href="/archive/1946-1949/" data-go="archive-1946-1949">1946–1949</a><a href="/history/" data-go="history">All-time drivers</a><a href="/history/constructors/" data-go="hcons">Constructors</a><a href="/history/circuits/" data-go="hcirc">Circuits</a><a href="/history/regulations/" data-go="hregs">Regulations</a><a href="/dictionary/" data-go="dictionary">F1 Dictionary</a><a href="/stories/">Stories</a><a href="/fun-facts/">Fun facts</a></div></div>
     </nav>
     <button class="hbtn htop" type="button" data-totop aria-hidden="true" tabindex="-1">Top <span aria-hidden="true">↑</span></button>
     <a class="hpred" href="/game/" data-go="game" data-nav="game"><span class="hpt">Predictor</span><b class="hbadge" id="hbadge" aria-live="off"></b></a>
@@ -1734,7 +1760,7 @@ a.gco{display:inline-block;margin-top:4px;font-family:var(--f-data);font-size:12
     <section data-nav="y26"><h2>2026</h2><a href="/season/2026/" data-go="overview">Season overview</a><a href="__LATEST_HREF__" data-detail="__LATEST_R__" data-latest>Latest race</a><a href="/calendar/" data-go="calendar">Calendar &amp; session times</a><a href="/championship/" data-go="championship">Championship</a><a href="/drivers/" data-go="drivers">Drivers</a><a href="/teams/" data-go="teams">Teams</a><a href="/review/2026/">Season review</a></section>
     <section data-nav="y27"><h2>2027</h2><a href="/archive/2027/" data-year="2027">2027 season calendar</a></section>
     <section data-nav="whatif"><h2>What if?</h2><a href="/what-if/without-antonelli/" data-go="without-antonelli">2026 without Antonelli</a></section>
-    <section data-nav="hist"><h2>All about F1</h2><a href="/archive/" data-go="archive">Season archive (1950–2025)</a><a href="/archive/1946-1949/" data-go="archive-1946-1949">1946–1949</a><a href="/history/" data-go="history">All-time drivers</a><a href="/history/constructors/" data-go="hcons">Constructors</a><a href="/history/circuits/" data-go="hcirc">Circuits</a><a href="/history/regulations/" data-go="hregs">Regulations</a><a href="/dictionary/" data-go="dictionary">F1 Dictionary</a></section>
+    <section data-nav="hist"><h2>All about F1</h2><a href="/archive/" data-go="archive">Season archive (1950–2025)</a><a href="/archive/1946-1949/" data-go="archive-1946-1949">1946–1949</a><a href="/history/" data-go="history">All-time drivers</a><a href="/history/constructors/" data-go="hcons">Constructors</a><a href="/history/circuits/" data-go="hcirc">Circuits</a><a href="/history/regulations/" data-go="hregs">Regulations</a><a href="/dictionary/" data-go="dictionary">F1 Dictionary</a><a href="/stories/">Stories</a><a href="/fun-facts/">Fun facts</a></section>
     <section data-nav="game"><h2>Predictor</h2><a href="/game/" data-go="game">Play the Predictor</a><a href="/game/picks/" data-go="game-picks">My picks</a><a href="/game/leaderboard/" data-go="game-lb">Leaderboard</a></section>
     <section class="hmobset"><h2>Settings</h2><div class="clock" role="group" aria-label="Time format"><span class="lbl">Clock</span><button data-clock="12">12h</button><button data-clock="24">24h</button></div><div class="clock" role="group" aria-label="Distance units"><span class="lbl">Units</span><button data-unit="km">KM</button><button data-unit="mi">MI</button></div><div class="clock" role="group" aria-label="Colour theme"><span class="lbl">Theme</span><button data-theme-set="dark">Dark</button><button data-theme-set="light">Light</button></div></section>
   </div></div>
@@ -1803,7 +1829,7 @@ function pathToKey(){if(/^\/what-if\/without-antonelli\/?$/.test(location.pathna
   if(/^\/history\/?$/.test(p))return q.get("driver")?"history-"+q.get("driver"):"history";
   if(/^\/history\/regulations\/?$/.test(p))return "hregs";
   /* full pages built by build.py (driver, circuit, season review): shown as served, see showPre() */
-  if(/^\/history\/(drivers|circuits)\/[a-z0-9-]+\/?$/.test(p)||/^\/review\/\d{4}\/?$/.test(p))return "pre:"+(p.endsWith("/")?p:p+"/");
+  if(/^\/history\/(drivers|circuits)\/[a-z0-9-]+\/?$/.test(p)||/^\/review\/\d{4}\/?$/.test(p)||/^\/stories\/([a-z0-9-]+\/?)?$/.test(p)||/^\/fun-facts\/?$/.test(p))return "pre:"+(p.endsWith("/")?p:p+"/");
   if(/^\/history\/circuits\/?$/.test(p))return q.get("circuit")?"hcirc-"+q.get("circuit"):"hcirc";
   if(/^\/history\/constructors\/?$/.test(p))return q.get("team")?"hcons-"+q.get("team"):q.get("engine")?"heng-"+q.get("engine"):"hcons";
   if(/^\/site-map\/?$/.test(p))return "sitemap";
@@ -2074,7 +2100,7 @@ function hlItem([d,tag,t,sum,src]){const k=HLTAG[tag]||"nws";
     <h3>${esc(t)}</h3><p>${esc(sum)}</p>${HLNOTE[k]?`<p class="hlnote">${HLNOTE[k]}</p>`:""}
     ${src&&src.length?`<div class="hls">${k==="fan"?"Seen on":HLNOTE[k]?"Reported by":"Sources"}: ${src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</div>`:""}</article>`;}
 function newsBlock(n){const L=HL();if(!L.length)return "";
-  return `<section class="news" aria-labelledby="hlh"><div class="sec"><h2 id="hlh">Latest news</h2><div class="secbar"><span class="lbl">Announcements, results and paddock talk</span><a class="navbtn" href="${H("news")}" data-go="news">All news →</a></div></div>
+  return `<section class="news" aria-labelledby="hlh"><div class="sec"><h2 id="hlh">Latest news</h2><div class="secbar"><span class="lbl">Announcements, results and paddock talk</span><a class="navbtn" href="/stories/">Stories</a><a class="navbtn" href="${H("news")}" data-go="news">All news →</a></div></div>
     <div class="hlg">${L.slice(0,n).map(hlItem).join("")}</div></section>`;}
 function viewNews(){const A=HL(),L=NEWSF==="all"?A:A.filter(h=>hlGroup(HLTAG[h[1]]||"nws")===NEWSF),by={};L.forEach(h=>{const m=fmt(h[0],{month:"long",year:"numeric"});(by[m]=by[m]||[]).push(h);});
   return `<article class="doc newsdoc"><span class="lbl">Off the track</span><h1>Formula 1 news</h1>
@@ -4790,6 +4816,12 @@ document.addEventListener("click",e=>{
    else if(e.target.id==="rdir"){RS.dir2=e.target.value;circRefresh();}
    else if(e.target.id==="rcc"){RS.cc=e.target.value;circRefresh();}else if(e.target.id==="rtype"){RS.type=e.target.value;circRefresh();}else if(e.target.id==="rera"){RS.era=e.target.value;circRefresh();}
    else if(e.target.id==="ccc"){CS.cc=e.target.value;CS.limit=60;consRefresh();}else if(e.target.id==="cera"){CS.era=e.target.value;CS.limit=60;consRefresh();}});}
+document.addEventListener("click",e=>{const f=e.target.closest("[data-stf],[data-fff]");
+  if(f){const st=!!f.dataset.stf,k=st?f.dataset.stf:f.dataset.fff;f.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===f)));
+    document.querySelectorAll(st?".stdoc>.stgrid .stcard":".ffg .ff").forEach(c=>{c.hidden=!(k==="all"||(st?c.dataset.kind:c.dataset.cat)===k);});return;}
+  if(e.target.closest("[data-ffrand]")){const L=[...document.querySelectorAll(".ffg .ff")];L.forEach(c=>{c.hidden=false;c.classList.remove("pick");});
+    document.querySelectorAll(".fff button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===0)));
+    const c=L[Math.floor(Math.random()*L.length)];if(c){c.classList.add("pick");c.scrollIntoView({block:"center",behavior:"smooth"});}}});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-ajump]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();e.stopPropagation();const [y,k]=a.dataset.ajump.split(":");AJUMP=k;go("archive-"+y);},true);
 document.addEventListener("click",e=>{const f=e.target.closest("[data-newsf]");if(f){NEWSF=f.dataset.newsf;$("#app").innerHTML=viewNews();return;}});
 document.addEventListener("click",e=>{document.querySelectorAll("details.dlmenu[open]").forEach(d=>{if(!d.contains(e.target))d.open=false;});});

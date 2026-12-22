@@ -892,6 +892,8 @@ def build(out, data_path=DATA):
         lbp = os.path.join(ROOT, "data", "game", "leaderboard-%d.json" % YEAR)
         review = sitepages.season_review(X, json.load(open(lbp, encoding="utf-8")) if os.path.exists(lbp) else None)
         extra = sitepages.driver_pages(X) + sitepages.circuit_pages(X, json.load(open(cm, encoding="utf-8")) if os.path.exists(cm) else {})
+        sp_ = os.path.join(ROOT, "src", "stories.json")
+        if os.path.exists(sp_): extra += sitepages.stories_pages(X, json.load(open(sp_, encoding="utf-8")))
     data_x = extract_images(data, imgdir, written)
     app_x = extract_images(app, imgdir, written)
     css_x = extract_images(css, imgdir, written)

@@ -976,6 +976,20 @@
   "/history/circuits/zeltweg/",
   "/history/circuits/zolder/",
   "/history/circuits/istanbul/",
+  "/stories/",
+  "/stories/antonelli-youngest-champion/",
+  "/stories/spa-2021-one-lap/",
+  "/stories/grosjean-fireball/",
+  "/stories/monza-faenza-twice/",
+  "/stories/maldonado-barcelona/",
+  "/stories/button-canada-2011/",
+  "/stories/brawn-one-pound/",
+  "/stories/schumacher-pitlane-win/",
+  "/stories/panis-monaco-1996/",
+  "/stories/senna-sixth-gear/",
+  "/stories/mansell-pushes-dallas/",
+  "/stories/lauda-42-days/",
+  "/fun-facts/",
   "/archive/",
   "/archive/2027/",
   "/archive/2026/",
@@ -4973,6 +4987,62 @@
   "/history/circuits/istanbul/": {
    "hash": "5bae79c8ca86a947aa4c025f35c8d143fa81d3e7",
    "lastmod": "2026-12-09"
+  },
+  "/stories/": {
+   "hash": "cbd5bb0e9f327e6bce66c3551aaa3b0dd12b06a3",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/antonelli-youngest-champion/": {
+   "hash": "748651af7de30c60e2e57779cd9439daab9c5473",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/spa-2021-one-lap/": {
+   "hash": "36193814cbe5b31a11b6bcdfcbbdcce26078ee09",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/grosjean-fireball/": {
+   "hash": "195cc296ddd251b742b817e91a1e856faad736b7",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/monza-faenza-twice/": {
+   "hash": "f5fb1e8c95415ec942178483b67c6a83e868738b",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/maldonado-barcelona/": {
+   "hash": "bba89d75fe9e41f7ba659fb47e6d02b0032b329d",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/button-canada-2011/": {
+   "hash": "62cf1994e9b6408be13ef594d849903ddb8f69de",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/brawn-one-pound/": {
+   "hash": "9fdba26e3d6870ed93ab37506c0d4583da387532",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/schumacher-pitlane-win/": {
+   "hash": "165cbded265295c1f4dd66269531997ab214bd2d",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/panis-monaco-1996/": {
+   "hash": "ba10dfb32cbe6a2d4cee7dd0cdd21f7a9012bc21",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/senna-sixth-gear/": {
+   "hash": "597f244a9ade1eeacd1afca066f08d9f4427aa3c",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/mansell-pushes-dallas/": {
+   "hash": "f90c83c17518a04aeacb2be39ca97bfbd057c6e4",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/lauda-42-days/": {
+   "hash": "3200822bb85c44a0a749a739c54f1a631db4ba80",
+   "lastmod": "2026-12-22"
+  },
+  "/fun-facts/": {
+   "hash": "35882a3e1f5af66366d674aafa9e1473c8ac6d09",
+   "lastmod": "2026-12-22"
   },
   "/archive/": {
    "hash": "e70463c562268a36f47f0b81974b6d4dec86ff92",

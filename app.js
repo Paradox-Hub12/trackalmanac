@@ -108,7 +108,7 @@ function pathToKey(){if(/^\/what-if\/without-antonelli\/?$/.test(location.pathna
   if(/^\/history\/?$/.test(p))return q.get("driver")?"history-"+q.get("driver"):"history";
   if(/^\/history\/regulations\/?$/.test(p))return "hregs";
   /* full pages built by build.py (driver, circuit, season review): shown as served, see showPre() */
-  if(/^\/history\/(drivers|circuits)\/[a-z0-9-]+\/?$/.test(p)||/^\/review\/\d{4}\/?$/.test(p))return "pre:"+(p.endsWith("/")?p:p+"/");
+  if(/^\/history\/(drivers|circuits)\/[a-z0-9-]+\/?$/.test(p)||/^\/review\/\d{4}\/?$/.test(p)||/^\/stories\/([a-z0-9-]+\/?)?$/.test(p)||/^\/fun-facts\/?$/.test(p))return "pre:"+(p.endsWith("/")?p:p+"/");
   if(/^\/history\/circuits\/?$/.test(p))return q.get("circuit")?"hcirc-"+q.get("circuit"):"hcirc";
   if(/^\/history\/constructors\/?$/.test(p))return q.get("team")?"hcons-"+q.get("team"):q.get("engine")?"heng-"+q.get("engine"):"hcons";
   if(/^\/site-map\/?$/.test(p))return "sitemap";
@@ -379,7 +379,7 @@ function hlItem([d,tag,t,sum,src]){const k=HLTAG[tag]||"nws";
     <h3>${esc(t)}</h3><p>${esc(sum)}</p>${HLNOTE[k]?`<p class="hlnote">${HLNOTE[k]}</p>`:""}
     ${src&&src.length?`<div class="hls">${k==="fan"?"Seen on":HLNOTE[k]?"Reported by":"Sources"}: ${src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</div>`:""}</article>`;}
 function newsBlock(n){const L=HL();if(!L.length)return "";
-  return `<section class="news" aria-labelledby="hlh"><div class="sec"><h2 id="hlh">Latest news</h2><div class="secbar"><span class="lbl">Announcements, results and paddock talk</span><a class="navbtn" href="${H("news")}" data-go="news">All news →</a></div></div>
+  return `<section class="news" aria-labelledby="hlh"><div class="sec"><h2 id="hlh">Latest news</h2><div class="secbar"><span class="lbl">Announcements, results and paddock talk</span><a class="navbtn" href="/stories/">Stories</a><a class="navbtn" href="${H("news")}" data-go="news">All news →</a></div></div>
     <div class="hlg">${L.slice(0,n).map(hlItem).join("")}</div></section>`;}
 function viewNews(){const A=HL(),L=NEWSF==="all"?A:A.filter(h=>hlGroup(HLTAG[h[1]]||"nws")===NEWSF),by={};L.forEach(h=>{const m=fmt(h[0],{month:"long",year:"numeric"});(by[m]=by[m]||[]).push(h);});
   return `<article class="doc newsdoc"><span class="lbl">Off the track</span><h1>Formula 1 news</h1>
@@ -3095,6 +3095,12 @@ document.addEventListener("click",e=>{
    else if(e.target.id==="rdir"){RS.dir2=e.target.value;circRefresh();}
    else if(e.target.id==="rcc"){RS.cc=e.target.value;circRefresh();}else if(e.target.id==="rtype"){RS.type=e.target.value;circRefresh();}else if(e.target.id==="rera"){RS.era=e.target.value;circRefresh();}
    else if(e.target.id==="ccc"){CS.cc=e.target.value;CS.limit=60;consRefresh();}else if(e.target.id==="cera"){CS.era=e.target.value;CS.limit=60;consRefresh();}});}
+document.addEventListener("click",e=>{const f=e.target.closest("[data-stf],[data-fff]");
+  if(f){const st=!!f.dataset.stf,k=st?f.dataset.stf:f.dataset.fff;f.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===f)));
+    document.querySelectorAll(st?".stdoc>.stgrid .stcard":".ffg .ff").forEach(c=>{c.hidden=!(k==="all"||(st?c.dataset.kind:c.dataset.cat)===k);});return;}
+  if(e.target.closest("[data-ffrand]")){const L=[...document.querySelectorAll(".ffg .ff")];L.forEach(c=>{c.hidden=false;c.classList.remove("pick");});
+    document.querySelectorAll(".fff button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===0)));
+    const c=L[Math.floor(Math.random()*L.length)];if(c){c.classList.add("pick");c.scrollIntoView({block:"center",behavior:"smooth"});}}});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-ajump]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();e.stopPropagation();const [y,k]=a.dataset.ajump.split(":");AJUMP=k;go("archive-"+y);},true);
 document.addEventListener("click",e=>{const f=e.target.closest("[data-newsf]");if(f){NEWSF=f.dataset.newsf;$("#app").innerHTML=viewNews();return;}});
 document.addEventListener("click",e=>{document.querySelectorAll("details.dlmenu[open]").forEach(d=>{if(!d.contains(e.target))d.open=false;});});

@@ -122,6 +122,14 @@ Session times live in `SCHED[round]`: `[track time zone, [[session name, start i
 - Lines appear on the home page's next-race card from the start of qualifying until the race result is in.
   Newest first, at most 4. With no lines, the space stays empty. Never write news lines yourself unless asked.
 
+### "Add a story" / "Add a fun fact" (`src/stories.json`, pages /stories/ and /fun-facts/)
+- Stories: `{slug, kind, year, title, dek, body: [paragraphs], people: [names as in the history data], seasons: [years], sources: [[name, url], …]}`.
+  `kind` is one of Emotional, Fun, Unexpected, Against the odds. Each story gets its own page; newest year first on the list.
+- Fun facts: `[category, big label, sentence, [people], [[source, url], …]]`. The "Records" facts are worked out from the
+  results automatically (sitepages.stories_pages); don't type those by hand.
+- True stories only, checked in at least two sources (or one reference work plus the site's own results). Plain, warm
+  wording; nothing graphic about injuries or deaths, and nothing about anyone's private life.
+
 ### "Add a launch date" (December to February)
 - `LAUNCH2027.teams`: `[team, car, "YYYY-MM-DD", place, what, [[source, url], …]]`. The team name must match `ENTRIES2027` exactly.
   Add a team only when the team itself (or Formula 1) has announced the date; check it in two sources. Leave the car name "" until the team names it.

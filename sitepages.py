@@ -565,3 +565,101 @@ def arch_extra(D, hbase, year):
         ccum.append(row)
     A_all[str(year)] = {"R": Rrows, "D": Dl, "C": Cl, "res": ["|".join(x) for x in res], "sp": ["|".join(x) for x in sp],
                         "tm": ["|".join(x) for x in tm], "gr": ["|".join(x) for x in gr], "cum": cum, "ccum": ccum}
+
+
+# ---------------------------------------------------------------- stories and fun facts (src/stories.json)
+STORY_KINDS = ["Emotional", "Fun", "Unexpected", "Against the odds"]
+KIND_CLS = {"Emotional": "emo", "Fun": "fun", "Unexpected": "unx", "Against the odds": "odds"}
+
+
+def stories_pages(X, J):
+    esc, sec = X.h.esc, X.h.sec
+    byname = {d["n"]: d for d in X.H["drivers"]}
+    def plink(n):
+        d = byname.get(n)
+        return '<a href="/history/drivers/%s/">%s</a>' % (d["id"], esc(n)) if d else esc(n)
+    def srcs(L):
+        return " · ".join('<a href="%s"%s>%s</a>' % (esc(u), "" if u.startswith("/") else ' rel="noopener" target="_blank"', esc(n)) for n, u in L)
+    S = J.get("stories", []); F = J.get("facts", [])
+    pages = []
+    def card(s):
+        return ('<a class="stcard st-%s" href="/stories/%s/" data-kind="%s"><span class="sttag">%s · %d</span><b>%s</b><span class="stdek">%s</span>'
+                '<span class="stgo">Read the story →</span></a>') % (KIND_CLS.get(s["kind"], "fun"), s["slug"], esc(s["kind"]), esc(s["kind"]), s["year"], esc(s["title"]), esc(s["dek"]))
+    chips = '<div class="dsort stf" role="group" aria-label="Show">%s</div>' % "".join(
+        '<button type="button" data-stf="%s" aria-pressed="%s">%s<small>%d</small></button>' % (k, "true" if k == "all" else "false", n,
+            len(S) if k == "all" else sum(1 for s in S if s["kind"] == k)) for k, n in [("all", "All")] + [(k, k) for k in STORY_KINDS])
+    order = sorted(S, key=lambda s: -s["year"])
+    main = ('<article class="doc stdoc"><span class="lbl">Stories</span><h1>Formula 1 stories</h1>'
+            '<p class="lead">Comebacks, near-misses, strange days and moments that made people cry. True stories from 75 years of Formula 1, each with the sources it comes from.</p>'
+            '%s<div class="stgrid">%s</div><p class="dmore"><a href="/fun-facts/">Fun facts</a> · <a href="/history/">All-time drivers</a> · <a href="/archive/">Season archive</a></p></article>') % (chips, "".join(card(s) for s in order))
+    pages.append({"key": "stories", "path": "/stories/", "title": "F1 Stories: Emotional, Funny & Unexpected Moments in Formula 1 | Track Almanac",
+                  "desc": "True Formula 1 stories: Lauda's comeback, Grosjean's escape, Brawn GP's fairytale, the race with three finishers and more, each with sources.",
+                  "h1": "Formula 1 stories", "main": main, "sheet": "F1 STORIES", "bc": [("Stories", "/stories/")], "ld": []})
+    for i, s in enumerate(order):
+        prv, nxt = order[i - 1] if i else None, order[i + 1] if i + 1 < len(order) else None
+        yrs = " · ".join(X.ylink(y) for y in s.get("seasons", []))
+        more = [o for o in order if o["kind"] == s["kind"] and o is not s][:3] or [o for o in order if o is not s][:3]
+        body = "".join("<p>%s</p>" % esc(p) for p in s["body"])
+        main = ('<article class="doc stdoc story st-%s"><a class="stback" href="/stories/">← All stories</a><span class="sttag">%s · %d</span><h1>%s</h1><p class="lead">%s</p>%s'
+                '<div class="stmeta"><div><span class="lbl">People</span>%s</div>%s</div>'
+                '<p class="stsrc"><span class="lbl">Sources</span> %s</p>'
+                '<nav class="stnav">%s%s</nav>'
+                '<h2 class="stmoreh">More stories</h2><div class="stgrid">%s</div></article>') % (
+            KIND_CLS.get(s["kind"], "fun"), esc(s["kind"]), s["year"], esc(s["title"]), esc(s["dek"]), body,
+            " · ".join(plink(n) for n in s.get("people", [])), '<div><span class="lbl">Season</span>%s</div>' % yrs if yrs else "",
+            srcs(s.get("sources", [])),
+            '<a href="/stories/%s/">← %s</a>' % (prv["slug"], esc(prv["title"])) if prv else "<span></span>",
+            '<a href="/stories/%s/">%s →</a>' % (nxt["slug"], esc(nxt["title"])) if nxt else "",
+            "".join(card(o) for o in more))
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": s["title"], "description": s["dek"],
+              "about": [{"@type": "Person", "name": n} for n in s.get("people", [])]}
+        pages.append({"key": "story-" + s["slug"], "path": "/stories/%s/" % s["slug"], "title": "%s: %s | Track Almanac" % (s["title"], s["kind"] + " F1 story"),
+                      "desc": s["dek"], "h1": s["title"], "main": main, "sheet": "F1 STORIES",
+                      "bc": [("Stories", "/stories/"), (s["title"], "/stories/%s/" % s["slug"])], "ld": [ld]})
+    # fun facts: hand-written ones plus records computed from the history data
+    rec = {it["t"]: it for c in X.H.get("records", []) for it in c["items"]}
+    def top(t):
+        it = rec.get(t); return it["rows"][0] if it and it["rows"] else None
+    def nm(i): d = X.dv.get(i); return d["n"] if d else ""
+    calc = []
+    r = top("Most race wins")
+    if r: calc.append(["Records", "%d wins" % r[1], "%s has won %d Grands Prix, more than any other driver." % (nm(r[0]), r[1]), [nm(r[0])], []])
+    r = top("Most pole positions")
+    if r: calc.append(["Records", "%d poles" % r[1], "%s has started from pole position %d times, the most in Formula 1." % (nm(r[0]), r[1]), [nm(r[0])], []])
+    r = top("Most race starts")
+    if r: calc.append(["Records", "%d starts" % r[1], "%s has started %d Grands Prix, more than anyone." % (nm(r[0]), r[1]), [nm(r[0])], []])
+    it = rec.get("Most world titles")
+    if it:
+        best = [x for x in it["rows"] if x[1] == it["rows"][0][1]]
+        calc.append(["Records", "%d titles" % best[0][1], "%s share the record for most world titles, with %d each." % (" and ".join(nm(x[0]) for x in best), best[0][1]) if len(best) > 1 else
+                     "%s holds the record for most world titles: %d." % (nm(best[0][0]), best[0][1]), [nm(x[0]) for x in best], []])
+    r = top("Most consecutive race wins")
+    if r: calc.append(["Records", "%d in a row" % r[1], "%s won %d races in a row (%s), the longest winning streak in F1." % (nm(r[0]), r[1], r[2]), [nm(r[0])], []])
+    r = top("Most wins in a season")
+    if r: calc.append(["Records", "%d of %s" % (r[1], r[2].split("from ")[-1].split()[0]), "%s won %d races in %s, the most in a single season." % (nm(r[0]), r[1], r[2].split(" ·")[0]), [nm(r[0])], []])
+    r = top("Highest win rate (25+ starts)")
+    if r: calc.append(["Records", "%s%%" % r[1], "%s won %s of his %s starts, the best win rate of any driver with at least 25 starts." % (nm(r[0]), r[2].split()[0], r[2].split()[-2]), [nm(r[0])], []])
+    r = top("Closest title fights")
+    if r: calc.append(["Records", "½ point", "The closest title fight ever: %s beat %s by half a point in %s." % (nm(r[0]), r[2].split("over ")[-1], r[2].split(" ·")[0]), [nm(r[0]), r[2].split("over ")[-1]], []])
+    r = top("Biggest title-winning margin")
+    if r: calc.append(["Records", "%d points" % r[1], "The biggest title margin: %s won by %d points in %s." % (nm(r[0]), r[1], r[2].split(" ·")[0]), [nm(r[0])], []])
+    FF = F + calc
+    cats = []
+    for f in FF:
+        if f[0] not in cats: cats.append(f[0])
+    def fcard(f):
+        pl = " · ".join(plink(n) for n in f[3] if n)
+        src = srcs(f[4]) if f[4] else '<a href="/history/">Track Almanac records</a>'
+        return '<div class="ff" data-cat="%s"><b class="ffbig">%s</b><p>%s</p><span class="ffm">%s%s</span></div>' % (
+            esc(f[0]), esc(f[1]), esc(f[2]), pl + " · " if pl else "", src)
+    fchips = '<div class="dsort fff" role="group" aria-label="Show">%s</div>' % "".join(
+        '<button type="button" data-fff="%s" aria-pressed="%s">%s<small>%d</small></button>' % (k, "true" if k == "all" else "false", esc(n), len(FF) if k == "all" else sum(1 for f in FF if f[0] == k))
+        for k, n in [("all", "All")] + [(c, c) for c in cats])
+    main = ('<article class="doc stdoc"><span class="lbl">Fun facts</span><h1>Formula 1 fun facts</h1>'
+            '<p class="lead">Records, oddities and firsts from 75 years of Formula 1. The records update themselves from the site\'s results.</p>'
+            '<div class="ffbar">%s<button type="button" class="navbtn sig" data-ffrand>Surprise me</button></div><div class="ffg">%s</div>'
+            '<p class="dmore"><a href="/stories/">Stories</a> · <a href="/history/">All-time records</a> · <a href="/dictionary/">F1 Dictionary</a></p></article>') % (fchips, "".join(fcard(f) for f in FF))
+    pages.append({"key": "fun-facts", "path": "/fun-facts/", "title": "F1 Fun Facts: Records, Firsts & Oddities | Track Almanac",
+                  "desc": "Formula 1 fun facts: the fastest race, the shortest race, the six-wheeled winner, the oldest and youngest winners and all-time records, with sources.",
+                  "h1": "Formula 1 fun facts", "main": main, "sheet": "F1 FUN FACTS", "bc": [("Fun facts", "/fun-facts/")], "ld": []})
+    return pages
