@@ -127,6 +127,8 @@ Session times live in `SCHED[round]`: `[track time zone, [[session name, start i
   `kind` is one of Emotional, Fun, Unexpected, Against the odds. Each story gets its own page; newest year first on the list.
 - Fun facts: `[category, big label, sentence, [people], [[source, url], …]]`. The "Records" facts are worked out from the
   results automatically (sitepages.stories_pages); don't type those by hand.
+- Open the sources before writing, and list only pages you actually read. Check results, grids and records against `src/history.json`;
+  records go out of date, so search for a newer one (the fastest-race fact was wrong once).
 - True stories only, checked in at least two sources (or one reference work plus the site's own results). Plain, warm
   wording; nothing graphic about injuries or deaths, and nothing about anyone's private life.
 
