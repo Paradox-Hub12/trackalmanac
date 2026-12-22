@@ -346,6 +346,7 @@ function offSeasonCard(){const s=cal27Start(),T=typeof TEST2027!=="undefined"?TE
         <h2 class="h1" id="nr">2027 season</h2>
         ${s?`<p class="offlead">Starts with the ${esc(s.c[1])}, ${esc(s.c[5])}${T?`, after pre-season testing in ${esc(T[1])} on ${esc(td)}`:""}.</p>`:""}
         ${days!=null?`<div class="offcd"><b>${days}</b><span>day${days===1?"":"s"} to the first race</span></div>`:""}
+        ${(()=>{const n=nextLaunch();if(!n)return "";const k=daysTo(n.d);return `<p class="offlaunch"><span class="lbl">Next car launch</span> <a href="/archive/2027/#launches"><b>${esc(n.team)}${n.car?` ${esc(n.car)}`:""}</b> · ${fmt(n.d,{day:"numeric",month:"short"})} · ${k===0?"today":k===1?"tomorrow":`in ${k} days`}</a></p>`;})()}
         <div class="offbtns"><a class="navbtn sig" href="/archive/2027/">2027 calendar and line-ups →</a><a class="navbtn" href="/downloads/track-almanac-2027-calendar-track-maps-${THEME==="light"?"light":"dark"}.pdf" download>Calendar PDF</a></div>
         <div class="pcm">${pcard()}</div>
       </div>
@@ -1305,9 +1306,30 @@ function initRoute(){const svg=$("#rsvg");if(!svg)return;const P=rPts(),N=P.leng
   svg.addEventListener("wheel",e=>{if(!e.ctrlKey||R.phase!=="idle")return;e.preventDefault();R.gest=true;R.zoomBy(Math.exp(e.deltaY*.01),e.clientX,e.clientY,true);gestEnd();},{passive:false});
   R.setBtn();R.cardFor();R.kick();
   let rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(svg.isConnected){if(rFull(svg.getBoundingClientRect().width||1000)){svg.style.aspectRatio=`${RFULL[2]}/${RFULL[3]}`;if(R.phase==="idle"){R.vb=RFULL.slice();R.tg=RFULL.slice();}}R.laid=false;R.kick();}},150);},{passive:true});}
+/* 2027 launch season: team launches (LAUNCH2027.teams: [team, car, date, place, what, sources]), F1's own event and testing */
+function launchItems(){const L=typeof LAUNCH2027!=="undefined"?LAUNCH2027:{teams:[],events:[]},T=typeof TEST2027!=="undefined"?TEST2027:null;
+  const it=[...L.teams.filter(t=>t[2]).map(t=>({d:t[2],team:t[0],car:t[1],place:t[3],what:t[4],src:t[5]})),...(L.events||[]).map(e=>({d:e[0],ev:e[1],what:e[2],src:e[3]}))];
+  if(T)it.push({d:T[2],d2:T[3],ev:"Pre-season testing",what:`Four days of running for all 11 teams in ${T[1]}`,src:[]});
+  return it.sort((a,b)=>a.d.localeCompare(b.d));}
+const daysTo=d=>Math.ceil((Date.parse(d+"T00:00:00Z")-Date.now())/864e5);
+function nextLaunch(){return launchItems().find(i=>i.team&&daysTo(i.d)>=0);}
+function launchSection(){const L=typeof LAUNCH2027!=="undefined"?LAUNCH2027:null;if(!L)return "";const it=launchItems(),done=new Set(L.teams.filter(t=>t[2]).map(t=>t[0]));
+  const tbc=ENTRIES2027.map(e=>e[0]).filter(t=>!done.has(t));
+  const when=i=>{const n=daysTo(i.d),n2=i.d2?daysTo(i.d2):n;return n>1?`in ${n} days`:n===1?"tomorrow":n===0||(n<0&&n2>=0)?"today":"done";};
+  const row=i=>{const dt=new Date(i.d+"T12:00:00Z"),w=when(i);
+    return `<li class="lch${i.team?"":" ev"}${w==="done"?" past":""}" style="--tc:${i.team?tcol(i.team):"var(--ink-3)"}">
+      <div class="lchd"><b>${dt.getUTCDate()}${i.d2?`–${+i.d2.slice(8)}`:""}</b><span>${fmt(i.d,{month:"short"})} · ${fmt(i.d,{weekday:"short"})}</span></div>
+      <div class="lchb"><div class="lcht">${i.team?`<b>${esc(i.team)}</b>${i.car?` <span class="car">${esc(i.car)}</span>`:""}`:`<b>${esc(i.ev)}</b>`}${i.place?` <span class="pl">· ${esc(i.place)}</span>`:""}</div>
+        <p>${esc(i.what)}</p>${i.src&&i.src.length?`<div class="hls">Sources: ${i.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</div>`:""}</div>
+      <span class="lchw${w==="today"?" now":""}">${w}</span></li>`;};
+  return `<div class="sec" id="as-launches"><h2>Launch season</h2><span class="lbl">${done.size} of ${ENTRIES2027.length} teams have announced a date</span></div>
+  <ol class="lchs">${it.map(row).join("")}</ol>
+  ${tbc.length?`<div class="lchtbc"><span class="lbl">Date to be announced</span>${tbc.map(t=>`<span class="tbc" style="--tc:${tcol(t)}">${esc(t)}</span>`).join("")}</div>`:""}
+  <p class="note2">Only dates the teams or Formula 1 have announced. A team may show its livery and its car on different days.</p>`;}
 function view2027(){const C=CAL2027;
   return `<div class="arch" style="grid-template-columns:minmax(0,1fr)"><div class="txt"><span class="lbl">Season 2027</span><h2 class="h1" style="font-size:clamp(56px,10vw,120px)">2027</h2>
     <p style="font-size:19px;color:var(--ink)"><b>Calendar.</b> The 2027 calendar is confirmed: ${C.length} Grands Prix, ${C.filter(c=>c[6]).length} with a sprint, starting in Bahrain on 14 March and ending in Abu Dhabi on 12 December. Portugal and Türkiye return to the calendar. Pre-season testing runs in Bahrain from 24 to 27 February.</p></div></div>
+  ${launchSection()}
   ${routeMapHTML()}
   <div class="sec"><h2>2027 calendar</h2><div class="secbar"><span class="lbl">Provisional · subject to change</span>${(()=>{const f=(m,t)=>`/downloads/track-almanac-2027-calendar${m?"-track-maps":""}-${t}.pdf`,l=(m,t,n)=>`<a href="${f(m,t)}" download>${n}</a>`;
     return `<details class="dlmenu"><summary>Download PDF <i aria-hidden="true">▾</i></summary><div class="dlpop"><span class="lbl">Printable A4</span>

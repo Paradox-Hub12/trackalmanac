@@ -1463,6 +1463,18 @@ svg.cpage{width:100%;height:auto;max-width:260px;color:var(--ink);background:var
 .tmbar{display:flex;height:8px;gap:2px}.tmbar i{display:block;min-width:2px;background:var(--tc)}.tmbar i+i{background:color-mix(in srgb,var(--tc) 38%,var(--panel-2))}
 .tmalso{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--rule-2);font-size:12.5px;color:var(--ink-2)}.tmalso span{font-family:var(--f-data);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
 .tmf{margin:6px 0 0;font-size:12.5px;color:var(--ink-3)}.tmf b{color:var(--ink-2)}
+.lchs{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.lch{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 14px 12px 16px;border:1.5px solid var(--rule-2);background:var(--panel);position:relative}
+.lch::before{content:"";position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:4px;background:var(--tc)}
+.lch.ev{border-style:dashed}.lch.past{opacity:.55}
+.lchd b{display:block;font-family:var(--f-display);font-size:30px;line-height:.95}.lchd span{font-family:var(--f-data);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.lcht{font-size:16px}.lcht .car{font-family:var(--f-data);font-size:13px;color:var(--ink-2);border:1px solid var(--rule-2);padding:1px 6px;margin-left:4px}.lcht .pl{color:var(--ink-3);font-size:14px}
+.lchb p{margin:4px 0 0;color:var(--ink-2);font-size:14px;line-height:1.45}
+.lchw{font-family:var(--f-data);font-size:12px;color:var(--ink-3);white-space:nowrap;padding-top:6px}.lchw.now{color:var(--signal);font-weight:600}
+.lchtbc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px}.lchtbc .lbl{margin-right:6px}
+.lchtbc .tbc{font-size:13px;padding:3px 9px 3px 8px;border:1px solid var(--rule-2);border-left:3px solid var(--tc);background:var(--panel);color:var(--ink-2)}
+@media (max-width:560px){.lch{grid-template-columns:58px minmax(0,1fr)}.lchw{grid-column:2;padding-top:0}.lchd b{font-size:26px}}
+.offlaunch{margin:10px 0 0;font-size:14px}.offlaunch a{color:var(--ink);text-decoration:none}.offlaunch a:hover{color:var(--signal)}.offlaunch .lbl{margin-right:6px}
 .dlmenu{position:relative}
 .dlmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-data);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--signal);padding:6px 12px;background:var(--panel)}
 .dlmenu summary::-webkit-details-marker{display:none}

@@ -122,6 +122,13 @@ Session times live in `SCHED[round]`: `[track time zone, [[session name, start i
 - Lines appear on the home page's next-race card from the start of qualifying until the race result is in.
   Newest first, at most 4. With no lines, the space stays empty. Never write news lines yourself unless asked.
 
+### "Add a launch date" (December to February)
+- `LAUNCH2027.teams`: `[team, car, "YYYY-MM-DD", place, what, [[source, url], …]]`. The team name must match `ENTRIES2027` exactly.
+  Add a team only when the team itself (or Formula 1) has announced the date; check it in two sources. Leave the car name "" until the team names it.
+- `LAUNCH2027.events`: Formula 1's own events, `[date, name, what, sources]`. Testing comes from `TEST2027` automatically.
+- The 2027 page lists everything by date with a countdown; teams without a date show under "Date to be announced".
+  The home page shows the next team launch. Nothing else to edit.
+
 ### "Add a story" (any time, mostly off-season)
 - Add a row to `HEADLINES`, e.g. `["2026-12-14", "Announcement", "Vasseur leaves Ferrari", "Two or three plain sentences.", [["RaceFans", "https://…"], ["PlanetF1", "https://…"]]]`.
 - Facts (Announcement, Result, Awards, News) need at least two reputable sources, and both go in the list.

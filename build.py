@@ -431,7 +431,11 @@ def archive_year_page(S, y):
     if a.get("next"):
         rows = [[c[0], esc(c[1]), esc(c[3]), esc(c[4]), esc(c[5]), race_day_2027(c[5]), "Sprint" if c[6] else "Standard"] for c in S.CAL2027]
         ent = [[esc(e[0]), esc(" · ".join(x or "TBC" for x in e[1]))] for e in S.ENT2027]
-        return pagehead("2027 F1 calendar", "The confirmed 2027 Formula 1 calendar: %d Grands Prix, %d sprint weekends." % (len(rows), sum(1 for c in S.CAL2027 if c[6])), "Season 2027") + \
+        L = S.D.get("LAUNCH2027") or {}
+        lrows = sorted([[t[2], esc(t[0]) + (" " + esc(t[1]) if t[1] else ""), esc(t[3]), esc(t[4])] for t in L.get("teams", []) if t[2]]
+                       + [[e[0], esc(e[1]), "", esc(e[2])] for e in L.get("events", [])])
+        launch_html = sec("Launch season", table(["Date", "Team or event", "Where", "What"], [[fmt_date(r[0])] + r[1:] for r in lrows])) if lrows else ""
+        return pagehead("2027 F1 calendar", "The confirmed 2027 Formula 1 calendar: %d Grands Prix, %d sprint weekends." % (len(rows), sum(1 for c in S.CAL2027 if c[6])), "Season 2027") + launch_html + \
             sec("2027 calendar", table(["Rd", "Grand Prix", "Circuit", "Location", "Weekend", "Race day", "Format"], rows, "t gpt"), "Provisional") + \
             "<p>Download as PDF: %s.</p>" % ", ".join('<a href="/downloads/track-almanac-2027-calendar%s-%s.pdf">%s, %s</a>' % (m, t, "with track maps" if m else "table only", t) for m in ("-track-maps", "") for t in ("dark", "light")) + \
             sec("Confirmed line-ups", table(["Team", "Drivers"], ent))

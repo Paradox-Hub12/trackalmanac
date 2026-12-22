@@ -24766,5 +24766,53 @@
     ["Auto Action", "https://autoaction.com.au/2026/12/07/norris-penalty-hands-red-bull-p3-in-constructors-championship"]
    ]
   ]
- ]
+ ],
+ "LAUNCH2027": {
+  "teams": [
+   [
+    "Williams",
+    "FW50",
+    "2027-02-08",
+    "London",
+    "Season launch and livery reveal, 50 years to the day since the team was founded",
+    [
+     ["Speedcafe", "https://speedcafe.com/f1-news-2026-williams-launch-date-2027-livery-car-reveal-anniversary-when-where/"],
+     ["GPFans", "https://www.gpfans.com/en/f1-news/1094293/f1-first-2027-car-launch-announced-williams-london/"]
+    ]
+   ],
+   [
+    "Ferrari",
+    "SF-27",
+    "2027-02-17",
+    "Maranello",
+    "Car reveal, then a first shakedown at Fiorano with Leclerc and Hamilton",
+    [
+     ["Autosport", "https://autosport.com/f1/news/5pm-gmt-ferrari-reveals-name-and-launch-date-for-2027-f1-car/10883314/"],
+     ["RacingNews365", "https://racingnews365.com/ferrari-confirm-2027-f1-launch-date-and-car-name"]
+    ]
+   ],
+   [
+    "Alpine",
+    "A527",
+    "2027-02-17",
+    "Milan",
+    "Car reveal under the team's new name, Gucci Racing Alpine Formula One Team",
+    [
+     ["PlanetF1", "https://www.planetf1.com/news/alpine-f1-2027-launch-date-gucci-rebrand"],
+     ["F1inGenerale", "https://f1ingenerale.com/en/formula-1-news/2027-f1-car-presentations/"]
+    ]
+   ]
+  ],
+  "events": [
+   [
+    "2027-02-18",
+    "F1 Live, Milan",
+    "All 11 teams show their 2027 liveries at Formula 1's season launch",
+    [
+     ["Autosport", "https://autosport.com/f1/news/5pm-gmt-ferrari-reveals-name-and-launch-date-for-2027-f1-car/10883314/"],
+     ["PlanetF1", "https://www.planetf1.com/news/f1-2027-car-launch-milan-event-pre-season-testing-bahrain"]
+    ]
+   ]
+  ]
+ }
 }
