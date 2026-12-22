@@ -982,20 +982,26 @@
   "/stories/hamilton-first-ferrari-win/",
   "/stories/norris-two-points/",
   "/stories/hulkenberg-239/",
+  "/stories/lego-parade-miami/",
   "/stories/verstappen-brazil-17th/",
   "/stories/leclerc-monaco-home/",
+  "/stories/norris-breaks-trophy/",
   "/stories/spa-2021-one-lap/",
   "/stories/grosjean-fireball/",
   "/stories/monza-faenza-twice/",
   "/stories/perez-sakhir-last-to-first/",
+  "/stories/alonso-deckchair/",
   "/stories/maldonado-barcelona/",
+  "/stories/raikkonen-leave-me-alone/",
   "/stories/button-canada-2011/",
   "/stories/brawn-one-pound/",
   "/stories/kubica-montreal/",
+  "/stories/jaguar-monaco-diamond/",
   "/stories/schumacher-pitlane-win/",
   "/stories/panis-monaco-1996/",
   "/stories/senna-sixth-gear/",
   "/stories/mansell-pushes-dallas/",
+  "/stories/heyer-uninvited-1977/",
   "/stories/lauda-42-days/",
   "/stories/gethin-monza-1971/",
   "/fun-facts/",
@@ -4998,7 +5004,7 @@
    "lastmod": "2026-12-09"
   },
   "/stories/": {
-   "hash": "d45fcf418f014aae1f2dc6b069fd526832229e5b",
+   "hash": "fa1bf0f8426bc4a6b1e97bbcbead39dd0c06839b",
    "lastmod": "2026-12-22"
   },
   "/stories/antonelli-youngest-champion/": {
@@ -5018,19 +5024,27 @@
    "lastmod": "2026-12-22"
   },
   "/stories/hulkenberg-239/": {
-   "hash": "39afbb983578f3b83e5a7dae0be8cd21dc91838c",
+   "hash": "947fe688b0a611c9e3e18cf6f481b5c65275140a",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/lego-parade-miami/": {
+   "hash": "b186f4a83519a581c3354c3d560b5177dc016c3f",
    "lastmod": "2026-12-22"
   },
   "/stories/verstappen-brazil-17th/": {
-   "hash": "f861706656dfbf295a530606d2d717c3bc9f2435",
+   "hash": "1b6e3c8e5d7c7b2ccc9a09548f72b0b83df93099",
    "lastmod": "2026-12-22"
   },
   "/stories/leclerc-monaco-home/": {
-   "hash": "2abf15072d60526446f747f5f696c710537027c6",
+   "hash": "7e09f51821314c762a9f2eee171ea80c2fb96e18",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/norris-breaks-trophy/": {
+   "hash": "94177089cd12a45fba33f2717a8f4e9a6456bb7b",
    "lastmod": "2026-12-22"
   },
   "/stories/spa-2021-one-lap/": {
-   "hash": "489ef79155fb8db82996c7b24dbbc10f5b64e4ea",
+   "hash": "ec6b3e5800298d60b59d29da8e532d9000864f2a",
    "lastmod": "2026-12-22"
   },
   "/stories/grosjean-fireball/": {
@@ -5038,19 +5052,27 @@
    "lastmod": "2026-12-22"
   },
   "/stories/monza-faenza-twice/": {
-   "hash": "28610c521f86e7b3b88381047a67376fd2bd0650",
+   "hash": "0b6437a06ce372ef82801c3d286424c9c01dff1f",
    "lastmod": "2026-12-22"
   },
   "/stories/perez-sakhir-last-to-first/": {
-   "hash": "9a5e16222eddc55cf011d2a8ed351e4569d253c8",
+   "hash": "e87b74802e5c5632e13607909f7e88a25b966a06",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/alonso-deckchair/": {
+   "hash": "3142b7777f20b0760c7c0364c6fb2a0fae65dac6",
    "lastmod": "2026-12-22"
   },
   "/stories/maldonado-barcelona/": {
-   "hash": "df5f1c7d470984b711087a62a090e29b47df12a4",
+   "hash": "dc3b1f27ed3f0f6a66c1d6914c3a474e8e62e62c",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/raikkonen-leave-me-alone/": {
+   "hash": "7ebcfd25d7ae5c3a268f4a8657c8dc34db59ca24",
    "lastmod": "2026-12-22"
   },
   "/stories/button-canada-2011/": {
-   "hash": "85a05029b3b1c2fd7e5c6f344196857ecc1cdf57",
+   "hash": "c142512e5acb5907a3eb387a756494aad9106e8b",
    "lastmod": "2026-12-22"
   },
   "/stories/brawn-one-pound/": {
@@ -5058,11 +5080,15 @@
    "lastmod": "2026-12-22"
   },
   "/stories/kubica-montreal/": {
-   "hash": "063fa976a325535517a20e4c179a7b4a3c5d4ae5",
+   "hash": "8c77ed7f0a1f83a5e573b25051336fbc98f3bc2d",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/jaguar-monaco-diamond/": {
+   "hash": "e582af7aebb10340f400339b20ad93c47b6dca43",
    "lastmod": "2026-12-22"
   },
   "/stories/schumacher-pitlane-win/": {
-   "hash": "1a1b391fe6af60ecf583994bff8ce027c8119098",
+   "hash": "9561feee8c551bc9fe422e63c1bd73c2b3b5685e",
    "lastmod": "2026-12-22"
   },
   "/stories/panis-monaco-1996/": {
@@ -5074,11 +5100,15 @@
    "lastmod": "2026-12-22"
   },
   "/stories/mansell-pushes-dallas/": {
-   "hash": "c6ff150bf8fd40607f682a5e41e7c45ae79b9542",
+   "hash": "ca48c9c3549a88614aa57289f71c2aa60b534190",
+   "lastmod": "2026-12-22"
+  },
+  "/stories/heyer-uninvited-1977/": {
+   "hash": "23b71652e3fa0085c21df27c7041e308c4777adf",
    "lastmod": "2026-12-22"
   },
   "/stories/lauda-42-days/": {
-   "hash": "ea07ce1cc7003a894b1959db71ff8ee65b9b1bf5",
+   "hash": "7d0e590ea1b59e713ef644b6e7246621f24000f5",
    "lastmod": "2026-12-22"
   },
   "/stories/gethin-monza-1971/": {
@@ -5086,7 +5116,7 @@
    "lastmod": "2026-12-22"
   },
   "/fun-facts/": {
-   "hash": "fdf5441a53ab5f01a1b027b9360bbeae0b809cdc",
+   "hash": "f507c0c67976082291306eb4c4621b9eceb64dad",
    "lastmod": "2026-12-22"
   },
   "/archive/": {
